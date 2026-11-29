@@ -84,6 +84,51 @@
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorIntoZeta_ZB.png" alt="Test result for Color_zeta_overlap::ColorIntoZeta_ZB" class="inline-image">
 </div>
     
+<h2 id="ColorMaskedZetaOntoColor">ColorMaskedZetaOntoColor</h2>
+        <div class="test-case-description">
+        <p>Uses a 128x128 A8R8G8B8 color surface (C) and a Z24S8 zeta surface (Z), both linear and located in texture memory. C is filled with a red backdrop with color writes, depth test (ALWAYS) and depth writes enabled. The zeta target is then moved onto C&#39;s address without modifying the color target, color writes are disabled, and a quad covering the left half of the surface is drawn with depth test ALWAYS and depth writes enabled. C is rendered to the framebuffer at 2x scale, and the CPU-read values of one pixel from the middle of the left half and one from the middle of the right half are printed below it. The left half is yellow-green and reads 0xDC87FC33: the upper 24 bits hold the written depth and the low byte (stencil in Z24S8) retains the backdrop&#39;s 0x33. The right half retains the red backdrop and reads 0xFFAA3333.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorMaskedZetaOntoColor.png" alt="Test result for Color_zeta_overlap::ColorMaskedZetaOntoColor" class="inline-image">
+</div>
+    
+<h2 id="ColorOntoZetaRebind">ColorOntoZetaRebind</h2>
+        <div class="test-case-description">
+        <p>Identical to ZetaOntoColorRebind, except that the zeta target remains at Z&#39;s address throughout and the color target is moved onto Z&#39;s address directly (a single zero-area draw is issued while both targets share it). The left (near) half shows the red backdrop and the right (far) half is green.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorOntoZetaRebind.png" alt="Test result for Color_zeta_overlap::ColorOntoZetaRebind" class="inline-image">
+</div>
+    
+<h2 id="ColorWriteIntoStencil">ColorWriteIntoStencil</h2>
+        <div class="test-case-description">
+        <p>Uses a 128x128 region (S) that is bound as both an A8R8G8B8 color surface and a Z24S8 zeta surface, and a separate 128x128 A8R8G8B8 color surface (C) filled with red, both linear and located in texture memory. Each word of S is filled by the CPU with stencil 0x80 and minimum depth in the left half or maximum depth in the right half. With only blue color writes enabled, depth writes disabled, and depth test LESS, a quad with blue 0x40 covering S is drawn at a depth between near and far. The color target is then moved to C without modifying the zeta target and a green quad covering C is drawn with stencil test NOTEQUAL 0x80. C is rendered to the framebuffer at 2x scale and the CPU-read words of S at the center of each quadrant are printed below it. Blue occupies the stencil byte of Z24S8: the right half of S reads 0xFFFFFF40 and is green in C, while the left half reads 0x00000080 and C remains red.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorWriteIntoStencil.png" alt="Test result for Color_zeta_overlap::ColorWriteIntoStencil" class="inline-image">
+</div>
+    
+<h2 id="ReadOnlyZetaOntoColor">ReadOnlyZetaOntoColor</h2>
+        <div class="test-case-description">
+        <p>Uses the same surfaces as ColorMaskedZetaOntoColor. The left half of C is filled with 0x00000000 and the right half with 0xFFFFFFFF (the minimum and maximum Z24S8 depth values when the memory is interpreted as zeta). The zeta target is then moved onto C&#39;s address, depth writes are disabled, and a green quad covering the whole surface is drawn at a depth between near and far with depth test LESS and color writes enabled. C is rendered to the framebuffer at 2x scale, and the CPU-read values of one pixel from the middle of each half are printed below it. The depth test reads the shared memory: the left half fails the test and remains black (0x00000000) and the right half passes and is green (0xFF33FF33).</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ReadOnlyZetaOntoColor.png" alt="Test result for Color_zeta_overlap::ReadOnlyZetaOntoColor" class="inline-image">
+</div>
+    
+<h2 id="SignedBlendIntoStencil">SignedBlendIntoStencil</h2>
+        <div class="test-case-description">
+        <p>Identical to ColorWriteIntoStencil, except that blending is enabled with equation V_FUNC_ADD_SIGNED and factors ONE/ONE, and the top half of S is drawn with blue 0xC0 and the bottom half with blue 0x40. The blend adds the source as a two&#39;s complement byte to the stencil byte: the top right of S reads 0xFFFFFF40 (0x80 - 0x40), the bottom right 0xFFFFFFC0 (0x80 + 0x40), and the left half 0x00000080. The right half of C is green and the left half remains red. </p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/SignedBlendIntoStencil.png" alt="Test result for Color_zeta_overlap::SignedBlendIntoStencil" class="inline-image">
+</div>
+    
 <h2 id="Swap">Swap</h2>
         <div class="test-case-description">
         <p>Clears the framebuffer color to 0xFE242424 and zeta to 0, then swaps the color and zeta context DMA objects and draws a large quad with diffuse 0x00A8BF00 at Z=180 with depth test ALWAYS and depth writes enabled. Both DMA objects are then restored. The color capture shows a solid red quad (labeled C=0xFF2416E9) and the zeta capture holds the drawn color (labeled ZB=0x00A8BF00) within the quad and 0 elsewhere.</p>
@@ -113,6 +158,15 @@
 <h2 id="ZetaIntoColor_ZB">ZetaIntoColor_ZB</h2>
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ZetaIntoColor_ZB.png" alt="Test result for Color_zeta_overlap::ZetaIntoColor_ZB" class="inline-image">
+</div>
+    
+<h2 id="ZetaOntoColorRebind">ZetaOntoColorRebind</h2>
+        <div class="test-case-description">
+        <p>Uses a 128x128 A8R8G8B8 color surface (C) and a Z24S8 zeta surface (Z), both linear and located in texture memory. C is filled with a red backdrop at far depth, then the left half of Z is set to near depth with color writes disabled. The color target is moved to Z&#39;s address while the zeta target is moved to an unused address, then the zeta target is moved back to Z&#39;s address so that both targets share it. Each of these steps issues a zero-area draw with color writes, depth test and depth writes enabled, so the surface bindings are evaluated without any pixels being written. The color target is then moved back to C without modifying the zeta target and a green quad covering the whole surface is drawn at a depth between near and far with depth func LESS. C is rendered to the framebuffer at 2x scale. The left (near) half shows the red backdrop and the right (far) half is green.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ZetaOntoColorRebind.png" alt="Test result for Color_zeta_overlap::ZetaOntoColorRebind" class="inline-image">
 </div>
     
 </div>

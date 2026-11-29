@@ -42,6 +42,15 @@
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_Two_Sided/TwoSidedLighting.png" alt="Test result for Lighting_Two_Sided::TwoSidedLighting" class="inline-image">
 </div>
     
+<h2 id="TwoSidedVertexShader">TwoSidedVertexShader</h2>
+        <div class="test-case-description">
+        <p>Renders four quads with a passthrough vertex shader, fixed function lighting disabled, culling disabled, a red diffuse color (1.0, 0.2, 0.2) and a blue back diffuse color (0.2, 0.2, 1.0). In each row, the left quad&#39;s vertices are submitted clockwise on screen (front facing) and the right quad&#39;s counterclockwise (back facing). The upper row is drawn with NV097_SET_LIGHT_TWO_SIDE_ENABLE true and the lower row with it false. With two-sided lighting enabled the back facing quad uses the back diffuse color and is blue; all other quads are red. </p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_Two_Sided/TwoSidedVertexShader.png" alt="Test result for Lighting_Two_Sided::TwoSidedVertexShader" class="inline-image">
+</div>
+    
 </div>
 
     <script src="../../../../../script.js"></script>

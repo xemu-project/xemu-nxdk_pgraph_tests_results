@@ -8317,6 +8317,72 @@
         </div>
 
     
+        <h3 id="Blend_tests_SignedAdd">SignedAdd</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">460.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Fills a 128x32 linear A8R8G8B8 surface in texture memory with 0xFFC08040 and renders four vertical strips into it with blend equation V_FUNC_ADD_SIGNED and factors ONE/ONE. Every channel of each strip&#39;s diffuse color has the same byte: 0x01, 0xFF, 0x7F, and 0x80 from left to right. The CPU-read value at the center of each strip is printed. Each destination channel differs, so a single strip shows mid-range arithmetic (0x80), saturation towards 0xFF (0xC0, 0xFF), and saturation towards 0x00 (0x40). The source is added to the destination as a two&#39;s complement byte, saturating at 0x00 and 0xFF: the strips read 0xFFC18141, 0xFEBF7F3F, 0xFFFFFFBF, and 0x7F400000.</p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Blend_tests/SignedAdd-diff.png" alt="Diff result for Blend_tests::SignedAdd" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Blend_tests/SignedAdd.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Blend_tests/SignedAdd.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Blend_tests/SignedAdd.png" alt="Source image for Blend_tests::SignedAdd" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Blend_tests/SignedAdd.png" alt="Golden image for Blend_tests::SignedAdd" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Blend_tests_SignedReverseSubtract">SignedReverseSubtract</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">522.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Identical to SignedAdd, except that the blend equation is V_FUNC_REVERSE_SUBTRACT_SIGNED. The source, as a two&#39;s complement byte, is subtracted from the destination, saturating at 0x00 and 0xFF: the strips read 0xFEBF7F3F, 0xFFC18141, 0x80410100, and 0xFFFFFFC0. </p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Blend_tests/SignedReverseSubtract-diff.png" alt="Diff result for Blend_tests::SignedReverseSubtract" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Blend_tests/SignedReverseSubtract.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Blend_tests/SignedReverseSubtract.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Blend_tests/SignedReverseSubtract.png" alt="Source image for Blend_tests::SignedReverseSubtract" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Blend_tests/SignedReverseSubtract.png" alt="Golden image for Blend_tests::SignedReverseSubtract" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
 
 
     <h2><a href="Bump_env_lum.html">Bump_env_lum</a></h2>
@@ -10986,6 +11052,138 @@
             </div>
             <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorIntoZeta_ZB.png" alt="Source image for Color_zeta_overlap::ColorIntoZeta_ZB" class="image-comparison" data-state="source">
             <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ColorIntoZeta_ZB.png" alt="Golden image for Color_zeta_overlap::ColorIntoZeta_ZB" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Color_zeta_overlap_ColorMaskedZetaOntoColor">ColorMaskedZetaOntoColor</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">25512.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Uses a 128x128 A8R8G8B8 color surface (C) and a Z24S8 zeta surface (Z), both linear and located in texture memory. C is filled with a red backdrop with color writes, depth test (ALWAYS) and depth writes enabled. The zeta target is then moved onto C&#39;s address without modifying the color target, color writes are disabled, and a quad covering the left half of the surface is drawn with depth test ALWAYS and depth writes enabled. C is rendered to the framebuffer at 2x scale, and the CPU-read values of one pixel from the middle of the left half and one from the middle of the right half are printed below it. The left half is yellow-green and reads 0xDC87FC33: the upper 24 bits hold the written depth and the low byte (stencil in Z24S8) retains the backdrop&#39;s 0x33. The right half retains the red backdrop and reads 0xFFAA3333.</p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_zeta_overlap/ColorMaskedZetaOntoColor-diff.png" alt="Diff result for Color_zeta_overlap::ColorMaskedZetaOntoColor" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorMaskedZetaOntoColor.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ColorMaskedZetaOntoColor.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorMaskedZetaOntoColor.png" alt="Source image for Color_zeta_overlap::ColorMaskedZetaOntoColor" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ColorMaskedZetaOntoColor.png" alt="Golden image for Color_zeta_overlap::ColorMaskedZetaOntoColor" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Color_zeta_overlap_ColorWriteIntoStencil">ColorWriteIntoStencil</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">32844.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Uses a 128x128 region (S) that is bound as both an A8R8G8B8 color surface and a Z24S8 zeta surface, and a separate 128x128 A8R8G8B8 color surface (C) filled with red, both linear and located in texture memory. Each word of S is filled by the CPU with stencil 0x80 and minimum depth in the left half or maximum depth in the right half. With only blue color writes enabled, depth writes disabled, and depth test LESS, a quad with blue 0x40 covering S is drawn at a depth between near and far. The color target is then moved to C without modifying the zeta target and a green quad covering C is drawn with stencil test NOTEQUAL 0x80. C is rendered to the framebuffer at 2x scale and the CPU-read words of S at the center of each quadrant are printed below it. Blue occupies the stencil byte of Z24S8: the right half of S reads 0xFFFFFF40 and is green in C, while the left half reads 0x00000080 and C remains red.</p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_zeta_overlap/ColorWriteIntoStencil-diff.png" alt="Diff result for Color_zeta_overlap::ColorWriteIntoStencil" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorWriteIntoStencil.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ColorWriteIntoStencil.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorWriteIntoStencil.png" alt="Source image for Color_zeta_overlap::ColorWriteIntoStencil" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ColorWriteIntoStencil.png" alt="Golden image for Color_zeta_overlap::ColorWriteIntoStencil" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Color_zeta_overlap_ReadOnlyZetaOntoColor">ReadOnlyZetaOntoColor</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">32992.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Uses the same surfaces as ColorMaskedZetaOntoColor. The left half of C is filled with 0x00000000 and the right half with 0xFFFFFFFF (the minimum and maximum Z24S8 depth values when the memory is interpreted as zeta). The zeta target is then moved onto C&#39;s address, depth writes are disabled, and a green quad covering the whole surface is drawn at a depth between near and far with depth test LESS and color writes enabled. C is rendered to the framebuffer at 2x scale, and the CPU-read values of one pixel from the middle of each half are printed below it. The depth test reads the shared memory: the left half fails the test and remains black (0x00000000) and the right half passes and is green (0xFF33FF33).</p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_zeta_overlap/ReadOnlyZetaOntoColor-diff.png" alt="Diff result for Color_zeta_overlap::ReadOnlyZetaOntoColor" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ReadOnlyZetaOntoColor.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ReadOnlyZetaOntoColor.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ReadOnlyZetaOntoColor.png" alt="Source image for Color_zeta_overlap::ReadOnlyZetaOntoColor" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ReadOnlyZetaOntoColor.png" alt="Golden image for Color_zeta_overlap::ReadOnlyZetaOntoColor" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Color_zeta_overlap_SignedBlendIntoStencil">SignedBlendIntoStencil</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">32814.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Identical to ColorWriteIntoStencil, except that blending is enabled with equation V_FUNC_ADD_SIGNED and factors ONE/ONE, and the top half of S is drawn with blue 0xC0 and the bottom half with blue 0x40. The blend adds the source as a two&#39;s complement byte to the stencil byte: the top right of S reads 0xFFFFFF40 (0x80 - 0x40), the bottom right 0xFFFFFFC0 (0x80 + 0x40), and the left half 0x00000080. The right half of C is green and the left half remains red. </p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_zeta_overlap/SignedBlendIntoStencil-diff.png" alt="Diff result for Color_zeta_overlap::SignedBlendIntoStencil" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/SignedBlendIntoStencil.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/SignedBlendIntoStencil.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/SignedBlendIntoStencil.png" alt="Source image for Color_zeta_overlap::SignedBlendIntoStencil" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/SignedBlendIntoStencil.png" alt="Golden image for Color_zeta_overlap::SignedBlendIntoStencil" class="image-comparison" data-state="golden" style="display: none;">
         </div>
         
 
@@ -21931,7 +22129,7 @@
         <h3 id="Image_blit_BlitBeyondWidth">BlitBeyondWidth</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">244936.0</div>
+            <div class="value">245975.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Demonstrates the interaction between 0x9F image blit operations and assigned GPU tiles. A blit operation is configured with a target smaller than the source. The target address is set within an active GPU tile such that the blit would extend beyond the end of the tile and a guard value is tested to prove that the blit is clipped to stay within the tile. A similar blit is performed outside of the tile, demonstrating that unprotected blits may overdraw the target region.</p>
@@ -21964,7 +22162,7 @@
         <h3 id="Image_blit_BlitRenderBlit">BlitRenderBlit</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div>
+            <div class="value">10167.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Blits an image into a render surface, then performs a 3d render on top of the surface, then another blit on top of the composited two. Finally does a srccopy to blit the finished composition to the framebuffer. Demonstrates apparent incorrect ordering in various versions of xemu.</p>
@@ -21997,7 +22195,7 @@
         <h3 id="Image_blit_DirtyOverlappedDestSurf">DirtyOverlappedDestSurf</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div>
+            <div class="value">13312.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Performs a 3d render into the backbuffer, then a 2D srccopy that completely overwrites it. Finally performs another 3d render, demonstrating incorrect behavior in various versions of xemu.</p>
@@ -22030,7 +22228,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B44400000">ImgBlt_BLENDAND_XRGB_B44400000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">2947.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22058,7 +22256,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B444FFFFF">ImgBlt_BLENDAND_XRGB_B444FFFFF</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">2947.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22086,7 +22284,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B66800000">ImgBlt_BLENDAND_XRGB_B66800000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">5632.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22114,7 +22312,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B7F800000">ImgBlt_BLENDAND_XRGB_B7F800000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">5632.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22142,7 +22340,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B7FFFFFFF">ImgBlt_BLENDAND_XRGB_B7FFFFFFF</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">5632.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22170,7 +22368,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B44400000">ImgBlt_BLENDAND_ZRGB_B44400000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">2947.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22198,7 +22396,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B444FFFFF">ImgBlt_BLENDAND_ZRGB_B444FFFFF</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">2947.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22226,7 +22424,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B66800000">ImgBlt_BLENDAND_ZRGB_B66800000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">5632.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22254,7 +22452,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B7F800000">ImgBlt_BLENDAND_ZRGB_B7F800000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">5632.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22282,7 +22480,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_0_0_640_480">ImgBlt_Clip_0_0_640_480</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div>
+            <div class="value">5632.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Demonstrates expected behavior of the contextual clip rectangle (class 0x19) during image blits.</p>
@@ -22315,7 +22513,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_300_200_16_24">ImgBlt_Clip_300_200_16_24</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">13733.0</div></div>
+            <div class="value">14617.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22343,7 +22541,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_0_0">ImgBlt_Clip_320_240_0_0</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">14117.0</div></div>
+            <div class="value">14681.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22371,7 +22569,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_0_10">ImgBlt_Clip_320_240_0_10</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">14117.0</div></div>
+            <div class="value">14681.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22399,7 +22597,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_1_1">ImgBlt_Clip_320_240_1_1</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">14116.0</div></div>
+            <div class="value">14680.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22427,7 +22625,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_640_480">ImgBlt_Clip_320_240_640_480</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">10822.0</div></div>
+            <div class="value">11386.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22455,7 +22653,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_64_40">ImgBlt_Clip_320_240_64_40</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">11735.0</div></div>
+            <div class="value">12299.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22483,7 +22681,7 @@
         <h3 id="Image_blit_ImgBlt_SRCCOPY_ARGB_B00000000">ImgBlt_SRCCOPY_ARGB_B00000000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">5632.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22511,7 +22709,7 @@
         <h3 id="Image_blit_ImgBlt_SRCCOPY_XRGB_B00000000">ImgBlt_SRCCOPY_XRGB_B00000000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">5632.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22539,7 +22737,7 @@
         <h3 id="Image_blit_ImgBlt_SRCCOPY_ZRGB_B00000000">ImgBlt_SRCCOPY_ZRGB_B00000000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">5632.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -24181,6 +24379,39 @@
             </div>
             <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_Two_Sided/TwoSidedLighting.png" alt="Source image for Lighting_Two_Sided::TwoSidedLighting" class="image-comparison" data-state="source">
             <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_Two_Sided/TwoSidedLighting.png" alt="Golden image for Lighting_Two_Sided::TwoSidedLighting" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Lighting_Two_Sided_TwoSidedVertexShader">TwoSidedVertexShader</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">19200.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Renders four quads with a passthrough vertex shader, fixed function lighting disabled, culling disabled, a red diffuse color (1.0, 0.2, 0.2) and a blue back diffuse color (0.2, 0.2, 1.0). In each row, the left quad&#39;s vertices are submitted clockwise on screen (front facing) and the right quad&#39;s counterclockwise (back facing). The upper row is drawn with NV097_SET_LIGHT_TWO_SIDE_ENABLE true and the lower row with it false. With two-sided lighting enabled the back facing quad uses the back diffuse color and is blue; all other quads are red. </p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_Two_Sided/TwoSidedVertexShader-diff.png" alt="Diff result for Lighting_Two_Sided::TwoSidedVertexShader" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_Two_Sided/TwoSidedVertexShader.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_Two_Sided/TwoSidedVertexShader.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_Two_Sided/TwoSidedVertexShader.png" alt="Source image for Lighting_Two_Sided::TwoSidedVertexShader" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_Two_Sided/TwoSidedVertexShader.png" alt="Golden image for Lighting_Two_Sided::TwoSidedVertexShader" class="image-comparison" data-state="golden" style="display: none;">
         </div>
         
 
@@ -28484,7 +28715,7 @@
         <h3 id="SetVertexData_SET_VERTEX_DATA4UB">SET_VERTEX_DATA4UB</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">6507.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -30345,6 +30576,566 @@
         </div>
 
     
+        <h3 id="Smoothing_control_AlphaOpaqueCenter1">AlphaOpaqueCenter1</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">42688.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/AlphaOpaqueCenter1-diff.png" alt="Diff result for Smoothing_control::AlphaOpaqueCenter1" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/AlphaOpaqueCenter1.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/AlphaOpaqueCenter1.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/AlphaOpaqueCenter1.png" alt="Source image for Smoothing_control::AlphaOpaqueCenter1" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/AlphaOpaqueCenter1.png" alt="Golden image for Smoothing_control::AlphaOpaqueCenter1" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_AlphaOpaqueCenterCorner2">AlphaOpaqueCenterCorner2</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">42688.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/AlphaOpaqueCenterCorner2-diff.png" alt="Diff result for Smoothing_control::AlphaOpaqueCenterCorner2" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/AlphaOpaqueCenterCorner2.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/AlphaOpaqueCenterCorner2.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/AlphaOpaqueCenterCorner2.png" alt="Source image for Smoothing_control::AlphaOpaqueCenterCorner2" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/AlphaOpaqueCenterCorner2.png" alt="Golden image for Smoothing_control::AlphaOpaqueCenterCorner2" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_AlphaOpaqueNoMSSquareOffset4">AlphaOpaqueNoMSSquareOffset4</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">42688.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/AlphaOpaqueNoMSSquareOffset4-diff.png" alt="Diff result for Smoothing_control::AlphaOpaqueNoMSSquareOffset4" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/AlphaOpaqueNoMSSquareOffset4.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/AlphaOpaqueNoMSSquareOffset4.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/AlphaOpaqueNoMSSquareOffset4.png" alt="Source image for Smoothing_control::AlphaOpaqueNoMSSquareOffset4" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/AlphaOpaqueNoMSSquareOffset4.png" alt="Golden image for Smoothing_control::AlphaOpaqueNoMSSquareOffset4" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_AlphaOpaqueSquareOffset4">AlphaOpaqueSquareOffset4</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">42688.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/AlphaOpaqueSquareOffset4-diff.png" alt="Diff result for Smoothing_control::AlphaOpaqueSquareOffset4" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/AlphaOpaqueSquareOffset4.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/AlphaOpaqueSquareOffset4.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/AlphaOpaqueSquareOffset4.png" alt="Source image for Smoothing_control::AlphaOpaqueSquareOffset4" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/AlphaOpaqueSquareOffset4.png" alt="Golden image for Smoothing_control::AlphaOpaqueSquareOffset4" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_AlphaToCoverageAndOpaqueSquareOffset4">AlphaToCoverageAndOpaqueSquareOffset4</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">75264.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/AlphaToCoverageAndOpaqueSquareOffset4-diff.png" alt="Diff result for Smoothing_control::AlphaToCoverageAndOpaqueSquareOffset4" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/AlphaToCoverageAndOpaqueSquareOffset4.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/AlphaToCoverageAndOpaqueSquareOffset4.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/AlphaToCoverageAndOpaqueSquareOffset4.png" alt="Source image for Smoothing_control::AlphaToCoverageAndOpaqueSquareOffset4" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/AlphaToCoverageAndOpaqueSquareOffset4.png" alt="Golden image for Smoothing_control::AlphaToCoverageAndOpaqueSquareOffset4" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_AlphaToCoverageCenter1">AlphaToCoverageCenter1</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">43008.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/AlphaToCoverageCenter1-diff.png" alt="Diff result for Smoothing_control::AlphaToCoverageCenter1" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/AlphaToCoverageCenter1.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/AlphaToCoverageCenter1.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/AlphaToCoverageCenter1.png" alt="Source image for Smoothing_control::AlphaToCoverageCenter1" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/AlphaToCoverageCenter1.png" alt="Golden image for Smoothing_control::AlphaToCoverageCenter1" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_AlphaToCoverageCenterCorner2">AlphaToCoverageCenterCorner2</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">43008.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/AlphaToCoverageCenterCorner2-diff.png" alt="Diff result for Smoothing_control::AlphaToCoverageCenterCorner2" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/AlphaToCoverageCenterCorner2.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/AlphaToCoverageCenterCorner2.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/AlphaToCoverageCenterCorner2.png" alt="Source image for Smoothing_control::AlphaToCoverageCenterCorner2" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/AlphaToCoverageCenterCorner2.png" alt="Golden image for Smoothing_control::AlphaToCoverageCenterCorner2" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_AlphaToCoverageNoMSSquareOffset4">AlphaToCoverageNoMSSquareOffset4</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">43008.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/AlphaToCoverageNoMSSquareOffset4-diff.png" alt="Diff result for Smoothing_control::AlphaToCoverageNoMSSquareOffset4" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/AlphaToCoverageNoMSSquareOffset4.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/AlphaToCoverageNoMSSquareOffset4.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/AlphaToCoverageNoMSSquareOffset4.png" alt="Source image for Smoothing_control::AlphaToCoverageNoMSSquareOffset4" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/AlphaToCoverageNoMSSquareOffset4.png" alt="Golden image for Smoothing_control::AlphaToCoverageNoMSSquareOffset4" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_AlphaToCoverageSquareOffset4">AlphaToCoverageSquareOffset4</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">43008.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/AlphaToCoverageSquareOffset4-diff.png" alt="Diff result for Smoothing_control::AlphaToCoverageSquareOffset4" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/AlphaToCoverageSquareOffset4.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/AlphaToCoverageSquareOffset4.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/AlphaToCoverageSquareOffset4.png" alt="Source image for Smoothing_control::AlphaToCoverageSquareOffset4" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/AlphaToCoverageSquareOffset4.png" alt="Golden image for Smoothing_control::AlphaToCoverageSquareOffset4" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_MultisampleEdgesCenter1">MultisampleEdgesCenter1</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">1788.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/MultisampleEdgesCenter1-diff.png" alt="Diff result for Smoothing_control::MultisampleEdgesCenter1" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/MultisampleEdgesCenter1.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/MultisampleEdgesCenter1.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/MultisampleEdgesCenter1.png" alt="Source image for Smoothing_control::MultisampleEdgesCenter1" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/MultisampleEdgesCenter1.png" alt="Golden image for Smoothing_control::MultisampleEdgesCenter1" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_MultisampleEdgesCenterCorner2">MultisampleEdgesCenterCorner2</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">3236.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/MultisampleEdgesCenterCorner2-diff.png" alt="Diff result for Smoothing_control::MultisampleEdgesCenterCorner2" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/MultisampleEdgesCenterCorner2.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/MultisampleEdgesCenterCorner2.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/MultisampleEdgesCenterCorner2.png" alt="Source image for Smoothing_control::MultisampleEdgesCenterCorner2" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/MultisampleEdgesCenterCorner2.png" alt="Golden image for Smoothing_control::MultisampleEdgesCenterCorner2" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_MultisampleEdgesSquareOffset4">MultisampleEdgesSquareOffset4</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">3353.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/MultisampleEdgesSquareOffset4-diff.png" alt="Diff result for Smoothing_control::MultisampleEdgesSquareOffset4" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/MultisampleEdgesSquareOffset4.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/MultisampleEdgesSquareOffset4.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/MultisampleEdgesSquareOffset4.png" alt="Source image for Smoothing_control::MultisampleEdgesSquareOffset4" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/MultisampleEdgesSquareOffset4.png" alt="Golden image for Smoothing_control::MultisampleEdgesSquareOffset4" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_SampleMaskBitsCenter1">SampleMaskBitsCenter1</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">80640.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/SampleMaskBitsCenter1-diff.png" alt="Diff result for Smoothing_control::SampleMaskBitsCenter1" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/SampleMaskBitsCenter1.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/SampleMaskBitsCenter1.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/SampleMaskBitsCenter1.png" alt="Source image for Smoothing_control::SampleMaskBitsCenter1" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/SampleMaskBitsCenter1.png" alt="Golden image for Smoothing_control::SampleMaskBitsCenter1" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_SampleMaskBitsCenterCorner2">SampleMaskBitsCenterCorner2</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">80640.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/SampleMaskBitsCenterCorner2-diff.png" alt="Diff result for Smoothing_control::SampleMaskBitsCenterCorner2" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/SampleMaskBitsCenterCorner2.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/SampleMaskBitsCenterCorner2.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/SampleMaskBitsCenterCorner2.png" alt="Source image for Smoothing_control::SampleMaskBitsCenterCorner2" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/SampleMaskBitsCenterCorner2.png" alt="Golden image for Smoothing_control::SampleMaskBitsCenterCorner2" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_SampleMaskBitsNoMSSquareOffset4">SampleMaskBitsNoMSSquareOffset4</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">80640.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/SampleMaskBitsNoMSSquareOffset4-diff.png" alt="Diff result for Smoothing_control::SampleMaskBitsNoMSSquareOffset4" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/SampleMaskBitsNoMSSquareOffset4.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/SampleMaskBitsNoMSSquareOffset4.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/SampleMaskBitsNoMSSquareOffset4.png" alt="Source image for Smoothing_control::SampleMaskBitsNoMSSquareOffset4" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/SampleMaskBitsNoMSSquareOffset4.png" alt="Golden image for Smoothing_control::SampleMaskBitsNoMSSquareOffset4" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_SampleMaskBitsSquareOffset4">SampleMaskBitsSquareOffset4</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">80640.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/SampleMaskBitsSquareOffset4-diff.png" alt="Diff result for Smoothing_control::SampleMaskBitsSquareOffset4" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/SampleMaskBitsSquareOffset4.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/SampleMaskBitsSquareOffset4.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/SampleMaskBitsSquareOffset4.png" alt="Source image for Smoothing_control::SampleMaskBitsSquareOffset4" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/SampleMaskBitsSquareOffset4.png" alt="Golden image for Smoothing_control::SampleMaskBitsSquareOffset4" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_SampleMaskCombosSquareOffset4">SampleMaskCombosSquareOffset4</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">67200.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/SampleMaskCombosSquareOffset4-diff.png" alt="Diff result for Smoothing_control::SampleMaskCombosSquareOffset4" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/SampleMaskCombosSquareOffset4.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/SampleMaskCombosSquareOffset4.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/SampleMaskCombosSquareOffset4.png" alt="Source image for Smoothing_control::SampleMaskCombosSquareOffset4" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/SampleMaskCombosSquareOffset4.png" alt="Golden image for Smoothing_control::SampleMaskCombosSquareOffset4" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_SampleMaskOriginCenter1">SampleMaskOriginCenter1</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">64512.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/SampleMaskOriginCenter1-diff.png" alt="Diff result for Smoothing_control::SampleMaskOriginCenter1" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/SampleMaskOriginCenter1.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/SampleMaskOriginCenter1.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/SampleMaskOriginCenter1.png" alt="Source image for Smoothing_control::SampleMaskOriginCenter1" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/SampleMaskOriginCenter1.png" alt="Golden image for Smoothing_control::SampleMaskOriginCenter1" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_SampleMaskOriginCenterCorner2">SampleMaskOriginCenterCorner2</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">75264.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/SampleMaskOriginCenterCorner2-diff.png" alt="Diff result for Smoothing_control::SampleMaskOriginCenterCorner2" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/SampleMaskOriginCenterCorner2.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/SampleMaskOriginCenterCorner2.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/SampleMaskOriginCenterCorner2.png" alt="Source image for Smoothing_control::SampleMaskOriginCenterCorner2" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/SampleMaskOriginCenterCorner2.png" alt="Golden image for Smoothing_control::SampleMaskOriginCenterCorner2" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Smoothing_control_SampleMaskOriginSquareOffset4">SampleMaskOriginSquareOffset4</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">80640.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Smoothing_control/SampleMaskOriginSquareOffset4-diff.png" alt="Diff result for Smoothing_control::SampleMaskOriginSquareOffset4" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/SampleMaskOriginSquareOffset4.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/SampleMaskOriginSquareOffset4.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothing_control/SampleMaskOriginSquareOffset4.png" alt="Source image for Smoothing_control::SampleMaskOriginSquareOffset4" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothing_control/SampleMaskOriginSquareOffset4.png" alt="Golden image for Smoothing_control::SampleMaskOriginSquareOffset4" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
 
 
     <h2><a href="Specular.html">Specular</a></h2>
@@ -31485,7 +32276,7 @@
         <h3 id="Stencil_Stencil_REPLACE_DT">Stencil_REPLACE_DT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">38796.0</div></div>
+            <div class="value">40000.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -31569,7 +32360,7 @@
         <h3 id="Stencil_Stencil_ZERO">Stencil_ZERO</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">40000.0</div></div>
+            <div class="value">38796.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -31597,7 +32388,7 @@
         <h3 id="Stencil_Stencil_ZERO_DT">Stencil_ZERO_DT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">38796.0</div></div>
+            <div class="value">40000.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -33938,7 +34729,7 @@
         <h3 id="Texture_border_2D_BorderTex_SZ">2D_BorderTex_SZ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">14193.0</div></div>
+            <div class="value">13969.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -39486,7 +40277,7 @@
         <h3 id="Texture_signed_component_tests_txt_A8R8G8B8_ADD">txt_A8R8G8B8_ADD</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">118615.0</div></div>
+            <div class="value">176609.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -39542,7 +40333,7 @@
         <h3 id="Texture_signed_component_tests_txt_A8R8G8B8_SREVSUB">txt_A8R8G8B8_SREVSUB</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">231649.0</div></div>
+            <div class="value">232240.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -43571,7 +44362,7 @@
         <h3 id="Vertex_shader_rounding_tests_GeometrySubscreen_0.5625">GeometrySubscreen_0.5625</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">145.0</div>
+            <div class="value">inf</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>As GeometrySubscreen_0.0000 with a bias of 0.5625 (exactly 9/16 of a pixel, a 1/16 subpixel boundary).</p>
@@ -43637,7 +44428,7 @@
         <h3 id="Vertex_shader_rounding_tests_GeometrySubscreen_0.9990">GeometrySubscreen_0.9990</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div>
+            <div class="value">145.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>As GeometrySubscreen_0.0000 with a bias of 0.9990 (just under one pixel).</p>
