@@ -322,7 +322,8 @@ jobs:
           EXISTING_PR=$(gh pr list --head "$BRANCH_NAME" --base main --json number --jq '.[0].number')
           if [ -n "$EXISTING_PR" ]; then
             echo "Updating existing PR #${EXISTING_PR}"
-            gh pr edit "$EXISTING_PR" --title "$PR_TITLE" --body "$PR_BODY"
+            # Use the REST API; `gh pr edit` issues a GraphQL query that needs read:org.
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/pulls/${EXISTING_PR}" -f title="$PR_TITLE" -f body="$PR_BODY" > /dev/null
           else
             echo "Creating new PR"
             gh pr create --base main --head "$BRANCH_NAME" --title "$PR_TITLE" --body "$PR_BODY"
