@@ -53,6 +53,10 @@
 </div>
 
 <h2 id="SignedAdd">SignedAdd</h2>
+        <div class="test-case-description">
+        <p>Fills a 128x32 linear A8R8G8B8 surface in texture memory with 0xFFC08040 and renders four vertical strips into it with blend equation V_FUNC_ADD_SIGNED and factors ONE/ONE. Every channel of each strip&#39;s diffuse color has the same byte: 0x01, 0xFF, 0x7F, and 0x80 from left to right. The CPU-read value at the center of each strip is printed. Each destination channel differs, so a single strip shows mid-range arithmetic (0x80), saturation towards 0xFF (0xC0, 0xFF), and saturation towards 0x00 (0x40). The source is added to the destination as a two&#39;s complement byte, saturating at 0x00 and 0xFF: the strips read 0xFFC18141, 0xFEBF7F3F, 0xFFFFFFBF, and 0x7F400000.</p>
+        </div>
+    
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.7.98-master-7bfb7c85378f64f93556c365ea0cc18cb2181dc8/Linux_x86_64/gl_Mesa_NV134/gslv_4.30/Blend_tests/SignedAdd.png" alt="Test result for Blend_tests::SignedAdd" class="inline-image">
 </div>

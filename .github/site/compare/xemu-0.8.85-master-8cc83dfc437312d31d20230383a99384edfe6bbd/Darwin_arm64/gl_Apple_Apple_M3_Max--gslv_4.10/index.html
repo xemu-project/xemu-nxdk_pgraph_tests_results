@@ -6554,7 +6554,12 @@
         <h3 id="Color_zeta_overlap_AdjacentWithAA">AdjacentWithAA</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">inf</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Points a 64x64 A8R8G8B8 color surface at texture memory with 4x square-offset antialiasing enabled, with the Z24S8 zeta surface placed immediately after the end of the color surface (based on the non-antialiased size). A quad with diffuse 0x00A8BF00 is drawn into them with depth writes enabled and the surfaces are then restored to the framebuffer. Nothing is drawn to the framebuffer, so the capture shows only the label text on a dark gray background.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -6606,7 +6611,12 @@
         <h3 id="Color_zeta_overlap_ZetaIntoColor">ZetaIntoColor</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">102255</div></div>
+            <div class="value">102255</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Clears the framebuffer color to 0xFE242424 and zeta to 0, then sets the zeta context DMA to the color DMA object so that both targets share the color buffer. A large quad with diffuse 0xFFFF00FF at Z=192 is drawn with depth test ALWAYS and depth writes enabled. The result is non-deterministic: the quad area is mostly light magenta (labeled C~=0xFF2454FE) with speckled and striped regions of the pure magenta diffuse color that vary between runs. The zeta capture is entirely 0.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -18300,7 +18310,12 @@
         <h3 id="Lighting_Two_Sided_TwoSidedLighting">TwoSidedLighting</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">14660</div></div>
+            <div class="value">14660</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Renders four quads with fixed function lighting, culling disabled, and a single infinite light shining along +Z with diffuse (1.0, 0.0, 0.25), back ambient (0.0, 0.0, 0.25) and back diffuse (0.0, 0.75, 0.35). All material colors come from the material, the scene ambient is 0.031373, the material alpha is 1.0 and the back material alpha is 0.5. In each row, the left quad is front facing with normal (0, 0, 1) and the right quad is back facing with normal (0, 0, -1). The upper row is drawn with NV097_SET_LIGHT_TWO_SIDE_ENABLE true and the lower row with it false. Both front facing quads are opaque red (0xFF, 0x08, 0x48). With two-sided lighting enabled, the back facing quad is lit using the back light colors with the normal negated, giving (0.0, 0.75, 0.6) at half transparency, and appears teal (0x21, 0x81, 0x6E) over the background. With it disabled, the back facing quad receives only the scene ambient and is nearly black (0x08, 0x08, 0x08).</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 

@@ -40,7 +40,11 @@
     <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/color_zeta_overlap_tests.h#L16">src/tests/color_zeta_overlap_tests.h</a></div>
 </div>
 
-<h2 id="AdjacentWithAA">AdjacentWithAA</h2><h3>Failures</h3>
+<h2 id="AdjacentWithAA">AdjacentWithAA</h2>
+        <div class="test-case-description">
+        <p>Points a 64x64 A8R8G8B8 color surface at texture memory with 4x square-offset antialiasing enabled, with the Z24S8 zeta surface placed immediately after the end of the color surface (based on the non-antialiased size). A quad with diffuse 0x00A8BF00 is drawn into them with depth writes enabled and the surfaces are then restored to the framebuffer. Nothing is drawn to the framebuffer, so the capture shows only the label text on a dark gray background.</p>
+        </div>
+    <h3>Failures</h3>
         
         <div class="code-snippet">xemu-v0.8.41-x86_64.AppImage: ../hw/xbox/nv2a/pgraph/gl/surface.c:538: pgraph_gl_surface_invalidate: Assertion `d->pgraph.surface_color.buffer_dirty' failed.
 </div>
@@ -52,16 +56,28 @@
 </div>
         
 <h2 id="AdjacentWithClipOffset_l">AdjacentWithClipOffset_l</h2>
+        <div class="test-case-description">
+        <p>Points a 128x128 linear A8R8G8B8 color surface at texture memory, with the Z24S8 zeta surface placed immediately after the end of the color surface. The surfaces are cleared, the surface clip is set to (1, 1) with a size of 126x126, and a quad with diffuse 0x00A8BF00 is drawn into them with depth writes enabled. The surfaces are then restored to the framebuffer. Nothing is drawn to the framebuffer, so the capture shows only the label text on a dark gray background.</p>
+        </div>
+    
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.41-master-9e58abc95184320d830c3c11628b0d9605614abb/Linux_x86_64/gl_NVIDIA_Corporation_NVIDIA_GeForce_GTX_1070-PCIe-SSE2/gslv_4.00_NVIDIA_via_Cg_compiler/Color_zeta_overlap/AdjacentWithClipOffset_l.png" alt="Test result for Color_zeta_overlap::AdjacentWithClipOffset_l" class="inline-image">
 </div>
     
 <h2 id="AdjacentWithClipOffset_sz">AdjacentWithClipOffset_sz</h2>
+        <div class="test-case-description">
+        <p>Identical to AdjacentWithClipOffset_l, except that the surfaces are swizzled when the clip offset is applied. The capture shows only the label text on a dark gray background.</p>
+        </div>
+    
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.41-master-9e58abc95184320d830c3c11628b0d9605614abb/Linux_x86_64/gl_NVIDIA_Corporation_NVIDIA_GeForce_GTX_1070-PCIe-SSE2/gslv_4.00_NVIDIA_via_Cg_compiler/Color_zeta_overlap/AdjacentWithClipOffset_sz.png" alt="Test result for Color_zeta_overlap::AdjacentWithClipOffset_sz" class="inline-image">
 </div>
     
 <h2 id="ColorIntoZeta">ColorIntoZeta</h2>
+        <div class="test-case-description">
+        <p>Clears the framebuffer color to 0xFE242424 and zeta to 0, then sets the color context DMA to the zeta DMA object so that both targets share the zeta buffer. A quad with diffuse 0x00BFFF00 at Z=0 is drawn with depth test ALWAYS and depth writes enabled. The color DMA is restored and the color buffer is cleared again, so the color capture shows only the label text on the dark gray background. The result is non-deterministic: within the quad, the zeta capture mostly holds the drawn color (labeled ZB~=0x00BFFF00), with a speckled stair-stepped band of other values that varies between runs. The zeta buffer outside the quad remains 0.</p>
+        </div>
+    
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.41-master-9e58abc95184320d830c3c11628b0d9605614abb/Linux_x86_64/gl_NVIDIA_Corporation_NVIDIA_GeForce_GTX_1070-PCIe-SSE2/gslv_4.00_NVIDIA_via_Cg_compiler/Color_zeta_overlap/ColorIntoZeta.png" alt="Test result for Color_zeta_overlap::ColorIntoZeta" class="inline-image">
 </div>
@@ -72,6 +88,10 @@
 </div>
     
 <h2 id="Swap">Swap</h2>
+        <div class="test-case-description">
+        <p>Clears the framebuffer color to 0xFE242424 and zeta to 0, then swaps the color and zeta context DMA objects and draws a large quad with diffuse 0x00A8BF00 at Z=180 with depth test ALWAYS and depth writes enabled. Both DMA objects are then restored. The color capture shows a solid red quad (labeled C=0xFF2416E9) and the zeta capture holds the drawn color (labeled ZB=0x00A8BF00) within the quad and 0 elsewhere.</p>
+        </div>
+    
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.41-master-9e58abc95184320d830c3c11628b0d9605614abb/Linux_x86_64/gl_NVIDIA_Corporation_NVIDIA_GeForce_GTX_1070-PCIe-SSE2/gslv_4.00_NVIDIA_via_Cg_compiler/Color_zeta_overlap/Swap.png" alt="Test result for Color_zeta_overlap::Swap" class="inline-image">
 </div>
@@ -82,6 +102,10 @@
 </div>
     
 <h2 id="ZetaIntoColor">ZetaIntoColor</h2>
+        <div class="test-case-description">
+        <p>Clears the framebuffer color to 0xFE242424 and zeta to 0, then sets the zeta context DMA to the color DMA object so that both targets share the color buffer. A large quad with diffuse 0xFFFF00FF at Z=192 is drawn with depth test ALWAYS and depth writes enabled. The result is non-deterministic: the quad area is mostly light magenta (labeled C~=0xFF2454FE) with speckled and striped regions of the pure magenta diffuse color that vary between runs. The zeta capture is entirely 0.</p>
+        </div>
+    
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.41-master-9e58abc95184320d830c3c11628b0d9605614abb/Linux_x86_64/gl_NVIDIA_Corporation_NVIDIA_GeForce_GTX_1070-PCIe-SSE2/gslv_4.00_NVIDIA_via_Cg_compiler/Color_zeta_overlap/ZetaIntoColor.png" alt="Test result for Color_zeta_overlap::ZetaIntoColor" class="inline-image">
 </div>

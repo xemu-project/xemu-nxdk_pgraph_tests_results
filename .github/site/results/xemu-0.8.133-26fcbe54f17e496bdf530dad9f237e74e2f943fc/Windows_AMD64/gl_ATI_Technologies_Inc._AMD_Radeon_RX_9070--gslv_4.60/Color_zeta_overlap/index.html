@@ -40,7 +40,11 @@
     <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/color_zeta_overlap_tests.h#L16">src/tests/color_zeta_overlap_tests.h</a></div>
 </div>
 
-<h2 id="AdjacentWithAA">AdjacentWithAA</h2><h3>Failures</h3>
+<h2 id="AdjacentWithAA">AdjacentWithAA</h2>
+        <div class="test-case-description">
+        <p>Points a 64x64 A8R8G8B8 color surface at texture memory with 4x square-offset antialiasing enabled, with the Z24S8 zeta surface placed immediately after the end of the color surface (based on the non-antialiased size). A quad with diffuse 0x00A8BF00 is drawn into them with depth writes enabled and the surfaces are then restored to the framebuffer. Nothing is drawn to the framebuffer, so the capture shows only the label text on a dark gray background.</p>
+        </div>
+    <h3>Failures</h3>
         
         <div class="code-snippet">Assertion failed: d->pgraph.surface_color.buffer_dirty, file ../hw/xbox/nv2a/pgraph/gl/surface.c, line 574
 </div>
@@ -51,7 +55,11 @@
         <div class="code-snippet">Assertion failed: d->pgraph.surface_color.buffer_dirty, file ../hw/xbox/nv2a/pgraph/gl/surface.c, line 574
 </div>
         
-<h2 id="ZetaIntoColor">ZetaIntoColor</h2><h3>Failures</h3>
+<h2 id="ZetaIntoColor">ZetaIntoColor</h2>
+        <div class="test-case-description">
+        <p>Clears the framebuffer color to 0xFE242424 and zeta to 0, then sets the zeta context DMA to the color DMA object so that both targets share the color buffer. A large quad with diffuse 0xFFFF00FF at Z=192 is drawn with depth test ALWAYS and depth writes enabled. The result is non-deterministic: the quad area is mostly light magenta (labeled C~=0xFF2454FE) with speckled and striped regions of the pure magenta diffuse color that vary between runs. The zeta capture is entirely 0.</p>
+        </div>
+    <h3>Failures</h3>
         
         <div class="code-snippet">Assertion failed: glGetError() == GL_NO_ERROR, file ../hw/xbox/nv2a/pgraph/gl/display.c, line 391
 </div>

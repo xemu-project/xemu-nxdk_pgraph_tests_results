@@ -58,7 +58,12 @@
     <h3 id="ZetaIntoColor">ZetaIntoColor</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>
-        <div class="value">102255.0</div></div>
+        <div class="value">102255.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Clears the framebuffer color to 0xFE242424 and zeta to 0, then sets the zeta context DMA to the color DMA object so that both targets share the color buffer. A large quad with diffuse 0xFFFF00FF at Z=192 is drawn with depth test ALWAYS and depth writes enabled. The result is non-deterministic: the quad area is mostly light magenta (labeled C~=0xFF2454FE) with speckled and striped regions of the pure magenta diffuse color that vary between runs. The zeta capture is entirely 0.</p>
+        </div>
+    </div>
 
     <div class="comparison-image-set">
 

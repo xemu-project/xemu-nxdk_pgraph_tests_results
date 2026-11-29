@@ -34,6 +34,10 @@
 </div>
 
 <h2 id="TwoSidedLighting">TwoSidedLighting</h2>
+        <div class="test-case-description">
+        <p>Renders four quads with fixed function lighting, culling disabled, and a single infinite light shining along +Z with diffuse (1.0, 0.0, 0.25), back ambient (0.0, 0.0, 0.25) and back diffuse (0.0, 0.75, 0.35). All material colors come from the material, the scene ambient is 0.031373, the material alpha is 1.0 and the back material alpha is 0.5. In each row, the left quad is front facing with normal (0, 0, 1) and the right quad is back facing with normal (0, 0, -1). The upper row is drawn with NV097_SET_LIGHT_TWO_SIDE_ENABLE true and the lower row with it false. Both front facing quads are opaque red (0xFF, 0x08, 0x48). With two-sided lighting enabled, the back facing quad is lit using the back light colors with the normal negated, giving (0.0, 0.75, 0.6) at half transparency, and appears teal (0x21, 0x81, 0x6E) over the background. With it disabled, the back facing quad receives only the scene ambient and is nearly black (0x08, 0x08, 0x08).</p>
+        </div>
+    
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.47-master-f82c6865fc27a07f52470e0a1da30151b130b4a2/Linux_x86_64/gl_NVIDIA_Corporation_NVIDIA_GeForce_GTX_1070-PCIe-SSE2/gslv_4.00_NVIDIA_via_Cg_compiler/Lighting_Two_Sided/TwoSidedLighting.png" alt="Test result for Lighting_Two_Sided::TwoSidedLighting" class="inline-image">
 </div>

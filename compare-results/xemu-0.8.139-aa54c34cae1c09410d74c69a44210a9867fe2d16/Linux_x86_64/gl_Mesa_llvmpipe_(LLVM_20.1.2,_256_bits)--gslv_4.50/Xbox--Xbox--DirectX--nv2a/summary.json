@@ -3637,6 +3637,7 @@
     "ZMinMaxControl:Ctrl_ZCLAMP_IgnW",
     "ZMinMaxControl:Ctrl_ZCULL",
     "ZMinMaxControl:Ctrl_ZCULL_IgnW",
+    "ZMinMaxControl:NearPlaneBoundaryPassthrough",
     "ZPass_pixel_count:ZPass",
     "ZPass_pixel_count:ZPassLineWidth-0x0000",
     "ZPass_pixel_count:ZPassLineWidth-0x0000_ZB",
