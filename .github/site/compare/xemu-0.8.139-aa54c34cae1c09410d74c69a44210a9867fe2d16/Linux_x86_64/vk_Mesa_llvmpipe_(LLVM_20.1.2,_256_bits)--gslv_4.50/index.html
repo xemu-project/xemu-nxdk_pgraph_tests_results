@@ -8485,7 +8485,7 @@
         <h3 id="Blend_tests_SignedAddTriangleStrip">SignedAddTriangleStrip</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">3168.0</div>
+            <div class="value">3408.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Renders twelve 32x32 cells into a 384x32 linear A8R8G8B8 surface in texture memory pre-filled with 0x10101010, with a Z24S8 zeta buffer, blend equation V_FUNC_ADD_SIGNED and factors ONE/ONE, depth and stencil tests disabled, flat shading, front face CCW, and cull face BACK. Each cell is one begin/end pair drawing a TRIANGLE_STRIP of five vertices at (0,0), (0,32), (32,0), (0,0), (0,32) relative to the cell, so all three triangles cover the same pixels. The first and third triangles are counter-clockwise on screen; the second, whose vertex order the strip reverses, is clockwise. Diffuse colors have the same byte in all channels: 0xEC, 0x04, 0x08, 0x40, 0x20 with FLAT_SHADE_OP FIRST and 0x40, 0x20, 0xEC, 0x04, 0x08 with LAST, so the provoking vertices of the three triangles (vertex i for FIRST, i + 2 for LAST) have bytes 0xEC, 0x04, 0x08 in draw order. From left to right, the cells cover every combination of submission (inline SET_VERTEX4F vertices, DRAW_ARRAYS, ARRAY_ELEMENT16/32 inline elements), FLAT_SHADE_OP (FIRST, LAST), and culling (off, on). The CPU-read value at (10, 10) in each cell is printed. Each triangle is applied in draw order and saturated before the next, so 0x10 - 0x14 saturates to 0x00 and then 0x04 and 0x08 are added. Cells without culling read 0x0C0C0C0C. With culling, the clockwise second triangle is discarded and the cells read 0x08080808.</p>
@@ -22426,7 +22426,7 @@
         <h3 id="Image_blit_BlitBeyondWidth">BlitBeyondWidth</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">244803.0</div>
+            <div class="value">246056.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Demonstrates the interaction between 0x9F image blit operations and assigned GPU tiles. A blit operation is configured with a target smaller than the source. The target address is set within an active GPU tile such that the blit would extend beyond the end of the tile and a guard value is tested to prove that the blit is clipped to stay within the tile. A similar blit is performed outside of the tile, demonstrating that unprotected blits may overdraw the target region.</p>
@@ -22459,7 +22459,7 @@
         <h3 id="Image_blit_BlitRenderBlit">BlitRenderBlit</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div>
+            <div class="value">10167.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Blits an image into a render surface, then performs a 3d render on top of the surface, then another blit on top of the composited two. Finally does a srccopy to blit the finished composition to the framebuffer. Demonstrates apparent incorrect ordering in various versions of xemu.</p>
@@ -22492,7 +22492,7 @@
         <h3 id="Image_blit_DirtyOverlappedDestSurf">DirtyOverlappedDestSurf</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div>
+            <div class="value">13312.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Performs a 3d render into the backbuffer, then a 2D srccopy that completely overwrites it. Finally performs another 3d render, demonstrating incorrect behavior in various versions of xemu.</p>
@@ -22525,7 +22525,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B44400000">ImgBlt_BLENDAND_XRGB_B44400000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">2947.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22553,7 +22553,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B444FFFFF">ImgBlt_BLENDAND_XRGB_B444FFFFF</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">2947.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22581,7 +22581,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B66800000">ImgBlt_BLENDAND_XRGB_B66800000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">5632.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22609,7 +22609,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B7F800000">ImgBlt_BLENDAND_XRGB_B7F800000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">5632.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22637,7 +22637,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B7FFFFFFF">ImgBlt_BLENDAND_XRGB_B7FFFFFFF</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">5632.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22665,7 +22665,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B44400000">ImgBlt_BLENDAND_ZRGB_B44400000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">2947.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22693,7 +22693,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B444FFFFF">ImgBlt_BLENDAND_ZRGB_B444FFFFF</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">2947.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22721,7 +22721,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B66800000">ImgBlt_BLENDAND_ZRGB_B66800000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">5632.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22749,7 +22749,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B7F800000">ImgBlt_BLENDAND_ZRGB_B7F800000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">5632.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22777,7 +22777,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_0_0_640_480">ImgBlt_Clip_0_0_640_480</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div>
+            <div class="value">5632.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Demonstrates expected behavior of the contextual clip rectangle (class 0x19) during image blits.</p>
@@ -22810,7 +22810,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_300_200_16_24">ImgBlt_Clip_300_200_16_24</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">13733.0</div></div>
+            <div class="value">14617.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22838,7 +22838,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_0_0">ImgBlt_Clip_320_240_0_0</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">14117.0</div></div>
+            <div class="value">14681.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22866,7 +22866,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_0_10">ImgBlt_Clip_320_240_0_10</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">14117.0</div></div>
+            <div class="value">14681.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22894,7 +22894,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_1_1">ImgBlt_Clip_320_240_1_1</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">14116.0</div></div>
+            <div class="value">14680.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22922,7 +22922,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_640_480">ImgBlt_Clip_320_240_640_480</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">10822.0</div></div>
+            <div class="value">11386.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22950,7 +22950,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_64_40">ImgBlt_Clip_320_240_64_40</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">11735.0</div></div>
+            <div class="value">12299.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -22978,7 +22978,7 @@
         <h3 id="Image_blit_ImgBlt_SRCCOPY_ARGB_B00000000">ImgBlt_SRCCOPY_ARGB_B00000000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">5632.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -23006,7 +23006,7 @@
         <h3 id="Image_blit_ImgBlt_SRCCOPY_XRGB_B00000000">ImgBlt_SRCCOPY_XRGB_B00000000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">5632.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -23034,7 +23034,7 @@
         <h3 id="Image_blit_ImgBlt_SRCCOPY_ZRGB_B00000000">ImgBlt_SRCCOPY_ZRGB_B00000000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div></div>
+            <div class="value">5632.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -32723,7 +32723,7 @@
         <h3 id="Stencil_Stencil_ZERO">Stencil_ZERO</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">38463.0</div></div>
+            <div class="value">40000.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -32751,7 +32751,7 @@
         <h3 id="Stencil_Stencil_ZERO_DT">Stencil_ZERO_DT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">40000.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -40640,7 +40640,7 @@
         <h3 id="Texture_signed_component_tests_txt_A8R8G8B8_ADD">txt_A8R8G8B8_ADD</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">128353.0</div></div>
+            <div class="value">141227.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -40696,7 +40696,7 @@
         <h3 id="Texture_signed_component_tests_txt_A8R8G8B8_SREVSUB">txt_A8R8G8B8_SREVSUB</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">231665.0</div></div>
+            <div class="value">231715.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -45253,7 +45253,7 @@
         <h3 id="Vertex_shader_rounding_tests_RenderTarget">RenderTarget</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4275.0</div>
+            <div class="value">81225.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Points the color surface at a 128x128 render target that is prefilled with translucent magenta, sets the viewport offset to (320.53125, 240.53125) and the viewport scale to (320, -240, 16777215), and draws a quad from (-1, 1) to (1, -1) with a manually loaded vertex program ending in the XDK screen space epilogue (MUL by c[58], RCC of w, MAD with c[59]). The render target is then drawn to the screen with the fixed function pipeline. Magenta shows texels the quad did not cover.</p>
@@ -45286,7 +45286,7 @@
         <h3 id="Vertex_shader_rounding_tests_TopLeftRaster">TopLeftRaster</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div>
+            <div class="value">22625.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Tests the rasterizer&#39;s top-left fill rule and 1/16 subpixel snapping through a passthrough vertex shader. Draws thin vertical quads and triangles whose left edges sit at x + 0.5 (or the next float below it) and step by 1/16 pixel, a 0.2 pixel wide quad that should be invisible without multisampling, quads stacked to share edges at x + 0.5625, black to white horizontal gradient quads whose expected interpolated colors are 0x808080, 0x808080 and 0x000000 from top to bottom, and the same edge patterns rotated to horizontal on the right side of the screen.</p>
@@ -45319,7 +45319,7 @@
         <h3 id="Vertex_shader_rounding_tests_TopLeftRaster_Fixed">TopLeftRaster_Fixed</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div>
+            <div class="value">22625.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>As TopLeftRaster, but the geometry is drawn through the fixed function pipeline with identity model view and projection matrices and a zero viewport scale and offset. </p>
