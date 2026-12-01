@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Color_zeta_overlap : xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a:Linux_x86_64:gl_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits):gslv_4.50 vs Xbox_Hardware</title>
+    <link rel="stylesheet" href="../../../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    
+      <a href="../../../../results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits)--gslv_4.50/index.html#Xbox_Hardware"><img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Arrow_chevron_up_in_sharp_solid_style.svg" width="32" alt="Navigate up one level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Color_zeta_overlap : xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a:Linux_x86_64:gl_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits):gslv_4.50 vs Xbox_Hardware</h1>
+
+<div class="label-value-grid">
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests behavior when the color buffer and z/stencil buffers overlap in RAM.</div>
+    
+        <div class="test-description-line">WARNING: These tests are non-deterministic on Xbox hardware. The primary intent of these tests is to verify that emulators do not crash.</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/color_zeta_overlap_tests.h#L16">src/tests/color_zeta_overlap_tests.h</a></div>
+    <div class="label">Golden results</div>
+    <div class="value"><a href="https://abaire.github.io/nxdk_pgraph_tests_golden_results/results/Color_zeta_overlap/index.html">https://abaire.github.io/nxdk_pgraph_tests_golden_results/results/Color_zeta_overlap/index.html</a></div>
+</div>
+
+
+
+    <h3 id="ColorIntoZeta_ZB">ColorIntoZeta_ZB</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">12890.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_zeta_overlap/ColorIntoZeta_ZB-diff.png" alt="Diff result for Color_zeta_overlap::ColorIntoZeta_ZB" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorIntoZeta_ZB.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ColorIntoZeta_ZB.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorIntoZeta_ZB.png" alt="Source image for Color_zeta_overlap::ColorIntoZeta_ZB" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ColorIntoZeta_ZB.png" alt="Golden image for Color_zeta_overlap::ColorIntoZeta_ZB" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="ColorMaskedZetaOntoColor">ColorMaskedZetaOntoColor</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">25512.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Uses a 128x128 A8R8G8B8 color surface (C) and a Z24S8 zeta surface (Z), both linear and located in texture memory. C is filled with a red backdrop with color writes, depth test (ALWAYS) and depth writes enabled. The zeta target is then moved onto C&#39;s address without modifying the color target, color writes are disabled, and a quad covering the left half of the surface is drawn with depth test ALWAYS and depth writes enabled. C is rendered to the framebuffer at 2x scale, and the CPU-read values of one pixel from the middle of the left half and one from the middle of the right half are printed below it. The left half is yellow-green and reads 0xDC87FC33: the upper 24 bits hold the written depth and the low byte (stencil in Z24S8) retains the backdrop&#39;s 0x33. The right half retains the red backdrop and reads 0xFFAA3333.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_zeta_overlap/ColorMaskedZetaOntoColor-diff.png" alt="Diff result for Color_zeta_overlap::ColorMaskedZetaOntoColor" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorMaskedZetaOntoColor.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ColorMaskedZetaOntoColor.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorMaskedZetaOntoColor.png" alt="Source image for Color_zeta_overlap::ColorMaskedZetaOntoColor" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ColorMaskedZetaOntoColor.png" alt="Golden image for Color_zeta_overlap::ColorMaskedZetaOntoColor" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="ColorWriteIntoStencil">ColorWriteIntoStencil</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">32844.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Uses a 128x128 region (S) that is bound as both an A8R8G8B8 color surface and a Z24S8 zeta surface, and a separate 128x128 A8R8G8B8 color surface (C) filled with red, both linear and located in texture memory. Each word of S is filled by the CPU with stencil 0x80 and minimum depth in the left half or maximum depth in the right half. With only blue color writes enabled, depth writes disabled, and depth test LESS, a quad with blue 0x40 covering S is drawn at a depth between near and far. The color target is then moved to C without modifying the zeta target and a green quad covering C is drawn with stencil test NOTEQUAL 0x80. C is rendered to the framebuffer at 2x scale and the CPU-read words of S at the center of each quadrant are printed below it. Blue occupies the stencil byte of Z24S8: the right half of S reads 0xFFFFFF40 and is green in C, while the left half reads 0x00000080 and C remains red.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_zeta_overlap/ColorWriteIntoStencil-diff.png" alt="Diff result for Color_zeta_overlap::ColorWriteIntoStencil" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorWriteIntoStencil.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ColorWriteIntoStencil.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorWriteIntoStencil.png" alt="Source image for Color_zeta_overlap::ColorWriteIntoStencil" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ColorWriteIntoStencil.png" alt="Golden image for Color_zeta_overlap::ColorWriteIntoStencil" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="ReadOnlyZetaOntoColor">ReadOnlyZetaOntoColor</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">32992.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Uses the same surfaces as ColorMaskedZetaOntoColor. The left half of C is filled with 0x00000000 and the right half with 0xFFFFFFFF (the minimum and maximum Z24S8 depth values when the memory is interpreted as zeta). The zeta target is then moved onto C&#39;s address, depth writes are disabled, and a green quad covering the whole surface is drawn at a depth between near and far with depth test LESS and color writes enabled. C is rendered to the framebuffer at 2x scale, and the CPU-read values of one pixel from the middle of each half are printed below it. The depth test reads the shared memory: the left half fails the test and remains black (0x00000000) and the right half passes and is green (0xFF33FF33).</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_zeta_overlap/ReadOnlyZetaOntoColor-diff.png" alt="Diff result for Color_zeta_overlap::ReadOnlyZetaOntoColor" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ReadOnlyZetaOntoColor.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ReadOnlyZetaOntoColor.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ReadOnlyZetaOntoColor.png" alt="Source image for Color_zeta_overlap::ReadOnlyZetaOntoColor" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ReadOnlyZetaOntoColor.png" alt="Golden image for Color_zeta_overlap::ReadOnlyZetaOntoColor" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="SignedBlendIntoStencil">SignedBlendIntoStencil</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">32814.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Identical to ColorWriteIntoStencil, except that blending is enabled with equation V_FUNC_ADD_SIGNED and factors ONE/ONE, and the top half of S is drawn with blue 0xC0 and the bottom half with blue 0x40. The blend adds the source as a two&#39;s complement byte to the stencil byte: the top right of S reads 0xFFFFFF40 (0x80 - 0x40), the bottom right 0xFFFFFFC0 (0x80 + 0x40), and the left half 0x00000080. The right half of C is green and the left half remains red. </p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_zeta_overlap/SignedBlendIntoStencil-diff.png" alt="Diff result for Color_zeta_overlap::SignedBlendIntoStencil" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/SignedBlendIntoStencil.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/SignedBlendIntoStencil.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/SignedBlendIntoStencil.png" alt="Source image for Color_zeta_overlap::SignedBlendIntoStencil" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/SignedBlendIntoStencil.png" alt="Golden image for Color_zeta_overlap::SignedBlendIntoStencil" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="ZetaIntoColor">ZetaIntoColor</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">105559.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Clears the framebuffer color to 0xFE242424 and zeta to 0, then sets the zeta context DMA to the color DMA object so that both targets share the color buffer. A large quad with diffuse 0xFFFF00FF at Z=192 is drawn with depth test ALWAYS and depth writes enabled. The result is non-deterministic: the quad area is mostly light magenta (labeled C~=0xFF2454FE) with speckled and striped regions of the pure magenta diffuse color that vary between runs. The zeta capture is entirely 0.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_zeta_overlap/ZetaIntoColor-diff.png" alt="Diff result for Color_zeta_overlap::ZetaIntoColor" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ZetaIntoColor.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ZetaIntoColor.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ZetaIntoColor.png" alt="Source image for Color_zeta_overlap::ZetaIntoColor" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ZetaIntoColor.png" alt="Golden image for Color_zeta_overlap::ZetaIntoColor" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div></div>
+
+    <script src="../../../../script.js"></script>
+</body>
+</html>
