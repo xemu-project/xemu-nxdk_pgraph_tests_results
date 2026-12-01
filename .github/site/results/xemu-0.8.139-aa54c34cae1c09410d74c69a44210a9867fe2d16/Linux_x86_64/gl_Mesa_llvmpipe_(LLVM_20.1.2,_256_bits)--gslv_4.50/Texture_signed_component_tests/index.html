@@ -160,7 +160,7 @@
     
 <h2 id="BumpEnvLuminance">BumpEnvLuminance</h2>
         <div class="test-case-description">
-        <p>Renders a grid of patches using PS_TEXTUREMODES_BUMPENVMAP_LUM on stage 1 with a constant texture coordinate of (0.5, 0.5), a bump environment matrix of all zeros, and stage 1 sampling a solid white 256x256 A8R8G8B8 texture. Stage 0 is a swizzled A8R8G8B8 texture with R set to the value printed above the column (00, 01, 40, 7F, 80, 81, C0, FF), B and G set to 0 and alpha set to FF. Every patch outputs stage 1 unmodified. Rows set the stage 1 NV097_SET_TEXTURE_SET_BUMP_ENV_SCALE and NV097_SET_TEXTURE_SET_BUMP_ENV_OFFSET to 1 and 0 (s1 o0) or 0.5 and 0.5 (s.5 o.5) with no sign flags (U) or only RSIGNED (R) set on stage 0. The U and R rows are identical. s1 o0 reads 0, 1, 64, 127, 128, 129, 192, and 255 across the columns, and s.5 o.5 reads 127, 128, 159, 191, 191, 192, 223, and 255. </p>
+        <p>Renders a grid of patches using PS_TEXTUREMODES_BUMPENVMAP_LUM on stage 1 with a constant texture coordinate of (0.5, 0.5), a bump environment matrix of all zeros, and stage 1 sampling a solid white 256x256 A8R8G8B8 texture. Stage 0 is a swizzled A8R8G8B8 texture with R set to the value printed above the column (00, 01, 40, 7F, 80, 81, C0, FF), B and G set to 0 and alpha set to FF. Every patch outputs stage 1 unmodified. Rows set the stage 1 NV097_SET_TEXTURE_SET_BUMP_ENV_SCALE and NV097_SET_TEXTURE_SET_BUMP_ENV_OFFSET to 1 and 0 (s1 o0) or 0.5 and 0.5 (s.5 o.5) with no sign flags (U) or only RSIGNED (R) set on stage 0. The U and R rows are identical. s1 o0 reads 0, 1, 64, 127, 128, 129, 192, and 255 across the columns, and s.5 o.5 reads 127, 128, 159, 191, 191, 192, 223, and 255.</p>
         </div>
     
 <div class="image-container">
