@@ -92,6 +92,15 @@
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Combiner/Mux.png" alt="Test result for Combiner::Mux" class="inline-image">
 </div>
     
+<h2 id="SameDestination">SameDestination</h2>
+        <div class="test-case-description">
+        <p>Writes more than one of a general combiner stage&#39;s AB, CD and AB + CD (SUM) outputs to R0 and displays R0. Each quad is labelled with the outputs that name R0; the rest are discarded. The top row uses the RGB portion with AB = red, CD = green and SUM = yellow. The bottom row uses the alpha portion with AB = 0.25, CD = 0.5 and SUM = 0.75 and displays R0.a as grey. On hardware every quad shows the CD value: green in the top row and 50% grey in the bottom row. This includes &#34;AB SUM&#34;, where CD is discarded. </p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Combiner/SameDestination.png" alt="Test result for Combiner::SameDestination" class="inline-image">
+</div>
+    
 <h2 id="ShiftClamping">ShiftClamping</h2>
         <div class="test-case-description">
         <p>Validates clamping behavior combined with combiner output shift and bias operations (OP_IDENTITY, OP_SHIFT_RIGHT_1, OP_BIAS, OP_SHIFT_LEFT_1, OP_SHIFT_LEFT_1_BIAS, OP_SHIFT_LEFT_2). Each rectangular quad is split in half: the left half displays the actual tested combiner result, while the right half displays the forced exact expected reference value. Demonstrates post-shift/bias clamping on sums exceeding 1.0 (internal accumulator headroom is preserved before scale/bias) and verifies positive saturation.</p>
@@ -130,7 +139,7 @@
     
 <h2 id="SpecularR0Sum">SpecularR0Sum</h2>
         <div class="test-case-description">
-        <p>Validates final combiner SRC_SPEC_R0_SUM (R0 + Specular) across general combiner output operations (IDENTITY, OP_SHIFT_LEFT_1, OP_SHIFT_LEFT_2, OP_SHIFT_RIGHT_1, OP_BIAS, OP_SHIFT_LEFT_1_BIAS) with specular zeroed. Each quad is split into tested (left) and expected reference (right) halves, comparing direct SRC_R0 against SRC_SPEC_R0_SUM to isolate emulator discrepancies under bias operations. </p>
+        <p>Validates final combiner SRC_SPEC_R0_SUM (R0 + Specular) across general combiner output operations (IDENTITY, OP_SHIFT_LEFT_1, OP_SHIFT_LEFT_2, OP_SHIFT_RIGHT_1, OP_BIAS, OP_SHIFT_LEFT_1_BIAS) with specular zeroed. Each quad is split into tested (left) and expected reference (right) halves, comparing direct SRC_R0 against SRC_SPEC_R0_SUM to isolate emulator discrepancies under bias operations.</p>
         </div>
     
 <div class="image-container">

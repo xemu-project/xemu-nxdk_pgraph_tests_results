@@ -45,7 +45,7 @@
     </div>
     
     <div class="label">Suite class def</div>
-    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/pixel_shader_tests.h#L14">src/tests/pixel_shader_tests.h</a></div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/pixel_shader_tests.h#L17">src/tests/pixel_shader_tests.h</a></div>
 </div>
 
 <h2 id="BumpEnvMap">BumpEnvMap</h2>
@@ -100,6 +100,132 @@
     
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW.png" alt="Test result for Pixel_shader::DotZW" class="inline-image">
+</div>
+    
+<h2 id="DotZW_HILO_A8B8G8R8">DotZW_HILO_A8B8G8R8</h2>
+        <div class="test-case-description">
+        <p>As DotZW_HILO_A8R8G8B8 with an A8B8G8R8 texture (alpha 0x12, red 0x78, green 0x56, blue 0x34). The rows print 0x001277, 0x005633, 0x001234 and 0x000036.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_A8B8G8R8.png" alt="Test result for Pixel_shader::DotZW_HILO_A8B8G8R8" class="inline-image">
+</div>
+    
+<h2 id="DotZW_HILO_A8B8G8R8_ZB">DotZW_HILO_A8B8G8R8_ZB</h2>
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_A8B8G8R8_ZB.png" alt="Test result for Pixel_shader::DotZW_HILO_A8B8G8R8_ZB" class="inline-image">
+</div>
+    
+<h2 id="DotZW_HILO_A8R8G8B8">DotZW_HILO_A8R8G8B8</h2>
+        <div class="test-case-description">
+        <p>NV097_SET_DOT_RGBMAPPING is 0x044 (dotmap_hilo_1 for stages 1 and 2). Every texel of the 4x4 swizzled stage 0 texture is the 32-bit word 0x12345678 in the listed format. One PS_TEXTUREMODES_DOT_ZW quad is drawn per row on a 24-bit fixed point zeta surface, with tex1/tex2 chosen so the rows compute z = 65535 * HI, z = 65535 * LO, z = 4660 (independent of the texel) and z / w = 65535 * HI / (256 * LO); the 24-bit depth at each quad&#39;s center is printed. HI is formed from the texel&#39;s alpha and red bytes and LO from its green and blue bytes. The rows print 0x001233, 0x005677, 0x001234 and 0x000035.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_A8R8G8B8.png" alt="Test result for Pixel_shader::DotZW_HILO_A8R8G8B8" class="inline-image">
+</div>
+    
+<h2 id="DotZW_HILO_A8R8G8B8_ZB">DotZW_HILO_A8R8G8B8_ZB</h2>
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_A8R8G8B8_ZB.png" alt="Test result for Pixel_shader::DotZW_HILO_A8R8G8B8_ZB" class="inline-image">
+</div>
+    
+<h2 id="DotZW_HILO_B8G8R8A8">DotZW_HILO_B8G8R8A8</h2>
+        <div class="test-case-description">
+        <p>As DotZW_HILO_A8R8G8B8 with a B8G8R8A8 texture (alpha 0x78, red 0x56, green 0x34, blue 0x12). The rows print 0x007855, 0x003411, 0x001234 and 0x00024F.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_B8G8R8A8.png" alt="Test result for Pixel_shader::DotZW_HILO_B8G8R8A8" class="inline-image">
+</div>
+    
+<h2 id="DotZW_HILO_B8G8R8A8_ZB">DotZW_HILO_B8G8R8A8_ZB</h2>
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_B8G8R8A8_ZB.png" alt="Test result for Pixel_shader::DotZW_HILO_B8G8R8A8_ZB" class="inline-image">
+</div>
+    
+<h2 id="DotZW_HILO_R8G8B8A8">DotZW_HILO_R8G8B8A8</h2>
+        <div class="test-case-description">
+        <p>As DotZW_HILO_A8R8G8B8 with an R8G8B8A8 texture (alpha 0x78, red 0x12, green 0x34, blue 0x56). The rows print 0x007811, 0x003455, 0x001234 and 0x00024B.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_R8G8B8A8.png" alt="Test result for Pixel_shader::DotZW_HILO_R8G8B8A8" class="inline-image">
+</div>
+    
+<h2 id="DotZW_HILO_R8G8B8A8_ZB">DotZW_HILO_R8G8B8A8_ZB</h2>
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_R8G8B8A8_ZB.png" alt="Test result for Pixel_shader::DotZW_HILO_R8G8B8A8_ZB" class="inline-image">
+</div>
+    
+<h2 id="DotZW_HILO_X8R8G8B8">DotZW_HILO_X8R8G8B8</h2>
+        <div class="test-case-description">
+        <p>As DotZW_HILO_A8R8G8B8 with an X8R8G8B8 texture. The X byte is read as 0xFF: the rows print 0x00FF33, 0x005677, 0x001234 and 0x0002F3.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_X8R8G8B8.png" alt="Test result for Pixel_shader::DotZW_HILO_X8R8G8B8" class="inline-image">
+</div>
+    
+<h2 id="DotZW_HILO_X8R8G8B8_ZB">DotZW_HILO_X8R8G8B8_ZB</h2>
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_X8R8G8B8_ZB.png" alt="Test result for Pixel_shader::DotZW_HILO_X8R8G8B8_ZB" class="inline-image">
+</div>
+    
+<h2 id="DotZW_Z16">DotZW_Z16</h2>
+        <div class="test-case-description">
+        <p>Stage 0 is a 4x4 A8R8G8B8 texture whose every texel is 0xFFFF0000; with dotmap_zero_to_one, z = tex1.s and w = tex2.s. One 16x16 PS_TEXTUREMODES_DOT_ZW quad is drawn per listed z/w on a 16-bit fixed point zeta surface (vertex z = 0, depth test ALWAYS, depth clip 0..16777216) and the zeta word at each quad&#39;s center is printed. The stored value is the quotient in zeta units with the fraction truncated: 0/1, 0.25/1, 0.5/1 and 1/4 store 0x0000, 1/1 and 1.5/1 store 0x0001, 255/1 stores 0x00FF, 256/1 stores 0x0100, 4096/1 stores 0x1000, and 65535/1 and larger store 0xFFFF.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z16.png" alt="Test result for Pixel_shader::DotZW_Z16" class="inline-image">
+</div>
+    
+<h2 id="DotZW_Z16_ZB">DotZW_Z16_ZB</h2>
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z16_ZB.png" alt="Test result for Pixel_shader::DotZW_Z16_ZB" class="inline-image">
+</div>
+    
+<h2 id="DotZW_Z16F">DotZW_Z16F</h2>
+        <div class="test-case-description">
+        <p>As DotZW_Z16 on a 16-bit floating point zeta surface. The printed words are the raw stored bits: 0/1 stores 0x0000, 0.25/1 and 1/4 store 0x5000, 0.5/1 stores 0x6000, 1/1 stores 0x7000, 1.5/1 stores 0x7800, 255/1 stores 0xEFE0, 256/1 stores 0xF000, and 4096/1 and larger store 0xFFFF.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z16F.png" alt="Test result for Pixel_shader::DotZW_Z16F" class="inline-image">
+</div>
+    
+<h2 id="DotZW_Z16F_ZB">DotZW_Z16F_ZB</h2>
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z16F_ZB.png" alt="Test result for Pixel_shader::DotZW_Z16F_ZB" class="inline-image">
+</div>
+    
+<h2 id="DotZW_Z24">DotZW_Z24</h2>
+        <div class="test-case-description">
+        <p>As DotZW_Z16 on a 24-bit fixed point zeta surface; the printed value is the 24-bit depth with stencil removed. The stored value is the quotient in zeta units with the fraction truncated: 0/1, 0.25/1, 0.5/1 and 1/4 store 0x000000, 1/1 and 1.5/1 store 0x000001, 255/1 stores 0x0000FF, 256/1 stores 0x000100, 4096/1 stores 0x001000, 65535/1 stores 0x00FFFF, 65536/1 stores 0x010000, and 16777215/1 and 16777216/1 store 0xFFFFFF.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z24.png" alt="Test result for Pixel_shader::DotZW_Z24" class="inline-image">
+</div>
+    
+<h2 id="DotZW_Z24_ZB">DotZW_Z24_ZB</h2>
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z24_ZB.png" alt="Test result for Pixel_shader::DotZW_Z24_ZB" class="inline-image">
+</div>
+    
+<h2 id="DotZW_Z24F">DotZW_Z24F</h2>
+        <div class="test-case-description">
+        <p>As DotZW_Z24 on a 24-bit floating point zeta surface; the printed value is the raw 24-bit depth. 0/1 stores 0x000000, 0.25/1 and 1/4 store 0x7D0000, 0.5/1 stores 0x7E0000, 1/1 stores 0x7F0000, 1.5/1 stores 0x7F8000, 255/1 stores 0x86FE00, 256/1 stores 0x870000, 4096/1 stores 0x8B0000, 65535/1 stores 0x8EFFFE, 65536/1 stores 0x8F0000, 16777215/1 stores 0x96FFFF and 16777216/1 stores 0x970000.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z24F.png" alt="Test result for Pixel_shader::DotZW_Z24F" class="inline-image">
+</div>
+    
+<h2 id="DotZW_Z24F_ZB">DotZW_Z24F_ZB</h2>
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z24F_ZB.png" alt="Test result for Pixel_shader::DotZW_Z24F_ZB" class="inline-image">
 </div>
     
 <h2 id="Passthru">Passthru</h2>

@@ -242,7 +242,7 @@
     
 <h2 id="MVZeroW-abs_planar-exp">MVZeroW-abs_planar-exp</h2>
         <div class="test-case-description">
-        <p>Exponential absolute planar fog. The model view w column is replaced with (0, 0, 0, w) so eye xyz are unchanged and eye w is 1 (reference), +0, -0, 1e-6, or -1e-6. The final strip zeroes the entire matrix so eye position is (0, 0, 0, 0). The w 1e-6 strip is entirely fogged. The w 0, w -0, w -1e-6, and w 0 xyz 0 strips are entirely unfogged (w 0 behaves like a large negative distance). Despite the absolute value gen mode, the sign of w is not discarded.</p>
+        <p>Exponential absolute planar fog. The model view w column is replaced with (0, 0, 0, w) so eye xyz are unchanged and eye w is 1 (reference), +0, -0, 1e-6, or -1e-6. The final strip zeroes the entire matrix so eye position is (0, 0, 0, 0). The w 1e-6 strip is entirely fogged. The w 0, w -0, w -1e-6, and w 0 xyz 0 strips are entirely unfogged (w 0 behaves like a large negative distance). Despite the absolute value gen mode, the sign of the distance is not discarded.</p>
         </div>
     
 <div class="image-container">
@@ -260,7 +260,7 @@
     
 <h2 id="MVZeroW-abs_planar-lin">MVZeroW-abs_planar-lin</h2>
         <div class="test-case-description">
-        <p>Linear absolute planar fog. The model view w column is replaced with (0, 0, 0, w) so eye xyz are unchanged and eye w is 1 (reference), +0, -0, 1e-6, or -1e-6. The final strip zeroes the entire matrix so eye position is (0, 0, 0, 0). The w 1e-6 strip is entirely fogged. The w 0, w -0, w -1e-6, and w 0 xyz 0 strips are entirely unfogged (w 0 behaves like a large negative distance). Despite the absolute value gen mode, the sign of w is not discarded.</p>
+        <p>Linear absolute planar fog. The model view w column is replaced with (0, 0, 0, w) so eye xyz are unchanged and eye w is 1 (reference), +0, -0, 1e-6, or -1e-6. The final strip zeroes the entire matrix so eye position is (0, 0, 0, 0). The w 1e-6 strip is entirely fogged. The w 0, w -0, w -1e-6, and w 0 xyz 0 strips are entirely unfogged (w 0 behaves like a large negative distance). Despite the absolute value gen mode, the sign of the distance is not discarded.</p>
         </div>
     
 <div class="image-container">
@@ -305,7 +305,7 @@
     
 <h2 id="MVZeroW-radial-exp2">MVZeroW-radial-exp2</h2>
         <div class="test-case-description">
-        <p>Exponential squared radial fog. The model view w column is replaced with (0, 0, 0, w) so eye xyz are unchanged and eye w is 1 (reference), +0, -0, 1e-6, or -1e-6. The final strip zeroes the entire matrix so eye position is (0, 0, 0, 0). The w 0, w -0, and w 0 xyz 0 strips are entirely unfogged. The w 1e-6 and w -1e-6 strips are entirely fogged (the radial distance is positive regardless of the sign of w). </p>
+        <p>Exponential squared radial fog. The model view w column is replaced with (0, 0, 0, w) so eye xyz are unchanged and eye w is 1 (reference), +0, -0, 1e-6, or -1e-6. The final strip zeroes the entire matrix so eye position is (0, 0, 0, 0). The w 0, w -0, and w 0 xyz 0 strips are entirely unfogged. The w 1e-6 and w -1e-6 strips are entirely fogged (the radial distance is positive regardless of the sign of w).</p>
         </div>
     
 <div class="image-container">

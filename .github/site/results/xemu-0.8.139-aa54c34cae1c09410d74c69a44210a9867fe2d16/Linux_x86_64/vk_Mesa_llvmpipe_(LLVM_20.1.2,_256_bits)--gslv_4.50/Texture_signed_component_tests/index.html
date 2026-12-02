@@ -356,6 +356,15 @@
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_signed_component_tests/RenderToTexture.png" alt="Test result for Texture_signed_component_tests::RenderToTexture" class="inline-image">
 </div>
     
+<h2 id="SignedFilter_Y16">SignedFilter_Y16</h2>
+        <div class="test-case-description">
+        <p>Renders horizontal bars that magnify two adjacent texels using MIN_TENT_LOD0/MAG_TENT_LOD0 filtering, as in FilterDomain, with a 32x4 LU_IMAGE_Y16 (0x35) texture. The left 16 columns hold the left 16-bit value of the pair and the right 16 columns hold the right value. Each bar spans u = 15.5 (center of the last left texel) at its left edge to u = 16.5 (center of the first right texel) at its right edge with v = 2.0. Five 16-bit value pairs are drawn (0000|0100, 0000|FFFF, 7FFF|8000, C000|4000, 5A3C|5A3C), each with three bars: U: no channels signed, RGB &#34;h&#34; readout. S: R, G, and B signed, RGB &#34;h&#34; readout. A: only alpha signed, alpha &#34;h&#34; readout. Green shows the high byte and blue the low byte. Red and alpha are constant: 255 in the U bars, 127 when signed. The U bars filter the unsigned 16-bit value, as in the Texture filter suite&#39;s Filter_Y16: in 0000|0100 blue ramps from 128 to 255 while green stays 128, and in C000|4000 green ramps from 224 to 161 while blue alternates between 128 and 192. The S bars filter the 16-bit value as a signed 16-bit integer, then read each of its bytes as a signed byte: 0000|0100: green stays 128; blue ramps from 129 to 255 over the left half, drops to 1 at the middle, and ramps to 126. 0000|FFFF (0 to -1): green and blue are 128 on the left half and 127 on the right half. 7FFF|8000 (32767 to -32768): green ramps smoothly from 254 to 2 through 128 at the middle; blue is 127 on the left half and 128 on the right half. C000|4000 (-16384 to 16384): green ramps smoothly from 64 to 191 through 127-128 at the middle; blue alternates between 0 and 128 along the bar. 5A3C|5A3C: constant 127, 218, 188. The A bars are constant 127.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_signed_component_tests/SignedFilter_Y16.png" alt="Test result for Texture_signed_component_tests::SignedFilter_Y16" class="inline-image">
+</div>
+    
 <h2 id="txt_A8R8G8B8_ADD">txt_A8R8G8B8_ADD</h2>
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_signed_component_tests/txt_A8R8G8B8_ADD.png" alt="Test result for Texture_signed_component_tests::txt_A8R8G8B8_ADD" class="inline-image">

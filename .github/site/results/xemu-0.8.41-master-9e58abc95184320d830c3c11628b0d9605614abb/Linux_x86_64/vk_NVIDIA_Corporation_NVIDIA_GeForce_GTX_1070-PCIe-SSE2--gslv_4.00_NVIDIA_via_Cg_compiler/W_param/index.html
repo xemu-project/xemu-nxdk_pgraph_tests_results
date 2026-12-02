@@ -29,56 +29,101 @@
 
     <div class="label">GLSL version</div>
     <div class="value">4.00 NVIDIA via Cg compiler</div>
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests how vertices whose w is zero, infinite, negative, or extremely small or large are rasterized and interpolated, with the fixed function pipeline and with vertex programs.</div>
+    </div>
+    
     <div class="label">Suite class def</div>
-    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/w_param_tests.h#L11">src/tests/w_param_tests.h</a></div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/w_param_tests.h#L15">src/tests/w_param_tests.h</a></div>
 </div>
 
 <h2 id="ff_w_zero__bitri">ff_w_zero__bitri</h2>
+        <div class="test-case-description">
+        <p>Fixed function with the XDK default viewport and matrices, texture perspective disabled and a 256x256 cyan and black checkerboard texture. Two triangles form a quad with corners at (-1.75, 1.75) to (1.75, -1.75); the top-left corner has w = 0 and the others w = 1. The triangle with the w = 0 corner is solid black and reaches the top and left edges of the screen. The other triangle shows a fine checkerboard.</p>
+        </div>
+    
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.41-master-9e58abc95184320d830c3c11628b0d9605614abb/Linux_x86_64/vk_NVIDIA_Corporation_NVIDIA_GeForce_GTX_1070-PCIe-SSE2/gslv_4.00_NVIDIA_via_Cg_compiler/W_param/ff_w_zero__bitri.png" alt="Test result for W_param::ff_w_zero__bitri" class="inline-image">
 </div>
     
 <h2 id="ff_w_zero__bitri_tex_persp">ff_w_zero__bitri_tex_persp</h2>
+        <div class="test-case-description">
+        <p>As ff_w_zero__bitri with texture perspective enabled. Both triangles show the checkerboard. In the triangle with the w = 0 corner the cells grow into large diamonds towards the top left, reaching the top and left edges of the screen.</p>
+        </div>
+    
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.41-master-9e58abc95184320d830c3c11628b0d9605614abb/Linux_x86_64/vk_NVIDIA_Corporation_NVIDIA_GeForce_GTX_1070-PCIe-SSE2/gslv_4.00_NVIDIA_via_Cg_compiler/W_param/ff_w_zero__bitri_tex_persp.png" alt="Test result for W_param::ff_w_zero__bitri_tex_persp" class="inline-image">
 </div>
     
 <h2 id="ff_w_zero__quad">ff_w_zero__quad</h2>
+        <div class="test-case-description">
+        <p>As ff_w_zero__bitri, drawn as a single quad. The quad is drawn as cyan and black diagonal stripes running from the upper left to the lower right, reaching the top and left edges of the screen.</p>
+        </div>
+    
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.41-master-9e58abc95184320d830c3c11628b0d9605614abb/Linux_x86_64/vk_NVIDIA_Corporation_NVIDIA_GeForce_GTX_1070-PCIe-SSE2/gslv_4.00_NVIDIA_via_Cg_compiler/W_param/ff_w_zero__quad.png" alt="Test result for W_param::ff_w_zero__quad" class="inline-image">
 </div>
     
 <h2 id="ff_w_zero__quad_tex_persp">ff_w_zero__quad_tex_persp</h2>
+        <div class="test-case-description">
+        <p>As ff_w_zero__quad with texture perspective enabled. The quad shows the checkerboard as diamonds that grow towards the upper left and reach the top and left edges of the screen.</p>
+        </div>
+    
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.41-master-9e58abc95184320d830c3c11628b0d9605614abb/Linux_x86_64/vk_NVIDIA_Corporation_NVIDIA_GeForce_GTX_1070-PCIe-SSE2/gslv_4.00_NVIDIA_via_Cg_compiler/W_param/ff_w_zero__quad_tex_persp.png" alt="Test result for W_param::ff_w_zero__quad_tex_persp" class="inline-image">
 </div>
     
 <h2 id="w_gaps">w_gaps</h2>
+        <div class="test-case-description">
+        <p>Passthrough vertex program with texture perspective disabled. A triangle strip across the upper half of the screen alternates seven visible quads, whose corners all have w = inf, with six gap quads whose corners have w = (0, 0), (0.9, 0), (10.9, 0), (-0.9, 0), (-10.9, 10) and (inf, inf); the labels give each gap&#39;s pair. The strip is drawn filled with per-vertex colour and then as a white wireframe. The same geometry is drawn below as a triangle list, filled and then as a wireframe. The seven visible quads are filled in both rows and none of the gap quads are filled. The wireframe draws the gap edges as diagonal lines between the quads, and in the lower row some gap edges continue below the quads to the bottom of the screen.</p>
+        </div>
+    
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.41-master-9e58abc95184320d830c3c11628b0d9605614abb/Linux_x86_64/vk_NVIDIA_Corporation_NVIDIA_GeForce_GTX_1070-PCIe-SSE2/gslv_4.00_NVIDIA_via_Cg_compiler/W_param/w_gaps.png" alt="Test result for W_param::w_gaps" class="inline-image">
 </div>
     
 <h2 id="w_gaps_tex_persp">w_gaps_tex_persp</h2>
+        <div class="test-case-description">
+        <p>As w_gaps with texture perspective enabled. The result is identical to w_gaps.</p>
+        </div>
+    
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.41-master-9e58abc95184320d830c3c11628b0d9605614abb/Linux_x86_64/vk_NVIDIA_Corporation_NVIDIA_GeForce_GTX_1070-PCIe-SSE2/gslv_4.00_NVIDIA_via_Cg_compiler/W_param/w_gaps_tex_persp.png" alt="Test result for W_param::w_gaps_tex_persp" class="inline-image">
 </div>
     
 <h2 id="w_neg_strip">w_neg_strip</h2>
+        <div class="test-case-description">
+        <p>Passthrough vertex program with texture perspective disabled. A triangle strip over a rectangle in the middle of the screen with vertices grey at the bottom left, white at the top left, grey at the bottom middle and green at the top middle, all with w = 1, then a red vertex at the top middle with w = -0.1 and a teal vertex at the bottom right with w = 1. The strip is drawn filled and then as a white wireframe. The left half is filled with a gradient from white through grey to green. Nothing is filled in the right half. In the wireframe, the vertical edge at the middle and the edge from the top middle to the bottom right continue past the bottom of the rectangle to the bottom of the screen.</p>
+        </div>
+    
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.41-master-9e58abc95184320d830c3c11628b0d9605614abb/Linux_x86_64/vk_NVIDIA_Corporation_NVIDIA_GeForce_GTX_1070-PCIe-SSE2/gslv_4.00_NVIDIA_via_Cg_compiler/W_param/w_neg_strip.png" alt="Test result for W_param::w_neg_strip" class="inline-image">
 </div>
     
 <h2 id="w_neg_strip_tex_persp">w_neg_strip_tex_persp</h2>
+        <div class="test-case-description">
+        <p>As w_neg_strip with texture perspective enabled. The result is identical to w_neg_strip.</p>
+        </div>
+    
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.41-master-9e58abc95184320d830c3c11628b0d9605614abb/Linux_x86_64/vk_NVIDIA_Corporation_NVIDIA_GeForce_GTX_1070-PCIe-SSE2/gslv_4.00_NVIDIA_via_Cg_compiler/W_param/w_neg_strip_tex_persp.png" alt="Test result for W_param::w_neg_strip_tex_persp" class="inline-image">
 </div>
     
 <h2 id="w_pos_strip">w_pos_strip</h2>
+        <div class="test-case-description">
+        <p>Passthrough vertex program with texture perspective disabled. A triangle strip of four triangles covers a rectangle in the middle of the screen. Its vertices are grey at the bottom left (w = 0), green at the top left (w = inf), red at the bottom middle (w = 0.1), blue at the top middle (w = 0.5), teal at the bottom right (w = 1.5) and yellow-green at the top right (w = 10.5). The whole rectangle is filled with colours blended smoothly between the vertices.</p>
+        </div>
+    
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.41-master-9e58abc95184320d830c3c11628b0d9605614abb/Linux_x86_64/vk_NVIDIA_Corporation_NVIDIA_GeForce_GTX_1070-PCIe-SSE2/gslv_4.00_NVIDIA_via_Cg_compiler/W_param/w_pos_strip.png" alt="Test result for W_param::w_pos_strip" class="inline-image">
 </div>
     
 <h2 id="w_pos_strip_tex_persp">w_pos_strip_tex_persp</h2>
+        <div class="test-case-description">
+        <p>As w_pos_strip with texture perspective enabled. The lower left of the first triangle is flat grey, red fills a diagonal band from the top left to the bottom middle, blue fills most of the right half and yellow- green appears only as a thin strip along the right edge.</p>
+        </div>
+    
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.41-master-9e58abc95184320d830c3c11628b0d9605614abb/Linux_x86_64/vk_NVIDIA_Corporation_NVIDIA_GeForce_GTX_1070-PCIe-SSE2/gslv_4.00_NVIDIA_via_Cg_compiler/W_param/w_pos_strip_tex_persp.png" alt="Test result for W_param::w_pos_strip_tex_persp" class="inline-image">
 </div>

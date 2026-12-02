@@ -38,9 +38,45 @@
     <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/texture_perspective_enable_tests.h#L11">src/tests/texture_perspective_enable_tests.h</a></div>
 </div>
 
+<h2 id="TexelTies_PerspOff">TexelTies_PerspOff</h2>
+        <div class="test-case-description">
+        <p>NV097_SET_CONTROL0 bit 20 (texture perspective) is cleared. A passthrough program draws 32x32 pixel quads with w = 1 whose vertices are at pixel centres (integer + 0.5), point sampling a 64x64 swizzled A8R8G8B8 texture mapped 1:1 (texels 16 to 48 in s and t), so every pixel centre falls exactly on a texel boundary in s and t. Each texel encodes its position: red = 4 * s + 2, green = 4 * t + 2, blue a 1 texel checkerboard. Top row: each quad is drawn as triangles (v0, v1, v2) and (v0, v2, v3), starting at the upper left (UL), upper right (UR), lower right (LR) or lower left (LL) vertex, in clockwise (&#34;cw&#34;) or counterclockwise (&#34;cc&#34;) order, so UL/LR quads split along one diagonal and UR/LL quads along the other. Bottom row: s decreasing to the right (&#34;s-&#34;), t decreasing downwards (&#34;t-&#34;), or both (&#34;st-&#34;), each split along the UR-LL (&#34;/&#34;) and UL-LR (&#34;\&#34;) diagonal. On hardware every pixel of every quad samples the higher-indexed of the two texels meeting at its centre, in both s and t, regardless of diagonal, starting vertex, winding or coordinate direction. Each quad covers exactly 32x32 pixels: the row and column through the top and left vertices are drawn, those through the bottom and right vertices are not.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_perspective_enable/TexelTies_PerspOff.png" alt="Test result for Texture_perspective_enable::TexelTies_PerspOff" class="inline-image">
+</div>
+    
+<h2 id="TexelTies_PerspOff_W3">TexelTies_PerspOff_W3</h2>
+        <div class="test-case-description">
+        <p>As TexelTies_PerspOff with w = 3 at every vertex. On hardware the result is identical to TexelTies_PerspOff.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_perspective_enable/TexelTies_PerspOff_W3.png" alt="Test result for Texture_perspective_enable::TexelTies_PerspOff_W3" class="inline-image">
+</div>
+    
+<h2 id="TexelTies_PerspOn">TexelTies_PerspOn</h2>
+        <div class="test-case-description">
+        <p>As TexelTies_PerspOff with NV097_SET_CONTROL0 bit 20 (texture perspective) set. On hardware the result is identical to TexelTies_PerspOff.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_perspective_enable/TexelTies_PerspOn.png" alt="Test result for Texture_perspective_enable::TexelTies_PerspOn" class="inline-image">
+</div>
+    
+<h2 id="TexelTies_PerspOn_W3">TexelTies_PerspOn_W3</h2>
+        <div class="test-case-description">
+        <p>As TexelTies_PerspOff with NV097_SET_CONTROL0 bit 20 (texture perspective) set and w = 3 at every vertex. On hardware the result is identical to TexelTies_PerspOff. </p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_perspective_enable/TexelTies_PerspOn_W3.png" alt="Test result for Texture_perspective_enable::TexelTies_PerspOn_W3" class="inline-image">
+</div>
+    
 <h2 id="TexPerspective_Textured">TexPerspective_Textured</h2>
         <div class="test-case-description">
-        <p>Renders two pairs of quads, each of which have interesting W parameters. The quads are textured with a checkerboard pattern. The left quads have bit 20 unset. The right have it set. </p>
+        <p>Renders two pairs of quads, each of which have interesting W parameters. The quads are textured with a checkerboard pattern. The left quads have bit 20 unset. The right have it set.</p>
         </div>
     
 <div class="image-container">

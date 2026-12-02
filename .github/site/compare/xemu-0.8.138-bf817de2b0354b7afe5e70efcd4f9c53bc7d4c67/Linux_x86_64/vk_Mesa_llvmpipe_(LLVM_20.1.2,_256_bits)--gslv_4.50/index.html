@@ -11013,7 +11013,7 @@
             <div class="value">1210.0</div>
             <div class="label">Description</div>
             <div class="value">
-                <p>Validates final combiner SRC_SPEC_R0_SUM (R0 + Specular) across general combiner output operations (IDENTITY, OP_SHIFT_LEFT_1, OP_SHIFT_LEFT_2, OP_SHIFT_RIGHT_1, OP_BIAS, OP_SHIFT_LEFT_1_BIAS) with specular zeroed. Each quad is split into tested (left) and expected reference (right) halves, comparing direct SRC_R0 against SRC_SPEC_R0_SUM to isolate emulator discrepancies under bias operations. </p>
+                <p>Validates final combiner SRC_SPEC_R0_SUM (R0 + Specular) across general combiner output operations (IDENTITY, OP_SHIFT_LEFT_1, OP_SHIFT_LEFT_2, OP_SHIFT_RIGHT_1, OP_BIAS, OP_SHIFT_LEFT_1_BIAS) with specular zeroed. Each quad is split into tested (left) and expected reference (right) halves, comparing direct SRC_R0 against SRC_SPEC_R0_SUM to isolate emulator discrepancies under bias operations.</p>
             </div>
         </div>
 
@@ -16061,7 +16061,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-exp-abs_planar">INF-FogExc-exp-abs_planar</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">12199.0</div></div>
+            <div class="value">12199.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_EXP and fog generation mode NV097_SET_FOG_GEN_MODE_V_ABS_PLANAR. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. The multiplier 0 quads in the bias -1 and bias 1 rows are fully fogged (solid fog color); every other quad is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16089,7 +16094,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-exp-fog_x">INF-FogExc-exp-fog_x</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">12199.0</div></div>
+            <div class="value">12199.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_EXP and fog generation mode NV097_SET_FOG_GEN_MODE_V_FOG_X. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. The multiplier 0 quads in the bias -1 and bias 1 rows are fully fogged (solid fog color); every other quad is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16117,7 +16127,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-exp-planar">INF-FogExc-exp-planar</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">12199.0</div></div>
+            <div class="value">12199.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_EXP and fog generation mode NV097_SET_FOG_GEN_MODE_V_PLANAR. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. The multiplier 0 quads in the bias -1 and bias 1 rows are fully fogged (solid fog color); every other quad is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16145,7 +16160,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-exp-spec_alpha">INF-FogExc-exp-spec_alpha</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">12199.0</div></div>
+            <div class="value">12199.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_EXP and fog generation mode NV097_SET_FOG_GEN_MODE_V_SPEC_ALPHA. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. The multiplier 0 quads in the bias -1 and bias 1 rows are fully fogged (solid fog color); every other quad is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16173,7 +16193,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-exp2-abs_planar">INF-FogExc-exp2-abs_planar</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4086.0</div></div>
+            <div class="value">4086.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_EXP2 and fog generation mode NV097_SET_FOG_GEN_MODE_V_ABS_PLANAR. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is fully fogged (solid fog color) except the multiplier 0 quad in the bias 1.5 row, which is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16201,7 +16226,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-exp2-fog_x">INF-FogExc-exp2-fog_x</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4086.0</div></div>
+            <div class="value">4086.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_EXP2 and fog generation mode NV097_SET_FOG_GEN_MODE_V_FOG_X. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is fully fogged (solid fog color) except the multiplier 0 quad in the bias 1.5 row, which is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16229,7 +16259,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-exp2-planar">INF-FogExc-exp2-planar</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4086.0</div></div>
+            <div class="value">4086.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_EXP2 and fog generation mode NV097_SET_FOG_GEN_MODE_V_PLANAR. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is fully fogged (solid fog color) except the multiplier 0 quad in the bias 1.5 row, which is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16257,7 +16292,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-exp2-spec_alpha">INF-FogExc-exp2-spec_alpha</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4086.0</div></div>
+            <div class="value">4086.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_EXP2 and fog generation mode NV097_SET_FOG_GEN_MODE_V_SPEC_ALPHA. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is fully fogged (solid fog color) except the multiplier 0 quad in the bias 1.5 row, which is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16285,7 +16325,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-exp2_abs-abs_planar">INF-FogExc-exp2_abs-abs_planar</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4086.0</div></div>
+            <div class="value">4086.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_EXP2_ABS and fog generation mode NV097_SET_FOG_GEN_MODE_V_ABS_PLANAR. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is fully fogged (solid fog color) except the multiplier 0 quad in the bias 1.5 row, which is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16313,7 +16358,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-exp2_abs-fog_x">INF-FogExc-exp2_abs-fog_x</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4086.0</div></div>
+            <div class="value">4086.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_EXP2_ABS and fog generation mode NV097_SET_FOG_GEN_MODE_V_FOG_X. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is fully fogged (solid fog color) except the multiplier 0 quad in the bias 1.5 row, which is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16341,7 +16391,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-exp2_abs-planar">INF-FogExc-exp2_abs-planar</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4086.0</div></div>
+            <div class="value">4086.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_EXP2_ABS and fog generation mode NV097_SET_FOG_GEN_MODE_V_PLANAR. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is fully fogged (solid fog color) except the multiplier 0 quad in the bias 1.5 row, which is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16369,7 +16424,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-exp2_abs-spec_alpha">INF-FogExc-exp2_abs-spec_alpha</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4086.0</div></div>
+            <div class="value">4086.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_EXP2_ABS and fog generation mode NV097_SET_FOG_GEN_MODE_V_SPEC_ALPHA. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is fully fogged (solid fog color) except the multiplier 0 quad in the bias 1.5 row, which is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16397,7 +16457,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-exp_abs-abs_planar">INF-FogExc-exp_abs-abs_planar</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4086.0</div></div>
+            <div class="value">4086.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_EXP_ABS and fog generation mode NV097_SET_FOG_GEN_MODE_V_ABS_PLANAR. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is fully fogged (solid fog color) except the multiplier 0 quad in the bias 1.5 row, which is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16425,7 +16490,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-exp_abs-fog_x">INF-FogExc-exp_abs-fog_x</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4086.0</div></div>
+            <div class="value">4086.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_EXP_ABS and fog generation mode NV097_SET_FOG_GEN_MODE_V_FOG_X. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is fully fogged (solid fog color) except the multiplier 0 quad in the bias 1.5 row, which is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16453,7 +16523,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-exp_abs-planar">INF-FogExc-exp_abs-planar</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4086.0</div></div>
+            <div class="value">4086.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_EXP_ABS and fog generation mode NV097_SET_FOG_GEN_MODE_V_PLANAR. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is fully fogged (solid fog color) except the multiplier 0 quad in the bias 1.5 row, which is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16481,7 +16556,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-exp_abs-spec_alpha">INF-FogExc-exp_abs-spec_alpha</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4086.0</div></div>
+            <div class="value">4086.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_EXP_ABS and fog generation mode NV097_SET_FOG_GEN_MODE_V_SPEC_ALPHA. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is fully fogged (solid fog color) except the multiplier 0 quad in the bias 1.5 row, which is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16509,7 +16589,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-linear-abs_planar">INF-FogExc-linear-abs_planar</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4348.0</div></div>
+            <div class="value">4348.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_LINEAR and fog generation mode NV097_SET_FOG_GEN_MODE_V_ABS_PLANAR. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16537,7 +16622,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-linear-fog_x">INF-FogExc-linear-fog_x</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4348.0</div></div>
+            <div class="value">4348.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_LINEAR and fog generation mode NV097_SET_FOG_GEN_MODE_V_FOG_X. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16565,7 +16655,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-linear-planar">INF-FogExc-linear-planar</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4348.0</div></div>
+            <div class="value">4348.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_LINEAR and fog generation mode NV097_SET_FOG_GEN_MODE_V_PLANAR. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16593,7 +16688,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-linear-spec_alpha">INF-FogExc-linear-spec_alpha</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4348.0</div></div>
+            <div class="value">4348.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_LINEAR and fog generation mode NV097_SET_FOG_GEN_MODE_V_SPEC_ALPHA. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16621,7 +16721,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-linear_abs-abs_planar">INF-FogExc-linear_abs-abs_planar</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4348.0</div></div>
+            <div class="value">4348.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_LINEAR_ABS and fog generation mode NV097_SET_FOG_GEN_MODE_V_ABS_PLANAR. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16649,7 +16754,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-linear_abs-fog_x">INF-FogExc-linear_abs-fog_x</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4348.0</div></div>
+            <div class="value">4348.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_LINEAR_ABS and fog generation mode NV097_SET_FOG_GEN_MODE_V_FOG_X. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16677,7 +16787,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-linear_abs-planar">INF-FogExc-linear_abs-planar</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4348.0</div></div>
+            <div class="value">4348.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_LINEAR_ABS and fog generation mode NV097_SET_FOG_GEN_MODE_V_PLANAR. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -16705,7 +16820,12 @@
         <h3 id="Fog_exceptional_value_INF-FogExc-linear_abs-spec_alpha">INF-FogExc-linear_abs-spec_alpha</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">4348.0</div></div>
+            <div class="value">4348.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program writes oFog = +inf with fog mode NV097_SET_FOG_MODE_V_LINEAR_ABS and fog generation mode NV097_SET_FOG_GEN_MODE_V_SPEC_ALPHA. Each row uses the bias listed on the right edge of the screen and each column the multiplier listed above the quad. Every quad is unfogged. The image is identical for every fog generation mode.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -17099,7 +17219,7 @@
             <div class="value">4348.0</div>
             <div class="label">Description</div>
             <div class="value">
-                <p>Tests NaN fog value with fog mode NV097_SET_FOG_MODE_V_LINEAR_ABS and fog generation mode NV097_SET_FOG_GEN_MODE_V_SPEC_ALPHA. The bias param is listed on the right edge of the screen and the multiplier above each quad. </p>
+                <p>Tests NaN fog value with fog mode NV097_SET_FOG_MODE_V_LINEAR_ABS and fog generation mode NV097_SET_FOG_GEN_MODE_V_SPEC_ALPHA. The bias param is listed on the right edge of the screen and the multiplier above each quad.</p>
             </div>
         </div>
 
@@ -22039,7 +22159,7 @@
         </div>
         
         <div class="label">Suite class def</div>
-        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/lighting_spotlight_tests.h#L40">src/tests/lighting_spotlight_tests.h</a></div>
+        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/lighting_spotlight_tests.h#L41">src/tests/lighting_spotlight_tests.h</a></div>
     </div>
 
 
@@ -25697,7 +25817,7 @@
         </div>
         
         <div class="label">Suite class def</div>
-        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/pixel_shader_tests.h#L14">src/tests/pixel_shader_tests.h</a></div>
+        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/pixel_shader_tests.h#L17">src/tests/pixel_shader_tests.h</a></div>
     </div>
 
 
@@ -34322,7 +34442,7 @@
             <div class="value">9012.0</div>
             <div class="label">Description</div>
             <div class="value">
-                <p>Renders two pairs of quads, each of which have interesting W parameters. The quads are textured with a checkerboard pattern. The left quads have bit 20 unset. The right have it set. </p>
+                <p>Renders two pairs of quads, each of which have interesting W parameters. The quads are textured with a checkerboard pattern. The left quads have bit 20 unset. The right have it set.</p>
             </div>
         </div>
 
@@ -50507,8 +50627,13 @@
 
     <h2><a href="W_param.html">W_param</a></h2>
     <div class="label-value-grid">
+        <div class="label">Description</div>
+        <div class="value">
+            <div class="test-description-line">Tests how vertices whose w is zero, infinite, negative, or extremely small or large are rasterized and interpolated, with the fixed function pipeline and with vertex programs.</div>
+        </div>
+        
         <div class="label">Suite class def</div>
-        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/w_param_tests.h#L11">src/tests/w_param_tests.h</a></div>
+        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/w_param_tests.h#L15">src/tests/w_param_tests.h</a></div>
     </div>
 
 
@@ -50516,7 +50641,12 @@
         <h3 id="W_param_ff_w_zero__bitri">ff_w_zero__bitri</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">58514.0</div></div>
+            <div class="value">58514.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Fixed function with the XDK default viewport and matrices, texture perspective disabled and a 256x256 cyan and black checkerboard texture. Two triangles form a quad with corners at (-1.75, 1.75) to (1.75, -1.75); the top-left corner has w = 0 and the others w = 1. The triangle with the w = 0 corner is solid black and reaches the top and left edges of the screen. The other triangle shows a fine checkerboard.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -50544,7 +50674,12 @@
         <h3 id="W_param_ff_w_zero__quad">ff_w_zero__quad</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">76664.0</div></div>
+            <div class="value">76664.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero__bitri, drawn as a single quad. The quad is drawn as cyan and black diagonal stripes running from the upper left to the lower right, reaching the top and left edges of the screen.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -50572,7 +50707,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w-0.00">ff_w_zero_inf__bitri_w-0.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">37023.0</div></div>
+            <div class="value">37023.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = -0. The result matches ff_w_zero_inf__bitri_w0.00.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -50600,7 +50740,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w-0.25">ff_w_zero_inf__bitri_w-0.25</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">193.0</div></div>
+            <div class="value">193.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = -0.25. As ff_w_zero_inf__bitri_w-1.00, but the outer edges are slanted, so the cyan and red regions are wedge shaped.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -50628,7 +50773,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w-0.50">ff_w_zero_inf__bitri_w-0.50</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">272.0</div></div>
+            <div class="value">272.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = -0.5. As ff_w_zero_inf__bitri_w-1.00, but the outer edges are slanted, so the cyan and red regions are wedge shaped.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -50656,7 +50806,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w-0.96e-34">ff_w_zero_inf__bitri_w-0.96e-34</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">148875.0</div></div>
+            <div class="value">148875.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = -kMinW * 2^15 * kMinW. The result matches ff_w_zero_inf__bitri_w0.00.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -50684,7 +50839,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w-1.00">ff_w_zero_inf__bitri_w-1.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">449.0</div></div>
+            <div class="value">449.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = -1. Cyan fills the upper left of the screen and red the lower right. The background shows in the top-right corner (right of x = 400, above y = 160) and the bottom-left corner (left of x = 240, below y = 320).</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -50712,7 +50872,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w-1.50e-36">ff_w_zero_inf__bitri_w-1.50e-36</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">182820.0</div></div>
+            <div class="value">182820.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = -kMinW * 2^9 * kMinW. The result matches ff_w_zero_inf__bitri_w0.00.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -50740,7 +50905,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w-1.88e-37">ff_w_zero_inf__bitri_w-1.88e-37</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">182851.0</div></div>
+            <div class="value">182851.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = -kMinW * 2^6 * kMinW. The result matches ff_w_zero_inf__bitri_w0.00.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -50768,7 +50938,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w-2.00">ff_w_zero_inf__bitri_w-2.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">447.0</div></div>
+            <div class="value">447.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = -2. Cyan fills the upper left of the screen and red the lower right. The background shows in the top-right corner (right of x = 400, above y = 160) and the bottom-left corner (left of x = 240, below y = 320).</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -50796,7 +50971,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w-3.08e-33">ff_w_zero_inf__bitri_w-3.08e-33</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">148940.0</div></div>
+            <div class="value">148940.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = -kMinW * 2^20 * kMinW. The result matches ff_w_zero_inf__bitri_w0.00.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -50824,7 +51004,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w-3.76e-37">ff_w_zero_inf__bitri_w-3.76e-37</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">182853.0</div></div>
+            <div class="value">182853.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = -kMinW * 2^7 * kMinW. The result matches ff_w_zero_inf__bitri_w0.00.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -50852,7 +51037,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w-4.00">ff_w_zero_inf__bitri_w-4.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">447.0</div></div>
+            <div class="value">447.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = -4. Cyan fills the upper left of the screen and red the lower right. The background shows in the top-right corner (right of x = 400, above y = 160) and the bottom-left corner (left of x = 240, below y = 320).</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -50880,7 +51070,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w-7.52e-37">ff_w_zero_inf__bitri_w-7.52e-37</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">182934.0</div></div>
+            <div class="value">182934.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = -kMinW * 2^8 * kMinW. The result matches ff_w_zero_inf__bitri_w0.00.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -50908,7 +51103,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w-inf">ff_w_zero_inf__bitri_w-inf</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">105549.0</div></div>
+            <div class="value">105549.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = -inf. Cyan fills the upper-left half of the square from (240, 160) to (400, 320), and red fills the rest of the screen right of x = 240 and below y = 160, reaching the right and bottom edges.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -50936,7 +51136,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w0.00">ff_w_zero_inf__bitri_w0.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">36647.0</div></div>
+            <div class="value">36647.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = 0. No cyan is drawn. A red band runs from the middle of the screen down and to the right off the screen.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -50964,7 +51169,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w0.25">ff_w_zero_inf__bitri_w0.25</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">177.0</div></div>
+            <div class="value">177.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = 0.25. A small cyan triangle at the upper left meets a red triangle that stretches down and to the right to the bottom edge of the screen.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -50992,7 +51202,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w0.50">ff_w_zero_inf__bitri_w0.50</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">185.0</div></div>
+            <div class="value">185.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = 0.5. As ff_w_zero_inf__bitri_w0.25, but the red triangle ends above the bottom of the screen, near (470, 395).</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51020,7 +51235,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w1.00">ff_w_zero_inf__bitri_w1.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">308.0</div></div>
+            <div class="value">308.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Fixed function with identity model view and projection matrices, viewport offset (320, 240), texture perspective enabled, additive (ONE, ONE) blending and a 256x256 cyan and red checkerboard texture. Two triangles form a quad with corners at clip top-left (-80 * kMinW, -80 * kMinW, 0, kMinW / m), top-right (80, -80, 0, 1), bottom-right (80 * kMaxW, 80 * kMaxW, 0, kMaxW * m) and bottom-left (-80, 80, 0, 1), where kMinW = 5.421011e-20, kMaxW = 1.8446744e19 and the multiplier m is 1. The first triangle holds the top-left corner and the second the bottom-right corner. Texture coordinates run from 0 to 256 across the quad, and the w values are printed on screen. A square from (240, 160) to (400, 320) is split along its top-right to bottom- left diagonal: the upper-left triangle is cyan and the lower-right triangle is red.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51048,7 +51268,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w2.00">ff_w_zero_inf__bitri_w2.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">308.0</div></div>
+            <div class="value">308.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = 2. A square from (240, 160) to (400, 320) is split along its top- right to bottom-left diagonal: the upper-left triangle is cyan and the lower-right triangle is red.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51076,7 +51301,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_w4.00">ff_w_zero_inf__bitri_w4.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">308.0</div></div>
+            <div class="value">308.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = 4. A square from (240, 160) to (400, 320) is split along its top- right to bottom-left diagonal: the upper-left triangle is cyan and the lower-right triangle is red.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51104,7 +51334,12 @@
         <h3 id="W_param_ff_w_zero_inf__bitri_winf">ff_w_zero_inf__bitri_winf</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">9780.0</div></div>
+            <div class="value">9780.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__bitri_w1.00 with m = inf. A square from (240, 160) to (400, 320) is split along its top- right to bottom-left diagonal: the upper-left triangle is cyan and the lower-right triangle is red.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51132,7 +51367,12 @@
         <h3 id="W_param_ff_w_zero_inf__quad_w-0.00">ff_w_zero_inf__quad_w-0.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">78303.0</div></div>
+            <div class="value">78303.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__quad_w1.00 with m = -0. Two red triangles are drawn: one with its tip at (400, 160) widening to the right edge of the screen, and one with its tip at (240, 320) widening to the bottom edge.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51160,7 +51400,12 @@
         <h3 id="W_param_ff_w_zero_inf__quad_w-1.50e-36">ff_w_zero_inf__quad_w-1.50e-36</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">78303.0</div></div>
+            <div class="value">78303.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__quad_w1.00 with m = -kMinW * 2^9 * kMinW. Two red triangles are drawn: one with its tip at (400, 160) widening to the right edge of the screen, and one with its tip at (240, 320) widening to the bottom edge.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51188,7 +51433,12 @@
         <h3 id="W_param_ff_w_zero_inf__quad_w-1.88e-37">ff_w_zero_inf__quad_w-1.88e-37</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">78303.0</div></div>
+            <div class="value">78303.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__quad_w1.00 with m = -kMinW * 2^6 * kMinW. Two red triangles are drawn: one with its tip at (400, 160) widening to the right edge of the screen, and one with its tip at (240, 320) widening to the bottom edge.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51216,7 +51466,12 @@
         <h3 id="W_param_ff_w_zero_inf__quad_w-3.76e-37">ff_w_zero_inf__quad_w-3.76e-37</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">78303.0</div></div>
+            <div class="value">78303.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__quad_w1.00 with m = -kMinW * 2^7 * kMinW. Two red triangles are drawn: one with its tip at (400, 160) widening to the right edge of the screen, and one with its tip at (240, 320) widening to the bottom edge.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51244,7 +51499,12 @@
         <h3 id="W_param_ff_w_zero_inf__quad_w-7.52e-37">ff_w_zero_inf__quad_w-7.52e-37</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">78303.0</div></div>
+            <div class="value">78303.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__quad_w1.00 with m = -kMinW * 2^8 * kMinW. Two red triangles are drawn: one with its tip at (400, 160) widening to the right edge of the screen, and one with its tip at (240, 320) widening to the bottom edge.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51272,7 +51532,12 @@
         <h3 id="W_param_ff_w_zero_inf__quad_w0.00">ff_w_zero_inf__quad_w0.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">68377.0</div></div>
+            <div class="value">68377.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__quad_w1.00 with m = 0. A red band with a thin line along its centre runs from the middle of the screen down and to the right off the screen.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51300,7 +51565,12 @@
         <h3 id="W_param_ff_w_zero_inf__quad_winf">ff_w_zero_inf__quad_winf</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">25600.0</div></div>
+            <div class="value">25600.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As ff_w_zero_inf__quad_w1.00 with m = inf. A cyan square is drawn from (240, 160) to (400, 320).</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51328,7 +51598,12 @@
         <h3 id="W_param_prog_w_zero_inf__bitri_w-0.00">prog_w_zero_inf__bitri_w-0.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">260500.0</div></div>
+            <div class="value">260500.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As prog_w_zero_inf__bitri_w1.00 with m = -0. Red fills the upper left of the screen and cyan the lower right, meeting along a diagonal from (160, 390) to (480, 70). The background shows in the top-right corner (right of x = 480, above y = 70) and the bottom-left corner (left of x = 160, below y = 390).</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51356,7 +51631,12 @@
         <h3 id="W_param_prog_w_zero_inf__bitri_w-0.25">prog_w_zero_inf__bitri_w-0.25</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">184.0</div></div>
+            <div class="value">184.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As prog_w_zero_inf__bitri_w1.00 with m = -0.25. As prog_w_zero_inf__bitri_w-1.00 with a differently distorted checkerboard.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51384,7 +51664,12 @@
         <h3 id="W_param_prog_w_zero_inf__bitri_w-0.50">prog_w_zero_inf__bitri_w-0.50</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">564.0</div></div>
+            <div class="value">564.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As prog_w_zero_inf__bitri_w1.00 with m = -0.5. As prog_w_zero_inf__bitri_w-1.00 with a differently distorted checkerboard.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51412,7 +51697,12 @@
         <h3 id="W_param_prog_w_zero_inf__bitri_w-0.96e-34">prog_w_zero_inf__bitri_w-0.96e-34</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">715.0</div></div>
+            <div class="value">715.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As prog_w_zero_inf__bitri_w1.00 with m = -kMinW * 2^15 * kMinW. Red fills the upper left of the screen and cyan the lower right, meeting along a diagonal from (160, 390) to (480, 70). The background shows in the top-right corner (right of x = 480, above y = 70) and the bottom-left corner (left of x = 160, below y = 390).</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51440,7 +51730,12 @@
         <h3 id="W_param_prog_w_zero_inf__bitri_w-1.00">prog_w_zero_inf__bitri_w-1.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1812.0</div></div>
+            <div class="value">1812.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As prog_w_zero_inf__bitri_w1.00 with m = -1. A distorted checkerboard covers the screen except the top-right corner (right of x = 480, above y = 70) and the bottom-left corner (left of x = 160, below y = 390), where the background shows.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51468,7 +51763,12 @@
         <h3 id="W_param_prog_w_zero_inf__bitri_w-1.50e-36">prog_w_zero_inf__bitri_w-1.50e-36</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">715.0</div></div>
+            <div class="value">715.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As prog_w_zero_inf__bitri_w1.00 with m = -kMinW * 2^9 * kMinW. Red fills the upper left of the screen and cyan the lower right, meeting along a diagonal from (160, 390) to (480, 70). The background shows in the top-right corner (right of x = 480, above y = 70) and the bottom-left corner (left of x = 160, below y = 390).</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51496,7 +51796,12 @@
         <h3 id="W_param_prog_w_zero_inf__bitri_w-1.88e-37">prog_w_zero_inf__bitri_w-1.88e-37</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">716.0</div></div>
+            <div class="value">716.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As prog_w_zero_inf__bitri_w1.00 with m = -kMinW * 2^6 * kMinW. Red fills the upper left of the screen and cyan the lower right, meeting along a diagonal from (160, 390) to (480, 70). The background shows in the top-right corner (right of x = 480, above y = 70) and the bottom-left corner (left of x = 160, below y = 390).</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51524,7 +51829,12 @@
         <h3 id="W_param_prog_w_zero_inf__bitri_w-2.00">prog_w_zero_inf__bitri_w-2.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1812.0</div></div>
+            <div class="value">1812.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As prog_w_zero_inf__bitri_w1.00 with m = -2. A distorted checkerboard covers the screen except the top-right corner (right of x = 480, above y = 70) and the bottom-left corner (left of x = 160, below y = 390), where the background shows.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51552,7 +51862,12 @@
         <h3 id="W_param_prog_w_zero_inf__bitri_w-3.08e-33">prog_w_zero_inf__bitri_w-3.08e-33</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">715.0</div></div>
+            <div class="value">715.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As prog_w_zero_inf__bitri_w1.00 with m = -kMinW * 2^20 * kMinW. Red fills the upper left of the screen and cyan the lower right, meeting along a diagonal from (160, 390) to (480, 70). The background shows in the top-right corner (right of x = 480, above y = 70) and the bottom-left corner (left of x = 160, below y = 390).</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51580,7 +51895,12 @@
         <h3 id="W_param_prog_w_zero_inf__bitri_w-3.76e-37">prog_w_zero_inf__bitri_w-3.76e-37</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">715.0</div></div>
+            <div class="value">715.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As prog_w_zero_inf__bitri_w1.00 with m = -kMinW * 2^7 * kMinW. Red fills the upper left of the screen and cyan the lower right, meeting along a diagonal from (160, 390) to (480, 70). The background shows in the top-right corner (right of x = 480, above y = 70) and the bottom-left corner (left of x = 160, below y = 390).</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51608,7 +51928,12 @@
         <h3 id="W_param_prog_w_zero_inf__bitri_w-4.00">prog_w_zero_inf__bitri_w-4.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1813.0</div></div>
+            <div class="value">1813.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As prog_w_zero_inf__bitri_w1.00 with m = -4. A distorted checkerboard covers the screen except the top-right corner (right of x = 480, above y = 70) and the bottom-left corner (left of x = 160, below y = 390), where the background shows.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51636,7 +51961,12 @@
         <h3 id="W_param_prog_w_zero_inf__bitri_w-7.52e-37">prog_w_zero_inf__bitri_w-7.52e-37</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">715.0</div></div>
+            <div class="value">715.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As prog_w_zero_inf__bitri_w1.00 with m = -kMinW * 2^8 * kMinW. Red fills the upper left of the screen and cyan the lower right, meeting along a diagonal from (160, 390) to (480, 70). The background shows in the top-right corner (right of x = 480, above y = 70) and the bottom-left corner (left of x = 160, below y = 390).</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51664,7 +51994,12 @@
         <h3 id="W_param_prog_w_zero_inf__bitri_w-inf">prog_w_zero_inf__bitri_w-inf</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1823.0</div></div>
+            <div class="value">1823.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As prog_w_zero_inf__bitri_w1.00 with m = -inf. A distorted checkerboard covers the screen except the top- right corner (right of x = 480, above y = 70) and the bottom-left corner (left of x = 160, below y = 390), where the background shows.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51692,7 +52027,12 @@
         <h3 id="W_param_prog_w_zero_inf__bitri_w0.00">prog_w_zero_inf__bitri_w0.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">805.0</div></div>
+            <div class="value">805.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As prog_w_zero_inf__bitri_w1.00 with m = 0. The upper-left triangle is solid red and the lower-right triangle is solid cyan.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51720,7 +52060,12 @@
         <h3 id="W_param_prog_w_zero_inf__bitri_w0.25">prog_w_zero_inf__bitri_w0.25</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">111.0</div></div>
+            <div class="value">111.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As prog_w_zero_inf__bitri_w1.00 with m = 0.25. The checkerboard fills the square, heavily distorted into thin diamonds that fan out across it.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51748,7 +52093,12 @@
         <h3 id="W_param_prog_w_zero_inf__bitri_w0.50">prog_w_zero_inf__bitri_w0.50</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">244.0</div></div>
+            <div class="value">244.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As prog_w_zero_inf__bitri_w1.00 with m = 0.5. As prog_w_zero_inf__bitri_w0.25 with less distortion.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51776,7 +52126,12 @@
         <h3 id="W_param_rcc_w_zero_inf__z-0.00">rcc_w_zero_inf__z-0.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">125864.0</div></div>
+            <div class="value">125864.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As rcc_w_zero_inf__z1.00 with m = -0. As rcc_w_zero_inf__z0.00, a large gradient reaching from near the top left of the screen to its right and bottom edges.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51804,7 +52159,12 @@
         <h3 id="W_param_rcc_w_zero_inf__z-0.25">rcc_w_zero_inf__z-0.25</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">409.0</div></div>
+            <div class="value">409.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As rcc_w_zero_inf__z1.00 with m = -0.25. As rcc_w_zero_inf__z0.00, a large gradient reaching from near the top left of the screen to its right and bottom edges.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51832,7 +52192,12 @@
         <h3 id="W_param_rcc_w_zero_inf__z-0.50">rcc_w_zero_inf__z-0.50</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1781.0</div></div>
+            <div class="value">1781.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As rcc_w_zero_inf__z1.00 with m = -0.5. As rcc_w_zero_inf__z0.00, a large gradient reaching from near the top left of the screen to its right and bottom edges.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51860,7 +52225,12 @@
         <h3 id="W_param_rcc_w_zero_inf__z-1.00">rcc_w_zero_inf__z-1.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2171.0</div></div>
+            <div class="value">2171.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As rcc_w_zero_inf__z1.00 with m = -1. A square from (160, 70) to (480, 390) is shaded red at the top left, yellow at the top right, green at the bottom right and cyan at the bottom left.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51888,7 +52258,12 @@
         <h3 id="W_param_rcc_w_zero_inf__z-1.50e-36">rcc_w_zero_inf__z-1.50e-36</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">126284.0</div></div>
+            <div class="value">126284.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As rcc_w_zero_inf__z1.00 with m = -kMinW * 2^9 * kMinW. As rcc_w_zero_inf__z0.00, a large gradient reaching from near the top left of the screen to its right and bottom edges.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51916,7 +52291,12 @@
         <h3 id="W_param_rcc_w_zero_inf__z-1.88e-37">rcc_w_zero_inf__z-1.88e-37</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">126294.0</div></div>
+            <div class="value">126294.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As rcc_w_zero_inf__z1.00 with m = -kMinW * 2^6 * kMinW. As rcc_w_zero_inf__z0.00, a large gradient reaching from near the top left of the screen to its right and bottom edges.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51944,7 +52324,12 @@
         <h3 id="W_param_rcc_w_zero_inf__z-2.00">rcc_w_zero_inf__z-2.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2171.0</div></div>
+            <div class="value">2171.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As rcc_w_zero_inf__z1.00 with m = -2. A square from (160, 70) to (480, 390) is shaded red at the top left, yellow at the top right, green at the bottom right and cyan at the bottom left.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -51972,7 +52357,12 @@
         <h3 id="W_param_rcc_w_zero_inf__z-3.76e-37">rcc_w_zero_inf__z-3.76e-37</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">126244.0</div></div>
+            <div class="value">126244.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As rcc_w_zero_inf__z1.00 with m = -kMinW * 2^7 * kMinW. As rcc_w_zero_inf__z0.00, a large gradient reaching from near the top left of the screen to its right and bottom edges.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -52000,7 +52390,12 @@
         <h3 id="W_param_rcc_w_zero_inf__z-4.00">rcc_w_zero_inf__z-4.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2171.0</div></div>
+            <div class="value">2171.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As rcc_w_zero_inf__z1.00 with m = -4. A square from (160, 70) to (480, 390) is shaded red at the top left, yellow at the top right, green at the bottom right and cyan at the bottom left.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -52028,7 +52423,12 @@
         <h3 id="W_param_rcc_w_zero_inf__z-7.52e-37">rcc_w_zero_inf__z-7.52e-37</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">126390.0</div></div>
+            <div class="value">126390.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As rcc_w_zero_inf__z1.00 with m = -kMinW * 2^8 * kMinW. As rcc_w_zero_inf__z0.00, a large gradient reaching from near the top left of the screen to its right and bottom edges.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -52056,7 +52456,12 @@
         <h3 id="W_param_rcc_w_zero_inf__z-inf">rcc_w_zero_inf__z-inf</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2171.0</div></div>
+            <div class="value">2171.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As rcc_w_zero_inf__z1.00 with m = -inf. A square from (160, 70) to (480, 390) is shaded red at the top left, yellow at the top right, green at the bottom right and cyan at the bottom left.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -52084,7 +52489,12 @@
         <h3 id="W_param_rcc_w_zero_inf__z0.00">rcc_w_zero_inf__z0.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">125904.0</div></div>
+            <div class="value">125904.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As rcc_w_zero_inf__z1.00 with m = 0. The red corner sits at the top-left corner of the screen and the gradient fills a large shape that reaches the right and bottom edges of the screen.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -52112,7 +52522,12 @@
         <h3 id="W_param_rcc_w_zero_inf__z0.25">rcc_w_zero_inf__z0.25</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">408.0</div></div>
+            <div class="value">408.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As rcc_w_zero_inf__z1.00 with m = 0.25. As rcc_w_zero_inf__z0.00, a large gradient reaching from near the top left of the screen to its right and bottom edges.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -52140,7 +52555,12 @@
         <h3 id="W_param_rcc_w_zero_inf__z0.50">rcc_w_zero_inf__z0.50</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1735.0</div></div>
+            <div class="value">1735.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As rcc_w_zero_inf__z1.00 with m = 0.5. As rcc_w_zero_inf__z0.00, a large gradient reaching from near the top left of the screen to its right and bottom edges.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -52168,7 +52588,12 @@
         <h3 id="W_param_rcc_w_zero_inf__z1.00">rcc_w_zero_inf__z1.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2171.0</div></div>
+            <div class="value">2171.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>A vertex program that replaces z with RCC(z) and multiplies x and y by it, with texture perspective enabled, additive (ONE, ONE) blending and no texture. Two triangles cover the screen square from (160, 70) to (480, 390). The first triangle has red, yellow and cyan corners with x and y prescaled by kMinW, z = kMinW / m at the red top-left corner and z = kMinW elsewhere. The second has green, cyan and yellow corners with x and y prescaled by kMaxW, z = kMaxW * m at the green bottom-right corner and z = kMaxW elsewhere. kMinW = 5.421011e-20, kMaxW = 1.8446744e19 and the multiplier m is 1. A corner whose z is negative has its x and y negated. All w = 1, and the z values are printed on screen. A square from (160, 70) to (480, 390) is shaded red at the top left, yellow at the top right, green at the bottom right and cyan at the bottom left.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -52196,7 +52621,12 @@
         <h3 id="W_param_rcc_w_zero_inf__z2.00">rcc_w_zero_inf__z2.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2171.0</div></div>
+            <div class="value">2171.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As rcc_w_zero_inf__z1.00 with m = 2. A square from (160, 70) to (480, 390) is shaded red at the top left, yellow at the top right, green at the bottom right and cyan at the bottom left.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -52224,7 +52654,12 @@
         <h3 id="W_param_rcc_w_zero_inf__z4.00">rcc_w_zero_inf__z4.00</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2171.0</div></div>
+            <div class="value">2171.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As rcc_w_zero_inf__z1.00 with m = 4. A square from (160, 70) to (480, 390) is shaded red at the top left, yellow at the top right, green at the bottom right and cyan at the bottom left.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -52252,7 +52687,12 @@
         <h3 id="W_param_rcc_w_zero_inf__zinf">rcc_w_zero_inf__zinf</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2171.0</div></div>
+            <div class="value">2171.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As rcc_w_zero_inf__z1.00 with m = inf. A square from (160, 70) to (480, 390) is shaded red at the top left, yellow at the top right, green at the bottom right and cyan at the bottom left.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -52280,7 +52720,12 @@
         <h3 id="W_param_w_gaps">w_gaps</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">10235.0</div></div>
+            <div class="value">10235.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Passthrough vertex program with texture perspective disabled. A triangle strip across the upper half of the screen alternates seven visible quads, whose corners all have w = inf, with six gap quads whose corners have w = (0, 0), (0.9, 0), (10.9, 0), (-0.9, 0), (-10.9, 10) and (inf, inf); the labels give each gap&#39;s pair. The strip is drawn filled with per-vertex colour and then as a white wireframe. The same geometry is drawn below as a triangle list, filled and then as a wireframe. The seven visible quads are filled in both rows and none of the gap quads are filled. The wireframe draws the gap edges as diagonal lines between the quads, and in the lower row some gap edges continue below the quads to the bottom of the screen.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -52308,7 +52753,12 @@
         <h3 id="W_param_w_gaps_tex_persp">w_gaps_tex_persp</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">10235.0</div></div>
+            <div class="value">10235.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As w_gaps with texture perspective enabled. The result is identical to w_gaps.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -52336,7 +52786,12 @@
         <h3 id="W_param_w_neg_strip">w_neg_strip</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2990.0</div></div>
+            <div class="value">2990.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Passthrough vertex program with texture perspective disabled. A triangle strip over a rectangle in the middle of the screen with vertices grey at the bottom left, white at the top left, grey at the bottom middle and green at the top middle, all with w = 1, then a red vertex at the top middle with w = -0.1 and a teal vertex at the bottom right with w = 1. The strip is drawn filled and then as a white wireframe. The left half is filled with a gradient from white through grey to green. Nothing is filled in the right half. In the wireframe, the vertical edge at the middle and the edge from the top middle to the bottom right continue past the bottom of the rectangle to the bottom of the screen.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -52364,7 +52819,12 @@
         <h3 id="W_param_w_neg_strip_tex_persp">w_neg_strip_tex_persp</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2990.0</div></div>
+            <div class="value">2990.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As w_neg_strip with texture perspective enabled. The result is identical to w_neg_strip.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -52392,7 +52852,12 @@
         <h3 id="W_param_w_pos_strip">w_pos_strip</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">109950.0</div></div>
+            <div class="value">109950.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Passthrough vertex program with texture perspective disabled. A triangle strip of four triangles covers a rectangle in the middle of the screen. Its vertices are grey at the bottom left (w = 0), green at the top left (w = inf), red at the bottom middle (w = 0.1), blue at the top middle (w = 0.5), teal at the bottom right (w = 1.5) and yellow-green at the top right (w = 10.5). The whole rectangle is filled with colours blended smoothly between the vertices.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
