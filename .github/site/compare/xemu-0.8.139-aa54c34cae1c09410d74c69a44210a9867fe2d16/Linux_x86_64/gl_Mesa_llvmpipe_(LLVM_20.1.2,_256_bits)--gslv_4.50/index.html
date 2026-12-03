@@ -8551,7 +8551,7 @@
         <h3 id="Blend_tests_SignedAddTriangleStrip">SignedAddTriangleStrip</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">3168.0</div>
+            <div class="value">3888.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Renders twelve 32x32 cells into a 384x32 linear A8R8G8B8 surface in texture memory pre-filled with 0x10101010, with a Z24S8 zeta buffer, blend equation V_FUNC_ADD_SIGNED and factors ONE/ONE, depth and stencil tests disabled, flat shading, front face CCW, and cull face BACK. Each cell is one begin/end pair drawing a TRIANGLE_STRIP of five vertices at (0,0), (0,32), (32,0), (0,0), (0,32) relative to the cell, so all three triangles cover the same pixels. The first and third triangles are counter-clockwise on screen; the second, whose vertex order the strip reverses, is clockwise. Diffuse colors have the same byte in all channels: 0xEC, 0x04, 0x08, 0x40, 0x20 with FLAT_SHADE_OP FIRST and 0x40, 0x20, 0xEC, 0x04, 0x08 with LAST, so the provoking vertices of the three triangles (vertex i for FIRST, i + 2 for LAST) have bytes 0xEC, 0x04, 0x08 in draw order. From left to right, the cells cover every combination of submission (inline SET_VERTEX4F vertices, DRAW_ARRAYS, ARRAY_ELEMENT16/32 inline elements), FLAT_SHADE_OP (FIRST, LAST), and culling (off, on). The CPU-read value at (10, 10) in each cell is printed. Each triangle is applied in draw order and saturated before the next, so 0x10 - 0x14 saturates to 0x00 and then 0x04 and 0x08 are added. Cells without culling read 0x0C0C0C0C. With culling, the clockwise second triangle is discarded and the cells read 0x08080808.</p>
@@ -33760,7 +33760,7 @@
         <h3 id="Stencil_Stencil_REPLACE_ST_DT">Stencil_REPLACE_ST_DT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">34275.0</div></div>
+            <div class="value">30000.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -33788,7 +33788,7 @@
         <h3 id="Stencil_Stencil_ZERO">Stencil_ZERO</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">38796.0</div></div>
+            <div class="value">40000.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -33816,7 +33816,7 @@
         <h3 id="Stencil_Stencil_ZERO_DT">Stencil_ZERO_DT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">38796.0</div></div>
+            <div class="value">40000.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -38242,11 +38242,13 @@
         <div class="value">
             <div class="test-description-line">The Filter_ tests check which value the texture filter interpolates for each texture format. Each one magnifies pairs of adjacent texels of one texture format with bilinear (tent) filtering and draws the ramp between the two texel centers next to the same ramp sampled from an A8R8G8B8 reference texture. The reference holds the 8-bit channel values that each texel decodes to when point sampled. The comparison shows whether the filter interpolates the decoded per-channel values or the raw fields stored in the texel.</div>
         
+            <div class="test-description-line">The FilterTie_ tests sample texel pairs at constant texture coordinates on and next to the boundary between the two texels, where the filter weights both texels equally. They show how the filtered value is rounded when it falls exactly halfway between two representable values. The _Signed variants mark every channel of the texture as signed.</div>
+        
             <div class="test-description-line">The Convolution2DKernel tests map the texel footprint and weights of the 2D convolution filter kernels.</div>
         </div>
         
         <div class="label">Suite class def</div>
-        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/texture_filter_tests.h#L23">src/tests/texture_filter_tests.h</a></div>
+        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/texture_filter_tests.h#L27">src/tests/texture_filter_tests.h</a></div>
     </div>
 
 
@@ -38740,6 +38742,105 @@
             </div>
             <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_Y16_L.png" alt="Source image for Texture_filter::Filter_Y16_L" class="image-comparison" data-state="source">
             <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_Y16_L.png" alt="Golden image for Texture_filter::Filter_Y16_L" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Texture_filter_FilterTie_A8R8G8B8_Signed">FilterTie_A8R8G8B8_Signed</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">36000.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>SZ_A8R8G8B8 (0x06) with the A, R, G, and B channels marked signed. Every texel&#39;s alpha is FF. Pairs, as R G B (two&#39;s complement bytes): 80|81 FE|FF FF|00; 81|80 FF|FE 00|FF; 00|01 7F|80 01|02; 01|00 80|7F 02|01; C0|C1 81|82 3F|40; C1|C0 82|81 40|3F. Combiner stage 0 computes (t + 1) / 2 from the texture RGB t as t * 0.5 + 0.5, using SIGNED_IDENTITY for t and ZERO with HALFBIAS_NEGATE for both 0.5 constants, and writes R0. The final combiner outputs R0 with output alpha forced to 1. On hardware every patch is a single flat color and the two groups are identical. Each channel is filtered as a signed byte s and shown as (s + 1) / 2, so 80, 81, FE, FF, 00, 01, 7F show as 00, 01, 7E, 7F, 80, 81, FF. At k = 0 every channel reads the larger signed value regardless of which texel holds it: 80|81 reads 81 (shown 01), FE|FF reads FF (7F), FF|00 reads 00 (80), C0|C1 reads C1 (41), 81|82 reads 82 (02), and 3F|40 reads 40 (C0), with the same results for the reversed pairs. The 7F|80 channel (+127 to -128) ramps through zero: for k = -2 to +2 it reads 01, 00, 00, FF, FE (shown 81, 80, 80, 7F, 7E), so the exact blend of -0.5 at k = 0 reads 00; 80|7F reads the same values in reverse order. An exact halfway blend of signed values rounds toward positive.</p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/FilterTie_A8R8G8B8_Signed-diff.png" alt="Diff result for Texture_filter::FilterTie_A8R8G8B8_Signed" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/FilterTie_A8R8G8B8_Signed.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_A8R8G8B8_Signed.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/FilterTie_A8R8G8B8_Signed.png" alt="Source image for Texture_filter::FilterTie_A8R8G8B8_Signed" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_A8R8G8B8_Signed.png" alt="Golden image for Texture_filter::FilterTie_A8R8G8B8_Signed" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Texture_filter_FilterTie_Y16">FilterTie_Y16</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">20608.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>SZ_Y16 (0x32). Pairs of 16-bit texels as in FilterTie_YB16YA16. On hardware R is FF and G and B show the high and low bytes of the filtered 16-bit value, which reads the same as in FilterTie_YB16YA16 for every patch: the left value at k = -2 and -1, the right value at k = +1 and +2, and the larger value at k = 0.</p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/FilterTie_Y16-diff.png" alt="Diff result for Texture_filter::FilterTie_Y16" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/FilterTie_Y16.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_Y16.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/FilterTie_Y16.png" alt="Source image for Texture_filter::FilterTie_Y16" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_Y16.png" alt="Golden image for Texture_filter::FilterTie_Y16" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Texture_filter_FilterTie_Y16_L">FilterTie_Y16_L</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">20608.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As FilterTie_Y16, using LU_IMAGE_Y16 (0x35). On hardware the result is identical to FilterTie_Y16.</p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/FilterTie_Y16_L-diff.png" alt="Diff result for Texture_filter::FilterTie_Y16_L" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/FilterTie_Y16_L.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_Y16_L.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/FilterTie_Y16_L.png" alt="Source image for Texture_filter::FilterTie_Y16_L" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_Y16_L.png" alt="Golden image for Texture_filter::FilterTie_Y16_L" class="image-comparison" data-state="golden" style="display: none;">
         </div>
         
 
@@ -43207,7 +43308,7 @@
         <h3 id="Texture_signed_component_tests_txt_A8R8G8B8_ADD">txt_A8R8G8B8_ADD</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">125061.0</div></div>
+            <div class="value">118615.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -43263,7 +43364,7 @@
         <h3 id="Texture_signed_component_tests_txt_A8R8G8B8_SREVSUB">txt_A8R8G8B8_SREVSUB</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">231665.0</div></div>
+            <div class="value">231739.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -48007,7 +48108,7 @@
         <h3 id="Vertex_shader_rounding_tests_RenderTarget">RenderTarget</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div>
+            <div class="value">597.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Points the color surface at a 128x128 render target that is prefilled with translucent magenta, sets the viewport offset to (320.53125, 240.53125) and the viewport scale to (320, -240, 16777215), and draws a quad from (-1, 1) to (1, -1) with a manually loaded vertex program ending in the XDK screen space epilogue (MUL by c[58], RCC of w, MAD with c[59]). The render target is then drawn to the screen with the fixed function pipeline. Magenta shows texels the quad did not cover.</p>
