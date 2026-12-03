@@ -30,6 +30,96 @@
 
 
 
+    <h3 id="Dither_R5G6B5_On">Dither_R5G6B5_On</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">9504.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As Dither_R5G6B5_Off with NV097_SET_DITHER_ENABLE on. Each stored field holds either the truncated value or one more. For an opaque grey whose dropped bits are n, every 4x4 pixel tile has exactly n/8 of its pixels incremented in the 5-bit fields and n/4 in the 6-bit green field. The incremented pixels repeat every 16 pixels horizontally and vertically, and half coverage (0x44 in red and blue, 0x42 and 0x46 in green) is a one-pixel checkerboard. The patterns are not nested: some pixels incremented at one grey level are not incremented at the next. Red and blue always receive the same pattern; green receives a different one. In the blended row, blocks 0x80-0x84 have no red or blue pixels incremented, 0x86, 0x88 and 0x8A have 2/8, 4/8 and 6/8 of their red and blue pixels incremented, and every red and blue pixel of 0x8C and 0x8E is incremented (9 where the Off page stores 8). The green field is incremented in half the pixels of 0x84 and 0x8C, in every pixel of 0x86 and 0x8E, and nowhere in the other blocks. The green field stores 17 for opaque 0x44-0x47 and blended 0x88-0x8E with dithering off, so in those blocks a lit green LSB pixel is one that was not incremented.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Surface_format/Dither_R5G6B5_On-diff.png" alt="Diff result for Surface_format::Dither_R5G6B5_On" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_format/Dither_R5G6B5_On.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_format/Dither_R5G6B5_On.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_format/Dither_R5G6B5_On.png" alt="Source image for Surface_format::Dither_R5G6B5_On" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_format/Dither_R5G6B5_On.png" alt="Golden image for Surface_format::Dither_R5G6B5_On" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="Dither_X1R5G5B5_On">Dither_X1R5G5B5_On</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">8992.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As Dither_R5G6B5_On on an X1R5G5B5_O1R5G5B5 surface. Each field holds either the truncated value or one more, and every 4x4 tile of an opaque block has exactly n/8 of its pixels incremented for dropped bits n. The patterns repeat every 16 pixels in both directions and 0x44 is a one-pixel checkerboard in every field. Red and blue receive the same pattern. Green, although it is also a 5-bit field, receives a different pattern at every level except 0x44. In the blended row every field is incremented at the same rates as red and blue in Dither_R5G6B5_On.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Surface_format/Dither_X1R5G5B5_On-diff.png" alt="Diff result for Surface_format::Dither_X1R5G5B5_On" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_format/Dither_X1R5G5B5_On.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_format/Dither_X1R5G5B5_On.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_format/Dither_X1R5G5B5_On.png" alt="Source image for Surface_format::Dither_X1R5G5B5_On" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_format/Dither_X1R5G5B5_On.png" alt="Golden image for Surface_format::Dither_X1R5G5B5_On" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DstExpand_R5G6B5">DstExpand_R5G6B5</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">10152.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Each column of cells in an R5G6B5 surface is pre-filled by the CPU with the 16-bit word printed above it. The 5-bit fields hold 15, 16, 7, 1 and 31 and the green fields hold 31, 32, 15, 2 and 63. Quads with the labelled blend factors and source grey level are then blended over the cells, and the stored words are decoded as in the Dither pages. ZERO,ONE leaves every cell unchanged. ONE,ONE with sources 0x01-0x03 leaves every cell unchanged. With sources 0x04-0x07 the red and blue fields are unchanged and the green field increases by one, except at 63. With source 0x08 red and blue increase by one and green by two in every column except FFFF. DST_COLOR,ZERO with source 0xFF leaves every cell unchanged except the 39E7 column, where red and blue go from 7 to 6 and green from 15 to 14. DST_COLOR,ZERO with source 0x80 stores red and blue 7, 8, 3, 0 and 16 and green 15, 16, 7, 1 and 32.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Surface_format/DstExpand_R5G6B5-diff.png" alt="Diff result for Surface_format::DstExpand_R5G6B5" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_format/DstExpand_R5G6B5.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_format/DstExpand_R5G6B5.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_format/DstExpand_R5G6B5.png" alt="Source image for Surface_format::DstExpand_R5G6B5" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_format/DstExpand_R5G6B5.png" alt="Golden image for Surface_format::DstExpand_R5G6B5" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
     <h3 id="Fmt_B8">Fmt_B8</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>
