@@ -2191,7 +2191,7 @@
     <h3 id="w_gaps">w_gaps</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>
-        <div class="value">10235.0</div>
+        <div class="value">4745.0</div>
         <div class="label">Description</div>
         <div class="value">
             <p>Passthrough vertex program with texture perspective disabled. A triangle strip across the upper half of the screen alternates seven visible quads, whose corners all have w = inf, with six gap quads whose corners have w = (0, 0), (0.9, 0), (10.9, 0), (-0.9, 0), (-10.9, 10) and (inf, inf); the labels give each gap&#39;s pair. The strip is drawn filled with per-vertex colour and then as a white wireframe. The same geometry is drawn below as a triangle list, filled and then as a wireframe. The seven visible quads are filled in both rows and none of the gap quads are filled. The wireframe draws the gap edges as diagonal lines between the quads, and in the lower row some gap edges continue below the quads to the bottom of the screen.</p>
@@ -2221,7 +2221,7 @@
     <h3 id="w_gaps_tex_persp">w_gaps_tex_persp</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>
-        <div class="value">10235.0</div>
+        <div class="value">4745.0</div>
         <div class="label">Description</div>
         <div class="value">
             <p>As w_gaps with texture perspective enabled. The result is identical to w_gaps.</p>
@@ -2244,6 +2244,66 @@
         </div>
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_gaps_tex_persp.png" alt="Source image for W_param::w_gaps_tex_persp" class="image-comparison" data-state="source">
         <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/W_param/w_gaps_tex_persp.png" alt="Golden image for W_param::w_gaps_tex_persp" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="w_mixed_join_tlist">w_mixed_join_tlist</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">164381.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As w_mixed_join_tstrip, emitting every triangle of the strip explicitly as PRIMITIVE_TRIANGLES. Only the five coloured rectangles are drawn; no red wedges or lines extend from the degenerate join triangles.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/W_param/w_mixed_join_tlist-diff.png" alt="Diff result for W_param::w_mixed_join_tlist" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_mixed_join_tlist.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/W_param/w_mixed_join_tlist.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_mixed_join_tlist.png" alt="Source image for W_param::w_mixed_join_tlist" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/W_param/w_mixed_join_tlist.png" alt="Golden image for W_param::w_mixed_join_tlist" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="w_mixed_join_tstrip">w_mixed_join_tstrip</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">157588.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Passthrough vertex program, filled-only with face culling disabled. A triangle strip draws five separated coloured rectangles across Y = 120..300 (cyan, yellow, green, blue, magenta) whose vertices have w = +inf, +inf, +inf, 1 and 1, joined by four zero-area degenerate joins coloured red. Each join vertex shares its screen position with its neighbour in the rectangle it is attached to, but the two vertices of a join carry w values of opposite sign: (-8.24472, 0.980577), (16.2343, -0.579905), (-7.37773, 0x00100B80 denormal) with a +1/64-pixel sub-pixel offset, and (0.601793, -7.44445). These are leftover values found in the joins of the Counter-Terrorist Special Forces loading spinner (xemu #665). Only the five coloured rectangles are drawn; no red wedges or lines extend from the joins.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/W_param/w_mixed_join_tstrip-diff.png" alt="Diff result for W_param::w_mixed_join_tstrip" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_mixed_join_tstrip.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/W_param/w_mixed_join_tstrip.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_mixed_join_tstrip.png" alt="Source image for W_param::w_mixed_join_tstrip" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/W_param/w_mixed_join_tstrip.png" alt="Golden image for W_param::w_mixed_join_tstrip" class="image-comparison" data-state="golden" style="display: none;">
     </div>
     
 

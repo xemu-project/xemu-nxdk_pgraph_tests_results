@@ -130,7 +130,7 @@
     
 <h2 id="corner_w_prog_w2^-40">corner_w_prog_w2^-40</h2>
         <div class="test-case-description">
-        <p>As corner_w_prog_w1 with the third corner&#39;s w = 2^-40. The result is identical to corner_w_ff_scaled_w2^-40. </p>
+        <p>As corner_w_prog_w1 with the third corner&#39;s w = 2^-40. The result is identical to corner_w_ff_scaled_w2^-40.</p>
         </div>
     
 <div class="image-container">
@@ -1073,6 +1073,15 @@
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/rcc_w_zero_inf__zinf.png" alt="Test result for W_param::rcc_w_zero_inf__zinf" class="inline-image">
 </div>
     
+<h2 id="w_all_neg_join_tstrip">w_all_neg_join_tstrip</h2>
+        <div class="test-case-description">
+        <p>As w_mixed_join_tstrip, but all vertices have negative w: the five rectangles use w = -1, -1, -1, -2^127 and -2^127 and the joins use (-2^127, -2^127), (-8.24472, -0.579905), (-2^127, -2^127) with a +1/64-pixel offset, and (-1, -2^127). The second join, between w = -1 rectangles, uses ordinary finite values as found in geometry behind the eye, while the others saturate. A dark grey w = 1 control panel is drawn first behind the shapes, spanning X = 50..590 and Y = 110..310, to show that the draw path runs. Only the grey panel is drawn; none of the negative-w shapes or joins appear on it, so triangles whose vertices all have negative w are not rasterized even though their screen positions are valid. An emulator that flips the sign of w on degenerate joins to avoid xemu #665 must keep this result. </p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_all_neg_join_tstrip.png" alt="Test result for W_param::w_all_neg_join_tstrip" class="inline-image">
+</div>
+    
 <h2 id="w_gaps">w_gaps</h2>
         <div class="test-case-description">
         <p>Passthrough vertex program with texture perspective disabled. A triangle strip across the upper half of the screen alternates seven visible quads, whose corners all have w = inf, with six gap quads whose corners have w = (0, 0), (0.9, 0), (10.9, 0), (-0.9, 0), (-10.9, 10) and (inf, inf); the labels give each gap&#39;s pair. The strip is drawn filled with per-vertex colour and then as a white wireframe. The same geometry is drawn below as a triangle list, filled and then as a wireframe. The seven visible quads are filled in both rows and none of the gap quads are filled. The wireframe draws the gap edges as diagonal lines between the quads, and in the lower row some gap edges continue below the quads to the bottom of the screen.</p>
@@ -1089,6 +1098,33 @@
     
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_gaps_tex_persp.png" alt="Test result for W_param::w_gaps_tex_persp" class="inline-image">
+</div>
+    
+<h2 id="w_mixed_join_tfan">w_mixed_join_tfan</h2>
+        <div class="test-case-description">
+        <p>As w_mixed_join_tstrip, drawn as PRIMITIVE_TRIANGLE_FAN from a shared light grey hub at (320, 300) with w = +inf to five separated top edges along Y = 120, connected by zero-area degenerate join triangles using the same join values. Five triangular wedges converge on the hub. The cyan, yellow and green wedges (all w = +inf) shade linearly from their top colour to light grey at the hub. The blue and magenta wedges (rim w = 1) are solid all the way to the hub, which receives no weight in the perspective-correct interpolation. No red wedges or lines extend from the joins.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_mixed_join_tfan.png" alt="Test result for W_param::w_mixed_join_tfan" class="inline-image">
+</div>
+    
+<h2 id="w_mixed_join_tlist">w_mixed_join_tlist</h2>
+        <div class="test-case-description">
+        <p>As w_mixed_join_tstrip, emitting every triangle of the strip explicitly as PRIMITIVE_TRIANGLES. Only the five coloured rectangles are drawn; no red wedges or lines extend from the degenerate join triangles.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_mixed_join_tlist.png" alt="Test result for W_param::w_mixed_join_tlist" class="inline-image">
+</div>
+    
+<h2 id="w_mixed_join_tstrip">w_mixed_join_tstrip</h2>
+        <div class="test-case-description">
+        <p>Passthrough vertex program, filled-only with face culling disabled. A triangle strip draws five separated coloured rectangles across Y = 120..300 (cyan, yellow, green, blue, magenta) whose vertices have w = +inf, +inf, +inf, 1 and 1, joined by four zero-area degenerate joins coloured red. Each join vertex shares its screen position with its neighbour in the rectangle it is attached to, but the two vertices of a join carry w values of opposite sign: (-8.24472, 0.980577), (16.2343, -0.579905), (-7.37773, 0x00100B80 denormal) with a +1/64-pixel sub-pixel offset, and (0.601793, -7.44445). These are leftover values found in the joins of the Counter-Terrorist Special Forces loading spinner (xemu #665). Only the five coloured rectangles are drawn; no red wedges or lines extend from the joins.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_mixed_join_tstrip.png" alt="Test result for W_param::w_mixed_join_tstrip" class="inline-image">
 </div>
     
 <h2 id="w_neg_strip">w_neg_strip</h2>
