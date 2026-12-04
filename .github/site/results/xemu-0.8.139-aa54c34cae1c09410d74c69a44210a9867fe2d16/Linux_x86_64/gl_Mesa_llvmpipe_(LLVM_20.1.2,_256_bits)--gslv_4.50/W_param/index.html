@@ -1082,6 +1082,24 @@
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_all_neg_join_tstrip.png" alt="Test result for W_param::w_all_neg_join_tstrip" class="inline-image">
 </div>
     
+<h2 id="w_far_vertex_first_ff">w_far_vertex_first_ff</h2>
+        <div class="test-case-description">
+        <p>As corner_w_ff_fixed_w2^-40, emitting the far w = 2^-40 corner first as a cyclic permutation (v2, v0, v1) so float32 edge vectors e1 = p1 - p0 and e2 = p2 - p0 round identically. The result matches corner_w_ff_fixed_w2^-40: the checkerboard band runs down and to the right at 45 degrees from the red and green corners and leaves the right and bottom edges of the screen, fading to blue.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_far_vertex_first_ff.png" alt="Test result for W_param::w_far_vertex_first_ff" class="inline-image">
+</div>
+    
+<h2 id="w_far_vertex_first_prog">w_far_vertex_first_prog</h2>
+        <div class="test-case-description">
+        <p>Passthrough vertex program drawing two all-w = 1 triangles whose first vertex is far off-screen so float32 edge subtraction rounds e1 and e2 identically: a yellow triangle with vertices (2^27, 2^27), (96, 96) and (98, 96), and a cyan triangle with vertices (2^34, 2^34), (240, 100) and (440, 100). Both bands are drawn at 45 degrees down and to the right: a thin yellow band from (96, 96) to (481, 479) and a 200-pixel-wide cyan band from (240, 100) to (440, 100) leaving the right and bottom edges of the screen. </p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_far_vertex_first_prog.png" alt="Test result for W_param::w_far_vertex_first_prog" class="inline-image">
+</div>
+    
 <h2 id="w_gaps">w_gaps</h2>
         <div class="test-case-description">
         <p>Passthrough vertex program with texture perspective disabled. A triangle strip across the upper half of the screen alternates seven visible quads, whose corners all have w = inf, with six gap quads whose corners have w = (0, 0), (0.9, 0), (10.9, 0), (-0.9, 0), (-10.9, 10) and (inf, inf); the labels give each gap&#39;s pair. The strip is drawn filled with per-vertex colour and then as a white wireframe. The same geometry is drawn below as a triangle list, filled and then as a wireframe. The seven visible quads are filled in both rows and none of the gap quads are filled. The wireframe draws the gap edges as diagonal lines between the quads, and in the lower row some gap edges continue below the quads to the bottom of the screen.</p>
@@ -1174,7 +1192,7 @@
     
 <h2 id="w_zero_len_line_strip">w_zero_len_line_strip</h2>
         <div class="test-case-description">
-        <p>Passthrough vertex program drawing a seven-vertex PRIMITIVE_LINE_STRIP along Y = 160 with dim-grey vertical tick brackets at X = 220 and X = 420: (100, 160, w = 1) green, (220, 160, w = 1) green, (220, 160, w = -8.24472) red, (420, 160, w = 0.980577) red, (420, 160, w = -0.579905) red, (420, 160, w = 1) cyan and (540, 160, w = 1) cyan. Along Y = 159, draws green across X = 100..219, cyan across X = 420..539 and a red ray across X = 540..639 from the opposite-sign bridge v2 -&gt; v3 extending rightward from X = 420 (overdrawn across X = 420..539 by the cyan segment). The zero-length opposite-sign steps at X = 220 and X = 420 produce no stray pixels. </p>
+        <p>Passthrough vertex program drawing a seven-vertex PRIMITIVE_LINE_STRIP along Y = 160 with dim-grey vertical tick brackets at X = 220 and X = 420: (100, 160, w = 1) green, (220, 160, w = 1) green, (220, 160, w = -8.24472) red, (420, 160, w = 0.980577) red, (420, 160, w = -0.579905) red, (420, 160, w = 1) cyan and (540, 160, w = 1) cyan. Along Y = 159, draws green across X = 100..219, cyan across X = 420..539 and a red ray across X = 540..639 from the opposite-sign bridge v2 -&gt; v3 extending rightward from X = 420 (overdrawn across X = 420..539 by the cyan segment). The zero-length opposite-sign steps at X = 220 and X = 420 produce no stray pixels.</p>
         </div>
     
 <div class="image-container">
