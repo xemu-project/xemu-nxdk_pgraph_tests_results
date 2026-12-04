@@ -5094,7 +5094,7 @@
         <h3 id="Antialiasing_tests_CPUWriteIgnoresSurfaceConfig">CPUWriteIgnoresSurfaceConfig</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">6242.0</div>
+            <div class="value">24121.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>This test verifies that direct writes to VRAM bypass any surface configuration. It sets up a texture surface with antialiasing enabled, then writes directly to texture memory and renders the texture to the screen. It is expected that antialiasing has no effect.</p>
@@ -5155,7 +5155,7 @@
         <h3 id="Antialiasing_tests_GPUAAWriteAfterCPUWrite">GPUAAWriteAfterCPUWrite</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">134.0</div></div>
+            <div class="value">138.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -5183,7 +5183,7 @@
         <h3 id="Antialiasing_tests_NonAACPURoundTrip">NonAACPURoundTrip</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">116.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23117,7 +23117,7 @@
         <h3 id="Image_blit_BlitBeyondWidth">BlitBeyondWidth</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">245975.0</div>
+            <div class="value">244803.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Demonstrates the interaction between 0x9F image blit operations and assigned GPU tiles. A blit operation is configured with a target smaller than the source. The target address is set within an active GPU tile such that the blit would extend beyond the end of the tile and a guard value is tested to prove that the blit is clipped to stay within the tile. A similar blit is performed outside of the tile, demonstrating that unprotected blits may overdraw the target region.</p>
@@ -23150,7 +23150,7 @@
         <h3 id="Image_blit_BlitRenderBlit">BlitRenderBlit</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">10167.0</div>
+            <div class="value">inf</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Blits an image into a render surface, then performs a 3d render on top of the surface, then another blit on top of the composited two. Finally does a srccopy to blit the finished composition to the framebuffer. Demonstrates apparent incorrect ordering in various versions of xemu.</p>
@@ -23183,7 +23183,7 @@
         <h3 id="Image_blit_DirtyOverlappedDestSurf">DirtyOverlappedDestSurf</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">13312.0</div>
+            <div class="value">inf</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Performs a 3d render into the backbuffer, then a 2D srccopy that completely overwrites it. Finally performs another 3d render, demonstrating incorrect behavior in various versions of xemu.</p>
@@ -23216,7 +23216,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B44400000">ImgBlt_BLENDAND_XRGB_B44400000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2947.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23244,7 +23244,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B444FFFFF">ImgBlt_BLENDAND_XRGB_B444FFFFF</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2947.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23272,7 +23272,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B66800000">ImgBlt_BLENDAND_XRGB_B66800000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23300,7 +23300,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B7F800000">ImgBlt_BLENDAND_XRGB_B7F800000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23328,7 +23328,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B7FFFFFFF">ImgBlt_BLENDAND_XRGB_B7FFFFFFF</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23356,7 +23356,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B44400000">ImgBlt_BLENDAND_ZRGB_B44400000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2947.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23384,7 +23384,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B444FFFFF">ImgBlt_BLENDAND_ZRGB_B444FFFFF</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2947.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23412,7 +23412,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B66800000">ImgBlt_BLENDAND_ZRGB_B66800000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23440,7 +23440,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B7F800000">ImgBlt_BLENDAND_ZRGB_B7F800000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23468,7 +23468,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_0_0_640_480">ImgBlt_Clip_0_0_640_480</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">5632.0</div>
+            <div class="value">inf</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Demonstrates expected behavior of the contextual clip rectangle (class 0x19) during image blits.</p>
@@ -23501,7 +23501,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_300_200_16_24">ImgBlt_Clip_300_200_16_24</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">14617.0</div></div>
+            <div class="value">13733.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -23529,7 +23529,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_0_0">ImgBlt_Clip_320_240_0_0</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">14681.0</div></div>
+            <div class="value">14117.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -23557,7 +23557,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_0_10">ImgBlt_Clip_320_240_0_10</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">14681.0</div></div>
+            <div class="value">14117.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -23585,7 +23585,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_1_1">ImgBlt_Clip_320_240_1_1</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">14680.0</div></div>
+            <div class="value">14116.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -23613,7 +23613,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_640_480">ImgBlt_Clip_320_240_640_480</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">11386.0</div></div>
+            <div class="value">10822.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -23641,7 +23641,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_64_40">ImgBlt_Clip_320_240_64_40</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">12299.0</div></div>
+            <div class="value">11735.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -23669,7 +23669,7 @@
         <h3 id="Image_blit_ImgBlt_SRCCOPY_ARGB_B00000000">ImgBlt_SRCCOPY_ARGB_B00000000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23697,7 +23697,7 @@
         <h3 id="Image_blit_ImgBlt_SRCCOPY_XRGB_B00000000">ImgBlt_SRCCOPY_XRGB_B00000000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23725,7 +23725,7 @@
         <h3 id="Image_blit_ImgBlt_SRCCOPY_ZRGB_B00000000">ImgBlt_SRCCOPY_ZRGB_B00000000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -34189,7 +34189,7 @@
         <h3 id="Stencil_Stencil_ZERO_DT">Stencil_ZERO_DT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">39415.0</div></div>
+            <div class="value">40000.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -36629,7 +36629,7 @@
         <h3 id="Texture_border_2D_BorderTex_SZ">2D_BorderTex_SZ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">13790.0</div></div>
+            <div class="value">14193.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -43681,7 +43681,7 @@
         <h3 id="Texture_signed_component_tests_txt_A8R8G8B8_ADD">txt_A8R8G8B8_ADD</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">120038.0</div></div>
+            <div class="value">176609.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -43737,7 +43737,7 @@
         <h3 id="Texture_signed_component_tests_txt_A8R8G8B8_SREVSUB">txt_A8R8G8B8_SREVSUB</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">231627.0</div></div>
+            <div class="value">232002.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -48082,6 +48082,39 @@
         </div>
 
     
+        <h3 id="Vertex_shader_rounding_tests_GeometrySubscreen_1.0000">GeometrySubscreen_1.0000</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">100.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As GeometrySubscreen_0.0000 with a bias of 1.0000 (exactly one pixel).</p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Vertex_shader_rounding_tests/GeometrySubscreen_1.0000-diff.png" alt="Diff result for Vertex_shader_rounding_tests::GeometrySubscreen_1.0000" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Vertex_shader_rounding_tests/GeometrySubscreen_1.0000.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Vertex_shader_rounding_tests/GeometrySubscreen_1.0000.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Vertex_shader_rounding_tests/GeometrySubscreen_1.0000.png" alt="Source image for Vertex_shader_rounding_tests::GeometrySubscreen_1.0000" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Vertex_shader_rounding_tests/GeometrySubscreen_1.0000.png" alt="Golden image for Vertex_shader_rounding_tests::GeometrySubscreen_1.0000" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
         <h3 id="Vertex_shader_rounding_tests_OpRounding_ADD">OpRounding_ADD</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
@@ -48481,7 +48514,7 @@
         <h3 id="Vertex_shader_rounding_tests_RenderTarget">RenderTarget</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">inf</div>
+            <div class="value">1715.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Points the color surface at a 128x128 render target that is prefilled with translucent magenta, sets the viewport offset to (320.53125, 240.53125) and the viewport scale to (320, -240, 16777215), and draws a quad from (-1, 1) to (1, -1) with a manually loaded vertex program ending in the XDK screen space epilogue (MUL by c[58], RCC of w, MAD with c[59]). The render target is then drawn to the screen with the fixed function pipeline. Magenta shows texels the quad did not cover.</p>
@@ -64384,6 +64417,72 @@
             </div>
             <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_pos_strip.png" alt="Source image for W_param::w_pos_strip" class="image-comparison" data-state="source">
             <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/W_param/w_pos_strip.png" alt="Golden image for W_param::w_pos_strip" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="W_param_w_zero_len_line_strip">w_zero_len_line_strip</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">228.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Passthrough vertex program drawing a seven-vertex PRIMITIVE_LINE_STRIP along Y = 160 with dim-grey vertical tick brackets at X = 220 and X = 420: (100, 160, w = 1) green, (220, 160, w = 1) green, (220, 160, w = -8.24472) red, (420, 160, w = 0.980577) red, (420, 160, w = -0.579905) red, (420, 160, w = 1) cyan and (540, 160, w = 1) cyan. Along Y = 159, draws green across X = 100..219, cyan across X = 420..539 and a red ray across X = 540..639 from the opposite-sign bridge v2 -&gt; v3 extending rightward from X = 420 (overdrawn across X = 420..539 by the cyan segment). The zero-length opposite-sign steps at X = 220 and X = 420 produce no stray pixels. </p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/W_param/w_zero_len_line_strip-diff.png" alt="Diff result for W_param::w_zero_len_line_strip" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_zero_len_line_strip.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/W_param/w_zero_len_line_strip.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_zero_len_line_strip.png" alt="Source image for W_param::w_zero_len_line_strip" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/W_param/w_zero_len_line_strip.png" alt="Golden image for W_param::w_zero_len_line_strip" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="W_param_w_zero_len_poly_line">w_zero_len_poly_line</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">360.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Passthrough vertex program drawing PRIMITIVE_TRIANGLES with front and back polygon modes set to NV097_SET_FRONT_POLYGON_MODE_V_LINE. Row A (Y = 131, red) draws four collapsed triangles inside dim-grey brackets using the four CTSF w pairs from w_zero_len_line_list with w2 = 1 at (x0, y0). Row B draws a triangle from (137, 300, w = 1) green to coincident (217, 220) vertices with w = 1 green and w = -0.579905 red, and an all-negative blue control from (389, 300, w = -1) to (469, 220) with w = -1 and -8.24472, both bracketed at their coincident vertices. Only the six brackets and the two non-zero edges of the left Row B triangle are drawn: a green diagonal from (137, 300) to (216, 220) and a green-to-olive ray from (136, 300) to (0, 436).</p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/W_param/w_zero_len_poly_line-diff.png" alt="Diff result for W_param::w_zero_len_poly_line" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_zero_len_poly_line.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/W_param/w_zero_len_poly_line.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_zero_len_poly_line.png" alt="Source image for W_param::w_zero_len_poly_line" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/W_param/w_zero_len_poly_line.png" alt="Golden image for W_param::w_zero_len_poly_line" class="image-comparison" data-state="golden" style="display: none;">
         </div>
         
 

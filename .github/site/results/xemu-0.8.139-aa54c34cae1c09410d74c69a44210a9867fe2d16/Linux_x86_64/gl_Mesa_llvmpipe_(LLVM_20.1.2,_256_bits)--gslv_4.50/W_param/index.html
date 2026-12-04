@@ -1075,7 +1075,7 @@
     
 <h2 id="w_all_neg_join_tstrip">w_all_neg_join_tstrip</h2>
         <div class="test-case-description">
-        <p>As w_mixed_join_tstrip, but all vertices have negative w: the five rectangles use w = -1, -1, -1, -2^127 and -2^127 and the joins use (-2^127, -2^127), (-8.24472, -0.579905), (-2^127, -2^127) with a +1/64-pixel offset, and (-1, -2^127). The second join, between w = -1 rectangles, uses ordinary finite values as found in geometry behind the eye, while the others saturate. A dark grey w = 1 control panel is drawn first behind the shapes, spanning X = 50..590 and Y = 110..310, to show that the draw path runs. Only the grey panel is drawn; none of the negative-w shapes or joins appear on it, so triangles whose vertices all have negative w are not rasterized even though their screen positions are valid. An emulator that flips the sign of w on degenerate joins to avoid xemu #665 must keep this result. </p>
+        <p>As w_mixed_join_tstrip, but all vertices have negative w: the five rectangles use w = -1, -1, -1, -2^127 and -2^127 and the joins use (-2^127, -2^127), (-8.24472, -0.579905), (-2^127, -2^127) with a +1/64-pixel offset, and (-1, -2^127). The second join, between w = -1 rectangles, uses ordinary finite values as found in geometry behind the eye, while the others saturate. A dark grey w = 1 control panel is drawn first behind the shapes, spanning X = 50..590 and Y = 110..310, to show that the draw path runs. Only the grey panel is drawn; none of the negative-w shapes or joins appear on it, so triangles whose vertices all have negative w are not rasterized even though their screen positions are valid. An emulator that flips the sign of w on degenerate joins to avoid xemu #665 must keep this result.</p>
         </div>
     
 <div class="image-container">
@@ -1161,6 +1161,33 @@
     
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_pos_strip_tex_persp.png" alt="Test result for W_param::w_pos_strip_tex_persp" class="inline-image">
+</div>
+    
+<h2 id="w_zero_len_line_list">w_zero_len_line_list</h2>
+        <div class="test-case-description">
+        <p>Passthrough vertex program drawing eight isolated zero-length PRIMITIVE_LINES segments in a 4x2 grid (X = 137, 251, 389, 503; Row A Y = 131, Row B Y = 263), each inside a dim-grey corner bracket. Row A (red) uses the four CTSF opposite-sign w pairs (-8.24472, 0.980577), (16.2343, -0.579905), (-7.37773, 0x00100B80 denormal) with a +1/64-pixel offset, and (0.601793, -7.44445) at (503.25, 131.75). Row B tests (1, -1) yellow, (+inf, -1) magenta, (1, 1) cyan and (-1, -8.24472) blue. Only the eight brackets are drawn; all eight zero-length lines produce zero pixels.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_zero_len_line_list.png" alt="Test result for W_param::w_zero_len_line_list" class="inline-image">
+</div>
+    
+<h2 id="w_zero_len_line_strip">w_zero_len_line_strip</h2>
+        <div class="test-case-description">
+        <p>Passthrough vertex program drawing a seven-vertex PRIMITIVE_LINE_STRIP along Y = 160 with dim-grey vertical tick brackets at X = 220 and X = 420: (100, 160, w = 1) green, (220, 160, w = 1) green, (220, 160, w = -8.24472) red, (420, 160, w = 0.980577) red, (420, 160, w = -0.579905) red, (420, 160, w = 1) cyan and (540, 160, w = 1) cyan. Along Y = 159, draws green across X = 100..219, cyan across X = 420..539 and a red ray across X = 540..639 from the opposite-sign bridge v2 -&gt; v3 extending rightward from X = 420 (overdrawn across X = 420..539 by the cyan segment). The zero-length opposite-sign steps at X = 220 and X = 420 produce no stray pixels. </p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_zero_len_line_strip.png" alt="Test result for W_param::w_zero_len_line_strip" class="inline-image">
+</div>
+    
+<h2 id="w_zero_len_poly_line">w_zero_len_poly_line</h2>
+        <div class="test-case-description">
+        <p>Passthrough vertex program drawing PRIMITIVE_TRIANGLES with front and back polygon modes set to NV097_SET_FRONT_POLYGON_MODE_V_LINE. Row A (Y = 131, red) draws four collapsed triangles inside dim-grey brackets using the four CTSF w pairs from w_zero_len_line_list with w2 = 1 at (x0, y0). Row B draws a triangle from (137, 300, w = 1) green to coincident (217, 220) vertices with w = 1 green and w = -0.579905 red, and an all-negative blue control from (389, 300, w = -1) to (469, 220) with w = -1 and -8.24472, both bracketed at their coincident vertices. Only the six brackets and the two non-zero edges of the left Row B triangle are drawn: a green diagonal from (137, 300) to (216, 220) and a green-to-olive ray from (136, 300) to (0, 436).</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/W_param/w_zero_len_poly_line.png" alt="Test result for W_param::w_zero_len_poly_line" class="inline-image">
 </div>
     
 </div>
