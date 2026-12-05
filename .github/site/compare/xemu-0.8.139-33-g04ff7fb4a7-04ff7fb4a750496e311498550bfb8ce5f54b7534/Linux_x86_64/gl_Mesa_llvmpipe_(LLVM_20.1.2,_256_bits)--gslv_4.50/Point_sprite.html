@@ -118,6 +118,36 @@
     
 
     </div>
+    <h3 id="AntiAliasedSurface">AntiAliasedSurface</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">11049.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders textured point sprites into three 96x108 offscreen surfaces using (left to right) ANTI_ALIASING_CENTER_CORNER_2, ANTI_ALIASING_SQUARE_OFFSET_4, and ANTI_ALIASING_CENTER_1, then displays each panel at 192x216 with nearest filtering so that every sample of the AA surfaces is visible. Row 1 uses a vertex program that writes oPts = 8 with point params enabled. Row 2 uses the fixed function pipeline with SET_POINT_SIZE = 8 and point params disabled. Row 3 uses a vertex program that writes oPts = 8 with point params disabled and SET_POINT_SIZE = 12. Row 4 uses the fixed function pipeline with point params enabled (A = 1, B = C = 0, max size 8) and SET_POINT_SIZE = 12. The non-AA panel is rendered last to catch stale AA-derived point scaling.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Point_sprite/AntiAliasedSurface-diff.png" alt="Diff result for Point_sprite::AntiAliasedSurface" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Point_sprite/AntiAliasedSurface.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Point_sprite/AntiAliasedSurface.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Point_sprite/AntiAliasedSurface.png" alt="Source image for Point_sprite::AntiAliasedSurface" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Point_sprite/AntiAliasedSurface.png" alt="Golden image for Point_sprite::AntiAliasedSurface" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
     <h3 id="PolygonMode_Point">PolygonMode_Point</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>

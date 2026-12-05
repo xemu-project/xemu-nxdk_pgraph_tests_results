@@ -1095,7 +1095,7 @@
     <h3 id="SignedAddTriangleStrip">SignedAddTriangleStrip</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>
-        <div class="value">3648.0</div>
+        <div class="value">3408.0</div>
         <div class="label">Description</div>
         <div class="value">
             <p>Renders twelve 32x32 cells into a 384x32 linear A8R8G8B8 surface in texture memory pre-filled with 0x10101010, with a Z24S8 zeta buffer, blend equation V_FUNC_ADD_SIGNED and factors ONE/ONE, depth and stencil tests disabled, flat shading, front face CCW, and cull face BACK. Each cell is one begin/end pair drawing a TRIANGLE_STRIP of five vertices at (0,0), (0,32), (32,0), (0,0), (0,32) relative to the cell, so all three triangles cover the same pixels. The first and third triangles are counter-clockwise on screen; the second, whose vertex order the strip reverses, is clockwise. Diffuse colors have the same byte in all channels: 0xEC, 0x04, 0x08, 0x40, 0x20 with FLAT_SHADE_OP FIRST and 0x40, 0x20, 0xEC, 0x04, 0x08 with LAST, so the provoking vertices of the three triangles (vertex i for FIRST, i + 2 for LAST) have bytes 0xEC, 0x04, 0x08 in draw order. From left to right, the cells cover every combination of submission (inline SET_VERTEX4F vertices, DRAW_ARRAYS, ARRAY_ELEMENT16/32 inline elements), FLAT_SHADE_OP (FIRST, LAST), and culling (off, on). The CPU-read value at (10, 10) in each cell is printed. Each triangle is applied in draw order and saturated before the next, so 0x10 - 0x14 saturates to 0x00 and then 0x04 and 0x08 are added. Cells without culling read 0x0C0C0C0C. With culling, the clockwise second triangle is discarded and the cells read 0x08080808.</p>

@@ -30455,8 +30455,13 @@
 
     <h2><a href="Texture_shadow_comparator.html">Texture_shadow_comparator</a></h2>
     <div class="label-value-grid">
+        <div class="label">Description</div>
+        <div class="value">
+            <div class="test-description-line">Tests shadow map depth comparison under STAGE_2D_PROJECTIVE and STAGE_3D_PROJECTIVE across raw depth textures, fixed-function and programmable projected depth buffers, and LU_IMAGE_DEPTH_Y16_FIXED grid scenarios (covering q != 1, out-of-range reference values, texgen/texture matrix projection, and linear filtering).</div>
+        </div>
+        
         <div class="label">Suite class def</div>
-        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/texture_shadow_comparator_tests.h#L17">src/tests/texture_shadow_comparator_tests.h</a></div>
+        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/texture_shadow_comparator_tests.h#L22">src/tests/texture_shadow_comparator_tests.h</a></div>
     </div>
 
 
@@ -30464,7 +30469,12 @@
         <h3 id="Texture_shadow_comparator_2F16_-6.00-193.00_5.9400_A">2F16_-6.00-193.00_5.9400_A</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 5.9400) under STAGE_2D_PROJECTIVE with shadow compare ALWAYS. Compares 0 &lt;op&gt; texel in 2D mode: all texels pass (all white); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30492,7 +30502,12 @@
         <h3 id="Texture_shadow_comparator_2F16_-6.00-193.00_5.9400_EQ">2F16_-6.00-193.00_5.9400_EQ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">816</div></div>
+            <div class="value">816</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 5.9400) under STAGE_2D_PROJECTIVE with shadow compare EQUAL. Compares 0 &lt;op&gt; texel in 2D mode: zero depth texels pass (white), nonzero fail (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30520,7 +30535,12 @@
         <h3 id="Texture_shadow_comparator_2F16_-6.00-193.00_5.9400_GE">2F16_-6.00-193.00_5.9400_GE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">816</div></div>
+            <div class="value">816</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 5.9400) under STAGE_2D_PROJECTIVE with shadow compare GEQUAL. Compares 0 &lt;op&gt; texel in 2D mode: zero depth texels pass (white), nonzero fail (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30548,7 +30568,12 @@
         <h3 id="Texture_shadow_comparator_2F16_-6.00-193.00_5.9400_LE">2F16_-6.00-193.00_5.9400_LE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 5.9400) under STAGE_2D_PROJECTIVE with shadow compare LEQUAL. Compares 0 &lt;op&gt; texel in 2D mode: all unsigned depth texels satisfy 0 &lt;= texel (all white); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30576,7 +30601,12 @@
         <h3 id="Texture_shadow_comparator_2F16_-6.00-193.00_5.9400_LT">2F16_-6.00-193.00_5.9400_LT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2104</div></div>
+            <div class="value">2104</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 5.9400) under STAGE_2D_PROJECTIVE with shadow compare LESS. Compares 0 &lt;op&gt; texel in 2D mode: nonzero depth texels pass (white), zero fails (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30604,7 +30634,12 @@
         <h3 id="Texture_shadow_comparator_2F16_-6.00-193.00_5.9400_NE">2F16_-6.00-193.00_5.9400_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2104</div></div>
+            <div class="value">2104</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 5.9400) under STAGE_2D_PROJECTIVE with shadow compare NOTEQUAL. Compares 0 &lt;op&gt; texel in 2D mode: nonzero depth texels pass (white), zero fails (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30632,7 +30667,12 @@
         <h3 id="Texture_shadow_comparator_2F16_10.00-20.00_15.0000_A">2F16_10.00-20.00_15.0000_A</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 15.0000) under STAGE_2D_PROJECTIVE with shadow compare ALWAYS. Compares 0 &lt;op&gt; texel in 2D mode: all texels pass (all white); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30660,7 +30700,12 @@
         <h3 id="Texture_shadow_comparator_2F16_10.00-20.00_15.0000_LE">2F16_10.00-20.00_15.0000_LE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 15.0000) under STAGE_2D_PROJECTIVE with shadow compare LEQUAL. Compares 0 &lt;op&gt; texel in 2D mode: all unsigned depth texels satisfy 0 &lt;= texel (all white); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30688,7 +30733,12 @@
         <h3 id="Texture_shadow_comparator_2F16_10.00-20.00_15.0000_LT">2F16_10.00-20.00_15.0000_LT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 15.0000) under STAGE_2D_PROJECTIVE with shadow compare LESS. Compares 0 &lt;op&gt; texel in 2D mode: nonzero depth texels pass (white), zero fails (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30716,7 +30766,12 @@
         <h3 id="Texture_shadow_comparator_2F16_10.00-20.00_15.0000_NE">2F16_10.00-20.00_15.0000_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 15.0000) under STAGE_2D_PROJECTIVE with shadow compare NOTEQUAL. Compares 0 &lt;op&gt; texel in 2D mode: nonzero depth texels pass (white), zero fails (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30744,7 +30799,12 @@
         <h3 id="Texture_shadow_comparator_2F16f_-6.00-193.00_4.5669_A">2F16f_-6.00-193.00_4.5669_A</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 4.5669) under STAGE_2D_PROJECTIVE with shadow compare ALWAYS. Compares 0 &lt;op&gt; texel in 2D mode: all texels pass (all white); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30772,7 +30832,12 @@
         <h3 id="Texture_shadow_comparator_2F16f_-6.00-193.00_4.5669_EQ">2F16f_-6.00-193.00_4.5669_EQ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">816</div></div>
+            <div class="value">816</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 4.5669) under STAGE_2D_PROJECTIVE with shadow compare EQUAL. Compares 0 &lt;op&gt; texel in 2D mode: zero depth texels pass (white), nonzero fail (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30800,7 +30865,12 @@
         <h3 id="Texture_shadow_comparator_2F16f_-6.00-193.00_4.5669_GE">2F16f_-6.00-193.00_4.5669_GE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">816</div></div>
+            <div class="value">816</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 4.5669) under STAGE_2D_PROJECTIVE with shadow compare GEQUAL. Compares 0 &lt;op&gt; texel in 2D mode: zero depth texels pass (white), nonzero fail (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30828,7 +30898,12 @@
         <h3 id="Texture_shadow_comparator_2F16f_-6.00-193.00_4.5669_LE">2F16f_-6.00-193.00_4.5669_LE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 4.5669) under STAGE_2D_PROJECTIVE with shadow compare LEQUAL. Compares 0 &lt;op&gt; texel in 2D mode: all unsigned depth texels satisfy 0 &lt;= texel (all white); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30856,7 +30931,12 @@
         <h3 id="Texture_shadow_comparator_2F16f_-6.00-193.00_4.5669_LT">2F16f_-6.00-193.00_4.5669_LT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2104</div></div>
+            <div class="value">2104</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 4.5669) under STAGE_2D_PROJECTIVE with shadow compare LESS. Compares 0 &lt;op&gt; texel in 2D mode: nonzero depth texels pass (white), zero fails (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30884,7 +30964,12 @@
         <h3 id="Texture_shadow_comparator_2F16f_-6.00-193.00_4.5669_NE">2F16f_-6.00-193.00_4.5669_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2104</div></div>
+            <div class="value">2104</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 4.5669) under STAGE_2D_PROJECTIVE with shadow compare NOTEQUAL. Compares 0 &lt;op&gt; texel in 2D mode: nonzero depth texels pass (white), zero fails (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30912,7 +30997,12 @@
         <h3 id="Texture_shadow_comparator_2F16f_10.00-20.00_14.0400_A">2F16f_10.00-20.00_14.0400_A</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 14.0400) under STAGE_2D_PROJECTIVE with shadow compare ALWAYS. Compares 0 &lt;op&gt; texel in 2D mode: all texels pass (all white); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30940,7 +31030,12 @@
         <h3 id="Texture_shadow_comparator_2F16f_10.00-20.00_14.0400_LE">2F16f_10.00-20.00_14.0400_LE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 14.0400) under STAGE_2D_PROJECTIVE with shadow compare LEQUAL. Compares 0 &lt;op&gt; texel in 2D mode: all unsigned depth texels satisfy 0 &lt;= texel (all white); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30968,7 +31063,12 @@
         <h3 id="Texture_shadow_comparator_2F16f_10.00-20.00_14.0400_LT">2F16f_10.00-20.00_14.0400_LT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 14.0400) under STAGE_2D_PROJECTIVE with shadow compare LESS. Compares 0 &lt;op&gt; texel in 2D mode: nonzero depth texels pass (white), zero fails (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -30996,7 +31096,12 @@
         <h3 id="Texture_shadow_comparator_2F16f_10.00-20.00_14.0400_NE">2F16f_10.00-20.00_14.0400_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 14.0400) under STAGE_2D_PROJECTIVE with shadow compare NOTEQUAL. Compares 0 &lt;op&gt; texel in 2D mode: nonzero depth texels pass (white), zero fails (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31024,7 +31129,12 @@
         <h3 id="Texture_shadow_comparator_2F24_-6.00-193.00_10.6500_A">2F24_-6.00-193.00_10.6500_A</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 10.6500) under STAGE_2D_PROJECTIVE with shadow compare ALWAYS. Compares 0 &lt;op&gt; texel in 2D mode: all texels pass (all white); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31052,7 +31162,12 @@
         <h3 id="Texture_shadow_comparator_2F24_-6.00-193.00_10.6500_EQ">2F24_-6.00-193.00_10.6500_EQ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">789</div></div>
+            <div class="value">789</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 10.6500) under STAGE_2D_PROJECTIVE with shadow compare EQUAL. Compares 0 &lt;op&gt; texel in 2D mode: zero depth texels pass (white), nonzero fail (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31080,7 +31195,12 @@
         <h3 id="Texture_shadow_comparator_2F24_-6.00-193.00_10.6500_GE">2F24_-6.00-193.00_10.6500_GE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">789</div></div>
+            <div class="value">789</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 10.6500) under STAGE_2D_PROJECTIVE with shadow compare GEQUAL. Compares 0 &lt;op&gt; texel in 2D mode: zero depth texels pass (white), nonzero fail (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31108,7 +31228,12 @@
         <h3 id="Texture_shadow_comparator_2F24_-6.00-193.00_10.6500_LE">2F24_-6.00-193.00_10.6500_LE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 10.6500) under STAGE_2D_PROJECTIVE with shadow compare LEQUAL. Compares 0 &lt;op&gt; texel in 2D mode: all unsigned depth texels satisfy 0 &lt;= texel (all white); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31136,7 +31261,12 @@
         <h3 id="Texture_shadow_comparator_2F24_-6.00-193.00_10.6500_LT">2F24_-6.00-193.00_10.6500_LT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2077</div></div>
+            <div class="value">2077</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 10.6500) under STAGE_2D_PROJECTIVE with shadow compare LESS. Compares 0 &lt;op&gt; texel in 2D mode: nonzero depth texels pass (white), zero fails (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31164,7 +31294,12 @@
         <h3 id="Texture_shadow_comparator_2F24_-6.00-193.00_10.6500_NE">2F24_-6.00-193.00_10.6500_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2077</div></div>
+            <div class="value">2077</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 10.6500) under STAGE_2D_PROJECTIVE with shadow compare NOTEQUAL. Compares 0 &lt;op&gt; texel in 2D mode: nonzero depth texels pass (white), zero fails (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31192,7 +31327,12 @@
         <h3 id="Texture_shadow_comparator_2F24_10.00-20.00_11.4700_A">2F24_10.00-20.00_11.4700_A</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 11.4700) under STAGE_2D_PROJECTIVE with shadow compare ALWAYS. Compares 0 &lt;op&gt; texel in 2D mode: all texels pass (all white); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31220,7 +31360,12 @@
         <h3 id="Texture_shadow_comparator_2F24_10.00-20.00_11.4700_LE">2F24_10.00-20.00_11.4700_LE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 11.4700) under STAGE_2D_PROJECTIVE with shadow compare LEQUAL. Compares 0 &lt;op&gt; texel in 2D mode: all unsigned depth texels satisfy 0 &lt;= texel (all white); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31248,7 +31393,12 @@
         <h3 id="Texture_shadow_comparator_2F24_10.00-20.00_11.4700_LT">2F24_10.00-20.00_11.4700_LT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 11.4700) under STAGE_2D_PROJECTIVE with shadow compare LESS. Compares 0 &lt;op&gt; texel in 2D mode: nonzero depth texels pass (white), zero fails (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31276,7 +31426,12 @@
         <h3 id="Texture_shadow_comparator_2F24_10.00-20.00_11.4700_NE">2F24_10.00-20.00_11.4700_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 11.4700) under STAGE_2D_PROJECTIVE with shadow compare NOTEQUAL. Compares 0 &lt;op&gt; texel in 2D mode: nonzero depth texels pass (white), zero fails (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31304,7 +31459,12 @@
         <h3 id="Texture_shadow_comparator_2R24_0-100_80_EQ">2R24_0-100_80_EQ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">126</div></div>
+            <div class="value">126</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Raw LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) texture (0x0..0x100 grid, explicit boxes around 0x80) under STAGE_2D_PROJECTIVE with shadow compare EQUAL. Compares 0 &lt;op&gt; texel in 2D mode: zero depth texels pass (white), nonzero fail (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31332,7 +31492,12 @@
         <h3 id="Texture_shadow_comparator_2R24_0-100_80_GE">2R24_0-100_80_GE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">126</div></div>
+            <div class="value">126</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Raw LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) texture (0x0..0x100 grid, explicit boxes around 0x80) under STAGE_2D_PROJECTIVE with shadow compare GEQUAL. Compares 0 &lt;op&gt; texel in 2D mode: zero depth texels pass (white), nonzero fail (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31360,7 +31525,12 @@
         <h3 id="Texture_shadow_comparator_2R24_0-100_80_LT">2R24_0-100_80_LT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">126</div></div>
+            <div class="value">126</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Raw LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) texture (0x0..0x100 grid, explicit boxes around 0x80) under STAGE_2D_PROJECTIVE with shadow compare LESS. Compares 0 &lt;op&gt; texel in 2D mode: nonzero depth texels pass (white), zero fails (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31388,7 +31558,12 @@
         <h3 id="Texture_shadow_comparator_2R24_0-100_80_NE">2R24_0-100_80_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">126</div></div>
+            <div class="value">126</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Raw LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) texture (0x0..0x100 grid, explicit boxes around 0x80) under STAGE_2D_PROJECTIVE with shadow compare NOTEQUAL. Compares 0 &lt;op&gt; texel in 2D mode: nonzero depth texels pass (white), zero fails (black); 7 center marker triangles. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31416,7 +31591,12 @@
         <h3 id="Texture_shadow_comparator_3F16_-6.00-193.00_5.9400_A">3F16_-6.00-193.00_5.9400_A</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 5.9400) under STAGE_3D_PROJECTIVE with shadow compare ALWAYS. Evaluates projected 5.9400 ALWAYS texel (all texels pass (all white)); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31444,7 +31624,12 @@
         <h3 id="Texture_shadow_comparator_3F16_-6.00-193.00_5.9400_EQ">3F16_-6.00-193.00_5.9400_EQ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">789</div></div>
+            <div class="value">789</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 5.9400) under STAGE_3D_PROJECTIVE with shadow compare EQUAL. Evaluates projected 5.9400 EQUAL texel (texels where reference == texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31472,7 +31657,12 @@
         <h3 id="Texture_shadow_comparator_3F16_-6.00-193.00_5.9400_GE">3F16_-6.00-193.00_5.9400_GE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1031</div></div>
+            <div class="value">1031</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 5.9400) under STAGE_3D_PROJECTIVE with shadow compare GEQUAL. Evaluates projected 5.9400 GEQUAL texel (texels where reference &gt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31500,7 +31690,12 @@
         <h3 id="Texture_shadow_comparator_3F16_-6.00-193.00_5.9400_GT">3F16_-6.00-193.00_5.9400_GT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1760</div></div>
+            <div class="value">1760</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 5.9400) under STAGE_3D_PROJECTIVE with shadow compare GREATER. Evaluates projected 5.9400 GREATER texel (texels where reference &gt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31528,7 +31723,12 @@
         <h3 id="Texture_shadow_comparator_3F16_-6.00-193.00_5.9400_LE">3F16_-6.00-193.00_5.9400_LE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">3048</div></div>
+            <div class="value">3048</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 5.9400) under STAGE_3D_PROJECTIVE with shadow compare LEQUAL. Evaluates projected 5.9400 LEQUAL texel (texels where reference &lt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31556,7 +31756,12 @@
         <h3 id="Texture_shadow_comparator_3F16_-6.00-193.00_5.9400_LT">3F16_-6.00-193.00_5.9400_LT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2319</div></div>
+            <div class="value">2319</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 5.9400) under STAGE_3D_PROJECTIVE with shadow compare LESS. Evaluates projected 5.9400 LESS texel (texels where reference &lt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31584,7 +31789,12 @@
         <h3 id="Texture_shadow_comparator_3F16_-6.00-193.00_5.9400_NE">3F16_-6.00-193.00_5.9400_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2077</div></div>
+            <div class="value">2077</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 5.9400) under STAGE_3D_PROJECTIVE with shadow compare NOTEQUAL. Evaluates projected 5.9400 NOTEQUAL texel (texels where reference != texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31612,7 +31822,12 @@
         <h3 id="Texture_shadow_comparator_3F16_10.00-20.00_15.0000_A">3F16_10.00-20.00_15.0000_A</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 15.0000) under STAGE_3D_PROJECTIVE with shadow compare ALWAYS. Evaluates projected 15.0000 ALWAYS texel (all texels pass (all white)); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31640,7 +31855,12 @@
         <h3 id="Texture_shadow_comparator_3F16_10.00-20.00_15.0000_EQ">3F16_10.00-20.00_15.0000_EQ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">789</div></div>
+            <div class="value">789</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 15.0000) under STAGE_3D_PROJECTIVE with shadow compare EQUAL. Evaluates projected 15.0000 EQUAL texel (texels where reference == texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31668,7 +31888,12 @@
         <h3 id="Texture_shadow_comparator_3F16_10.00-20.00_15.0000_GE">3F16_10.00-20.00_15.0000_GE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1051</div></div>
+            <div class="value">1051</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 15.0000) under STAGE_3D_PROJECTIVE with shadow compare GEQUAL. Evaluates projected 15.0000 GEQUAL texel (texels where reference &gt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31696,7 +31921,12 @@
         <h3 id="Texture_shadow_comparator_3F16_10.00-20.00_15.0000_GT">3F16_10.00-20.00_15.0000_GT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1780</div></div>
+            <div class="value">1780</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 15.0000) under STAGE_3D_PROJECTIVE with shadow compare GREATER. Evaluates projected 15.0000 GREATER texel (texels where reference &gt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31724,7 +31954,12 @@
         <h3 id="Texture_shadow_comparator_3F16_10.00-20.00_15.0000_LE">3F16_10.00-20.00_15.0000_LE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">3068</div></div>
+            <div class="value">3068</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 15.0000) under STAGE_3D_PROJECTIVE with shadow compare LEQUAL. Evaluates projected 15.0000 LEQUAL texel (texels where reference &lt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31752,7 +31987,12 @@
         <h3 id="Texture_shadow_comparator_3F16_10.00-20.00_15.0000_LT">3F16_10.00-20.00_15.0000_LT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2339</div></div>
+            <div class="value">2339</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 15.0000) under STAGE_3D_PROJECTIVE with shadow compare LESS. Evaluates projected 15.0000 LESS texel (texels where reference &lt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31780,7 +32020,12 @@
         <h3 id="Texture_shadow_comparator_3F16_10.00-20.00_15.0000_NE">3F16_10.00-20.00_15.0000_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2077</div></div>
+            <div class="value">2077</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 15.0000) under STAGE_3D_PROJECTIVE with shadow compare NOTEQUAL. Evaluates projected 15.0000 NOTEQUAL texel (texels where reference != texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31808,7 +32053,12 @@
         <h3 id="Texture_shadow_comparator_3F16f_-6.00-193.00_4.5669_A">3F16f_-6.00-193.00_4.5669_A</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 4.5669) under STAGE_3D_PROJECTIVE with shadow compare ALWAYS. Evaluates projected 4.5669 ALWAYS texel (all texels pass (all white)); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31836,7 +32086,12 @@
         <h3 id="Texture_shadow_comparator_3F16f_-6.00-193.00_4.5669_EQ">3F16f_-6.00-193.00_4.5669_EQ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">789</div></div>
+            <div class="value">789</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 4.5669) under STAGE_3D_PROJECTIVE with shadow compare EQUAL. Evaluates projected 4.5669 EQUAL texel (texels where reference == texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31864,7 +32119,12 @@
         <h3 id="Texture_shadow_comparator_3F16f_-6.00-193.00_4.5669_GE">3F16f_-6.00-193.00_4.5669_GE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1031</div></div>
+            <div class="value">1031</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 4.5669) under STAGE_3D_PROJECTIVE with shadow compare GEQUAL. Evaluates projected 4.5669 GEQUAL texel (texels where reference &gt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31892,7 +32152,12 @@
         <h3 id="Texture_shadow_comparator_3F16f_-6.00-193.00_4.5669_GT">3F16f_-6.00-193.00_4.5669_GT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1760</div></div>
+            <div class="value">1760</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 4.5669) under STAGE_3D_PROJECTIVE with shadow compare GREATER. Evaluates projected 4.5669 GREATER texel (texels where reference &gt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31920,7 +32185,12 @@
         <h3 id="Texture_shadow_comparator_3F16f_-6.00-193.00_4.5669_LE">3F16f_-6.00-193.00_4.5669_LE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">3048</div></div>
+            <div class="value">3048</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 4.5669) under STAGE_3D_PROJECTIVE with shadow compare LEQUAL. Evaluates projected 4.5669 LEQUAL texel (texels where reference &lt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31948,7 +32218,12 @@
         <h3 id="Texture_shadow_comparator_3F16f_-6.00-193.00_4.5669_LT">3F16f_-6.00-193.00_4.5669_LT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2319</div></div>
+            <div class="value">2319</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 4.5669) under STAGE_3D_PROJECTIVE with shadow compare LESS. Evaluates projected 4.5669 LESS texel (texels where reference &lt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -31976,7 +32251,12 @@
         <h3 id="Texture_shadow_comparator_3F16f_-6.00-193.00_4.5669_NE">3F16f_-6.00-193.00_4.5669_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2077</div></div>
+            <div class="value">2077</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 4.5669) under STAGE_3D_PROJECTIVE with shadow compare NOTEQUAL. Evaluates projected 4.5669 NOTEQUAL texel (texels where reference != texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32004,7 +32284,12 @@
         <h3 id="Texture_shadow_comparator_3F16f_10.00-20.00_14.0400_A">3F16f_10.00-20.00_14.0400_A</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 14.0400) under STAGE_3D_PROJECTIVE with shadow compare ALWAYS. Evaluates projected 14.0400 ALWAYS texel (all texels pass (all white)); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32032,7 +32317,12 @@
         <h3 id="Texture_shadow_comparator_3F16f_10.00-20.00_14.0400_EQ">3F16f_10.00-20.00_14.0400_EQ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2009</div></div>
+            <div class="value">2009</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 14.0400) under STAGE_3D_PROJECTIVE with shadow compare EQUAL. Evaluates projected 14.0400 EQUAL texel (texels where reference == texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32060,7 +32350,12 @@
         <h3 id="Texture_shadow_comparator_3F16f_10.00-20.00_14.0400_GE">3F16f_10.00-20.00_14.0400_GE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1728</div></div>
+            <div class="value">1728</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 14.0400) under STAGE_3D_PROJECTIVE with shadow compare GEQUAL. Evaluates projected 14.0400 GEQUAL texel (texels where reference &gt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32088,7 +32383,12 @@
         <h3 id="Texture_shadow_comparator_3F16f_10.00-20.00_14.0400_GT">3F16f_10.00-20.00_14.0400_GT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2243</div></div>
+            <div class="value">2243</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 14.0400) under STAGE_3D_PROJECTIVE with shadow compare GREATER. Evaluates projected 14.0400 GREATER texel (texels where reference &gt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32116,7 +32416,12 @@
         <h3 id="Texture_shadow_comparator_3F16f_10.00-20.00_14.0400_LE">3F16f_10.00-20.00_14.0400_LE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">3531</div></div>
+            <div class="value">3531</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 14.0400) under STAGE_3D_PROJECTIVE with shadow compare LEQUAL. Evaluates projected 14.0400 LEQUAL texel (texels where reference &lt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32144,7 +32449,12 @@
         <h3 id="Texture_shadow_comparator_3F16f_10.00-20.00_14.0400_LT">3F16f_10.00-20.00_14.0400_LT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">3016</div></div>
+            <div class="value">3016</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 14.0400) under STAGE_3D_PROJECTIVE with shadow compare LESS. Evaluates projected 14.0400 LESS texel (texels where reference &lt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32172,7 +32482,12 @@
         <h3 id="Texture_shadow_comparator_3F16f_10.00-20.00_14.0400_NE">3F16f_10.00-20.00_14.0400_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">3297</div></div>
+            <div class="value">3297</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 14.0400) under STAGE_3D_PROJECTIVE with shadow compare NOTEQUAL. Evaluates projected 14.0400 NOTEQUAL texel (texels where reference != texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32200,7 +32515,12 @@
         <h3 id="Texture_shadow_comparator_3F24_-6.00-193.00_10.6500_A">3F24_-6.00-193.00_10.6500_A</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 10.6500) under STAGE_3D_PROJECTIVE with shadow compare ALWAYS. Evaluates projected 10.6500 ALWAYS texel (all texels pass (all white)); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32228,7 +32548,12 @@
         <h3 id="Texture_shadow_comparator_3F24_-6.00-193.00_10.6500_EQ">3F24_-6.00-193.00_10.6500_EQ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">789</div></div>
+            <div class="value">789</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 10.6500) under STAGE_3D_PROJECTIVE with shadow compare EQUAL. Evaluates projected 10.6500 EQUAL texel (texels where reference == texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32256,7 +32581,12 @@
         <h3 id="Texture_shadow_comparator_3F24_-6.00-193.00_10.6500_GE">3F24_-6.00-193.00_10.6500_GE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2359</div></div>
+            <div class="value">2359</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 10.6500) under STAGE_3D_PROJECTIVE with shadow compare GEQUAL. Evaluates projected 10.6500 GEQUAL texel (texels where reference &gt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32284,7 +32614,12 @@
         <h3 id="Texture_shadow_comparator_3F24_-6.00-193.00_10.6500_GT">3F24_-6.00-193.00_10.6500_GT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1824</div></div>
+            <div class="value">1824</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 10.6500) under STAGE_3D_PROJECTIVE with shadow compare GREATER. Evaluates projected 10.6500 GREATER texel (texels where reference &gt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32312,7 +32647,12 @@
         <h3 id="Texture_shadow_comparator_3F24_-6.00-193.00_10.6500_LE">3F24_-6.00-193.00_10.6500_LE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">3112</div></div>
+            <div class="value">3112</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 10.6500) under STAGE_3D_PROJECTIVE with shadow compare LEQUAL. Evaluates projected 10.6500 LEQUAL texel (texels where reference &lt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32340,7 +32680,12 @@
         <h3 id="Texture_shadow_comparator_3F24_-6.00-193.00_10.6500_LT">3F24_-6.00-193.00_10.6500_LT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">3647</div></div>
+            <div class="value">3647</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 10.6500) under STAGE_3D_PROJECTIVE with shadow compare LESS. Evaluates projected 10.6500 LESS texel (texels where reference &lt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32368,7 +32713,12 @@
         <h3 id="Texture_shadow_comparator_3F24_-6.00-193.00_10.6500_NE">3F24_-6.00-193.00_10.6500_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2077</div></div>
+            <div class="value">2077</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope ..6.00-193.00, boxes around 10.6500) under STAGE_3D_PROJECTIVE with shadow compare NOTEQUAL. Evaluates projected 10.6500 NOTEQUAL texel (texels where reference != texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32396,7 +32746,12 @@
         <h3 id="Texture_shadow_comparator_3F24_10.00-20.00_11.4700_A">3F24_10.00-20.00_11.4700_A</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1348</div></div>
+            <div class="value">1348</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 11.4700) under STAGE_3D_PROJECTIVE with shadow compare ALWAYS. Evaluates projected 11.4700 ALWAYS texel (all texels pass (all white)); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32424,7 +32779,12 @@
         <h3 id="Texture_shadow_comparator_3F24_10.00-20.00_11.4700_EQ">3F24_10.00-20.00_11.4700_EQ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">789</div></div>
+            <div class="value">789</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 11.4700) under STAGE_3D_PROJECTIVE with shadow compare EQUAL. Evaluates projected 11.4700 EQUAL texel (texels where reference == texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32452,7 +32812,12 @@
         <h3 id="Texture_shadow_comparator_3F24_10.00-20.00_11.4700_GE">3F24_10.00-20.00_11.4700_GE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1781</div></div>
+            <div class="value">1781</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 11.4700) under STAGE_3D_PROJECTIVE with shadow compare GEQUAL. Evaluates projected 11.4700 GEQUAL texel (texels where reference &gt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32480,7 +32845,12 @@
         <h3 id="Texture_shadow_comparator_3F24_10.00-20.00_11.4700_GT">3F24_10.00-20.00_11.4700_GT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1052</div></div>
+            <div class="value">1052</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 11.4700) under STAGE_3D_PROJECTIVE with shadow compare GREATER. Evaluates projected 11.4700 GREATER texel (texels where reference &gt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32508,7 +32878,12 @@
         <h3 id="Texture_shadow_comparator_3F24_10.00-20.00_11.4700_LE">3F24_10.00-20.00_11.4700_LE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2340</div></div>
+            <div class="value">2340</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 11.4700) under STAGE_3D_PROJECTIVE with shadow compare LEQUAL. Evaluates projected 11.4700 LEQUAL texel (texels where reference &lt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32536,7 +32911,12 @@
         <h3 id="Texture_shadow_comparator_3F24_10.00-20.00_11.4700_LT">3F24_10.00-20.00_11.4700_LT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">3069</div></div>
+            <div class="value">3069</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 11.4700) under STAGE_3D_PROJECTIVE with shadow compare LESS. Evaluates projected 11.4700 LESS texel (texels where reference &lt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32564,7 +32944,12 @@
         <h3 id="Texture_shadow_comparator_3F24_10.00-20.00_11.4700_NE">3F24_10.00-20.00_11.4700_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2077</div></div>
+            <div class="value">2077</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via fixed-function (depth slope 10.00..20.00, boxes around 11.4700) under STAGE_3D_PROJECTIVE with shadow compare NOTEQUAL. Evaluates projected 11.4700 NOTEQUAL texel (texels where reference != texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32592,7 +32977,12 @@
         <h3 id="Texture_shadow_comparator_3P16_-6.00-193.00_5.9400_EQ">3P16_-6.00-193.00_5.9400_EQ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">712</div></div>
+            <div class="value">712</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via programmable vertex shader (depth slope ..6.00-193.00, boxes around 5.9400) under STAGE_3D_PROJECTIVE with shadow compare EQUAL. Evaluates projected 5.9400 EQUAL texel (texels where reference == texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32620,7 +33010,12 @@
         <h3 id="Texture_shadow_comparator_3P16_-6.00-193.00_5.9400_GT">3P16_-6.00-193.00_5.9400_GT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">750</div></div>
+            <div class="value">750</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via programmable vertex shader (depth slope ..6.00-193.00, boxes around 5.9400) under STAGE_3D_PROJECTIVE with shadow compare GREATER. Evaluates projected 5.9400 GREATER texel (texels where reference &gt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32648,7 +33043,12 @@
         <h3 id="Texture_shadow_comparator_3P16_-6.00-193.00_5.9400_LE">3P16_-6.00-193.00_5.9400_LE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">750</div></div>
+            <div class="value">750</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via programmable vertex shader (depth slope ..6.00-193.00, boxes around 5.9400) under STAGE_3D_PROJECTIVE with shadow compare LEQUAL. Evaluates projected 5.9400 LEQUAL texel (texels where reference &lt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32676,7 +33076,12 @@
         <h3 id="Texture_shadow_comparator_3P16_-6.00-193.00_5.9400_NE">3P16_-6.00-193.00_5.9400_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">712</div></div>
+            <div class="value">712</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via programmable vertex shader (depth slope ..6.00-193.00, boxes around 5.9400) under STAGE_3D_PROJECTIVE with shadow compare NOTEQUAL. Evaluates projected 5.9400 NOTEQUAL texel (texels where reference != texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32704,7 +33109,12 @@
         <h3 id="Texture_shadow_comparator_3P16_10.00-20.00_15.0000_EQ">3P16_10.00-20.00_15.0000_EQ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">712</div></div>
+            <div class="value">712</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via programmable vertex shader (depth slope 10.00..20.00, boxes around 15.0000) under STAGE_3D_PROJECTIVE with shadow compare EQUAL. Evaluates projected 15.0000 EQUAL texel (texels where reference == texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32732,7 +33142,12 @@
         <h3 id="Texture_shadow_comparator_3P16_10.00-20.00_15.0000_GT">3P16_10.00-20.00_15.0000_GT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">750</div></div>
+            <div class="value">750</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via programmable vertex shader (depth slope 10.00..20.00, boxes around 15.0000) under STAGE_3D_PROJECTIVE with shadow compare GREATER. Evaluates projected 15.0000 GREATER texel (texels where reference &gt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32760,7 +33175,12 @@
         <h3 id="Texture_shadow_comparator_3P16_10.00-20.00_15.0000_LE">3P16_10.00-20.00_15.0000_LE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">750</div></div>
+            <div class="value">750</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via programmable vertex shader (depth slope 10.00..20.00, boxes around 15.0000) under STAGE_3D_PROJECTIVE with shadow compare LEQUAL. Evaluates projected 15.0000 LEQUAL texel (texels where reference &lt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32788,7 +33208,12 @@
         <h3 id="Texture_shadow_comparator_3P16_10.00-20.00_15.0000_NE">3P16_10.00-20.00_15.0000_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">712</div></div>
+            <div class="value">712</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FIXED (Z16 fixed) shadow map via programmable vertex shader (depth slope 10.00..20.00, boxes around 15.0000) under STAGE_3D_PROJECTIVE with shadow compare NOTEQUAL. Evaluates projected 15.0000 NOTEQUAL texel (texels where reference != texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32816,7 +33241,12 @@
         <h3 id="Texture_shadow_comparator_3P16f_-6.00-193.00_4.5669_EQ">3P16f_-6.00-193.00_4.5669_EQ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">712</div></div>
+            <div class="value">712</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via programmable vertex shader (depth slope ..6.00-193.00, boxes around 4.5669) under STAGE_3D_PROJECTIVE with shadow compare EQUAL. Evaluates projected 4.5669 EQUAL texel (texels where reference == texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32844,7 +33274,12 @@
         <h3 id="Texture_shadow_comparator_3P16f_-6.00-193.00_4.5669_GT">3P16f_-6.00-193.00_4.5669_GT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">750</div></div>
+            <div class="value">750</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via programmable vertex shader (depth slope ..6.00-193.00, boxes around 4.5669) under STAGE_3D_PROJECTIVE with shadow compare GREATER. Evaluates projected 4.5669 GREATER texel (texels where reference &gt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32872,7 +33307,12 @@
         <h3 id="Texture_shadow_comparator_3P16f_-6.00-193.00_4.5669_LE">3P16f_-6.00-193.00_4.5669_LE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">750</div></div>
+            <div class="value">750</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via programmable vertex shader (depth slope ..6.00-193.00, boxes around 4.5669) under STAGE_3D_PROJECTIVE with shadow compare LEQUAL. Evaluates projected 4.5669 LEQUAL texel (texels where reference &lt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32900,7 +33340,12 @@
         <h3 id="Texture_shadow_comparator_3P16f_-6.00-193.00_4.5669_NE">3P16f_-6.00-193.00_4.5669_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">712</div></div>
+            <div class="value">712</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via programmable vertex shader (depth slope ..6.00-193.00, boxes around 4.5669) under STAGE_3D_PROJECTIVE with shadow compare NOTEQUAL. Evaluates projected 4.5669 NOTEQUAL texel (texels where reference != texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32928,7 +33373,12 @@
         <h3 id="Texture_shadow_comparator_3P16f_10.00-20.00_14.0400_EQ">3P16f_10.00-20.00_14.0400_EQ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1913</div></div>
+            <div class="value">1913</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via programmable vertex shader (depth slope 10.00..20.00, boxes around 14.0400) under STAGE_3D_PROJECTIVE with shadow compare EQUAL. Evaluates projected 14.0400 EQUAL texel (texels where reference == texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32956,7 +33406,12 @@
         <h3 id="Texture_shadow_comparator_3P16f_10.00-20.00_14.0400_GE">3P16f_10.00-20.00_14.0400_GE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">723</div></div>
+            <div class="value">723</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via programmable vertex shader (depth slope 10.00..20.00, boxes around 14.0400) under STAGE_3D_PROJECTIVE with shadow compare GEQUAL. Evaluates projected 14.0400 GEQUAL texel (texels where reference &gt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -32984,7 +33439,12 @@
         <h3 id="Texture_shadow_comparator_3P16f_10.00-20.00_14.0400_GT">3P16f_10.00-20.00_14.0400_GT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1212</div></div>
+            <div class="value">1212</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via programmable vertex shader (depth slope 10.00..20.00, boxes around 14.0400) under STAGE_3D_PROJECTIVE with shadow compare GREATER. Evaluates projected 14.0400 GREATER texel (texels where reference &gt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -33012,7 +33472,12 @@
         <h3 id="Texture_shadow_comparator_3P16f_10.00-20.00_14.0400_LE">3P16f_10.00-20.00_14.0400_LE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1212</div></div>
+            <div class="value">1212</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via programmable vertex shader (depth slope 10.00..20.00, boxes around 14.0400) under STAGE_3D_PROJECTIVE with shadow compare LEQUAL. Evaluates projected 14.0400 LEQUAL texel (texels where reference &lt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -33040,7 +33505,12 @@
         <h3 id="Texture_shadow_comparator_3P16f_10.00-20.00_14.0400_LT">3P16f_10.00-20.00_14.0400_LT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">723</div></div>
+            <div class="value">723</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via programmable vertex shader (depth slope 10.00..20.00, boxes around 14.0400) under STAGE_3D_PROJECTIVE with shadow compare LESS. Evaluates projected 14.0400 LESS texel (texels where reference &lt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -33068,7 +33538,12 @@
         <h3 id="Texture_shadow_comparator_3P16f_10.00-20.00_14.0400_NE">3P16f_10.00-20.00_14.0400_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1913</div></div>
+            <div class="value">1913</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_Y16_FLOAT (Z16 float) shadow map via programmable vertex shader (depth slope 10.00..20.00, boxes around 14.0400) under STAGE_3D_PROJECTIVE with shadow compare NOTEQUAL. Evaluates projected 14.0400 NOTEQUAL texel (texels where reference != texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -33096,7 +33571,12 @@
         <h3 id="Texture_shadow_comparator_3P24_-6.00-193.00_10.6500_EQ">3P24_-6.00-193.00_10.6500_EQ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">712</div></div>
+            <div class="value">712</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via programmable vertex shader (depth slope ..6.00-193.00, boxes around 10.6500) under STAGE_3D_PROJECTIVE with shadow compare EQUAL. Evaluates projected 10.6500 EQUAL texel (texels where reference == texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -33124,7 +33604,12 @@
         <h3 id="Texture_shadow_comparator_3P24_-6.00-193.00_10.6500_GE">3P24_-6.00-193.00_10.6500_GE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">750</div></div>
+            <div class="value">750</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via programmable vertex shader (depth slope ..6.00-193.00, boxes around 10.6500) under STAGE_3D_PROJECTIVE with shadow compare GEQUAL. Evaluates projected 10.6500 GEQUAL texel (texels where reference &gt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -33152,7 +33637,12 @@
         <h3 id="Texture_shadow_comparator_3P24_-6.00-193.00_10.6500_LT">3P24_-6.00-193.00_10.6500_LT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">750</div></div>
+            <div class="value">750</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via programmable vertex shader (depth slope ..6.00-193.00, boxes around 10.6500) under STAGE_3D_PROJECTIVE with shadow compare LESS. Evaluates projected 10.6500 LESS texel (texels where reference &lt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -33180,7 +33670,12 @@
         <h3 id="Texture_shadow_comparator_3P24_-6.00-193.00_10.6500_NE">3P24_-6.00-193.00_10.6500_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">712</div></div>
+            <div class="value">712</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via programmable vertex shader (depth slope ..6.00-193.00, boxes around 10.6500) under STAGE_3D_PROJECTIVE with shadow compare NOTEQUAL. Evaluates projected 10.6500 NOTEQUAL texel (texels where reference != texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -33208,7 +33703,12 @@
         <h3 id="Texture_shadow_comparator_3P24_10.00-20.00_11.4500_EQ">3P24_10.00-20.00_11.4500_EQ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">712</div></div>
+            <div class="value">712</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via programmable vertex shader (depth slope 10.00..20.00, boxes around 11.4500) under STAGE_3D_PROJECTIVE with shadow compare EQUAL. Evaluates projected 11.4500 EQUAL texel (texels where reference == texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -33236,7 +33736,12 @@
         <h3 id="Texture_shadow_comparator_3P24_10.00-20.00_11.4500_GE">3P24_10.00-20.00_11.4500_GE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">712</div></div>
+            <div class="value">712</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via programmable vertex shader (depth slope 10.00..20.00, boxes around 11.4500) under STAGE_3D_PROJECTIVE with shadow compare GEQUAL. Evaluates projected 11.4500 GEQUAL texel (texels where reference &gt;= texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -33264,7 +33769,12 @@
         <h3 id="Texture_shadow_comparator_3P24_10.00-20.00_11.4500_LT">3P24_10.00-20.00_11.4500_LT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">712</div></div>
+            <div class="value">712</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via programmable vertex shader (depth slope 10.00..20.00, boxes around 11.4500) under STAGE_3D_PROJECTIVE with shadow compare LESS. Evaluates projected 11.4500 LESS texel (texels where reference &lt; texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -33292,7 +33802,12 @@
         <h3 id="Texture_shadow_comparator_3P24_10.00-20.00_11.4500_NE">3P24_10.00-20.00_11.4500_NE</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">712</div></div>
+            <div class="value">712</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Projected LU_IMAGE_DEPTH_X8_Y24_FIXED (Z24S8 fixed) shadow map via programmable vertex shader (depth slope 10.00..20.00, boxes around 11.4500) under STAGE_3D_PROJECTIVE with shadow compare NOTEQUAL. Evaluates projected 11.4500 NOTEQUAL texel (texels where reference != texel pass); passing regions render white, failing black, with 7 center markers. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
