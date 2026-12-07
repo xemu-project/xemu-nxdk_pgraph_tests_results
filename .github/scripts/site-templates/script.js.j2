@@ -76,7 +76,74 @@ function enableAnchorLinks(document) {
     h3Elements.forEach(addClickHandler);
 }
 
+function enableReleaseFilter(document) {
+    const form = document.getElementById('release-filter');
+    if (!form) {
+        return;
+    }
+
+    const storageKey = 'release-filter';
+    const sections = document.querySelectorAll('.version-section');
+    const radios = form.querySelectorAll('input[name="release-filter"]');
+
+    function isVisible(section, mode) {
+        if (section.dataset.prerelease !== 'true') {
+            return true;
+        }
+        if (mode === 'none') {
+            return false;
+        }
+        if (mode === 'latest') {
+            return section.dataset.latestPrerelease === 'true';
+        }
+        return true;
+    }
+
+    function applyFilter(mode) {
+        sections.forEach(section => {
+            section.classList.toggle('filtered-out', !isVisible(section, mode));
+        });
+        radios.forEach(radio => {
+            radio.checked = radio.value === mode;
+        });
+    }
+
+    let mode = 'latest';
+    try {
+        mode = window.localStorage.getItem(storageKey) || mode;
+    } catch (e) {
+        // localStorage may be unavailable (e.g., file:// URLs or privacy settings).
+    }
+
+    // Never hide a section that the user explicitly navigated to.
+    if (window.location.hash) {
+        const target = document.getElementById(decodeURIComponent(window.location.hash.substring(1)));
+        const targetSection = target ? target.closest('.version-section') : null;
+        if (targetSection && !isVisible(targetSection, mode)) {
+            mode = 'all';
+        }
+    }
+
+    applyFilter(mode);
+    form.hidden = false;
+
+    radios.forEach(radio => {
+        radio.addEventListener('change', () => {
+            if (!radio.checked) {
+                return;
+            }
+            applyFilter(radio.value);
+            try {
+                window.localStorage.setItem(storageKey, radio.value);
+            } catch (e) {
+                // Ignore persistence failures.
+            }
+        });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    enableReleaseFilter(document);
     enableViewLinks(document);
     enableImagePairs(document);
     enableAnchorLinks(document);

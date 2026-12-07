@@ -7,8 +7,29 @@
 {% block content -%}
 
     <h1>Test Results</h1>
+    {%- if prerelease_versions %}
+    <form class="release-filter" id="release-filter" hidden>
+        <span class="release-filter-title">Pre-releases:</span>
+        <label><input type="radio" name="release-filter" value="all"> Show all</label>
+        <label><input type="radio" name="release-filter" value="latest" checked> Newest only</label>
+        <label><input type="radio" name="release-filter" value="none"> Hide</label>
+    </form>
+    {%- endif %}
     {% for emulator_version, platforms in emulator_grouped_results | version_sort -%}
-        <h2 id="{{ emulator_version }}">{{ emulator_version }}</h2>
+    {%- set is_prerelease = emulator_version in prerelease_versions %}
+    {%- set is_latest_prerelease = emulator_version == latest_prerelease %}
+    <section class="version-section{% if is_prerelease %} prerelease{% endif %}"
+             data-prerelease="{{ 'true' if is_prerelease else 'false' }}"
+             data-latest-prerelease="{{ 'true' if is_latest_prerelease else 'false' }}">
+        <h2 id="{{ emulator_version }}">
+            {{ emulator_version }}
+            {%- if is_prerelease %}
+            <span class="badge badge-prerelease" title="Development build from xemu master, not an official release">pre-release</span>
+            {%- if is_latest_prerelease %}
+            <span class="badge badge-latest">newest</span>
+            {%- endif %}
+            {%- endif %}
+        </h2>
         <ul>
         {%- for platform, renderers in platforms | dictsort %}
             <li>
@@ -30,6 +51,7 @@
             </li>
         {% endfor -%}
         </ul>
+    </section>
 
     {%- endfor -%}
 {%- endblock %}

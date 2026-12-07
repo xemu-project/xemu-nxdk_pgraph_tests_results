@@ -9,6 +9,10 @@ skip-install = true
 
 [tool.hatch.envs.hatch-test]
 skip-install = true
+extra-dependencies = [
+  "git-filter-repo==2.47.0",
+  "pillow",
+]
 
 [tool.hatch.envs.types]
 skip-install = true
