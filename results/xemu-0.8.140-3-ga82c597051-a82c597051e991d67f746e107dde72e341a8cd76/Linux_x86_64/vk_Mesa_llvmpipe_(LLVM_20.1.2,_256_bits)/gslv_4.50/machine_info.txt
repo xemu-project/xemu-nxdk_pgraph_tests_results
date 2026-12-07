@@ -1,0 +1,12 @@
+xemu_version: 0.8.140-3-ga82c597051
+xemu_commit: a82c597051e991d67f746e107dde72e341a8cd76
+xemu_date: Mon Dec  7 09:34:58 UTC 2026
+CPU: 
+OS_Version: Ubuntu 24.04.5 LTS
+GL_VENDOR: Mesa
+GL_RENDERER: llvmpipe (LLVM 20.1.2, 256 bits)
+GL_VERSION: 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5
+GL_SHADING_LANGUAGE_VERSION: 4.50
+GL geometry shader winding: 0, 0, 0, 0
+Available physical devices:
+- llvmpipe (LLVM 20.1.2, 256 bits) *
