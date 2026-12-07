@@ -12,7 +12,6 @@ import json
 import logging
 import math
 import os
-import re
 import shutil
 import sys
 from collections import defaultdict
@@ -32,6 +31,7 @@ from xemu_pgraph_ci_tools.models import (
     ComparisonSummary,
     RunIdentifier,
 )
+from xemu_versions import find_latest_prerelease, is_prerelease, version_sort_key
 
 
 @dataclass(frozen=True)
@@ -1538,9 +1538,14 @@ class PagesWriter:
                         "machine_info": pretty_machine_info,
                     }
                 )
+            prerelease_versions = {
+                version for version in emulator_grouped_pages if is_prerelease(version)
+            }
             outfile.write(
                 index_template.render(
                     emulator_grouped_results=emulator_grouped_pages,
+                    prerelease_versions=prerelease_versions,
+                    latest_prerelease=find_latest_prerelease(prerelease_versions),
                     css_dir=os.path.relpath(self.css_output_dir, output_dir),
                     js_dir=os.path.relpath(self.js_output_dir, output_dir),
                 )
@@ -1572,26 +1577,12 @@ class PagesWriter:
         return 0
 
 
-# 'xemu-0.8.103-master-ff1617d66468abd927f55f7082b3f53610ff26a4'
-VERSION_STRING_RE = re.compile(r"xemu-(\d+)\.(\d+)\.(\d+)-.+")
-
-
 def _xemu_version_sort_filter(
     data_dict: dict[str, Any], *, reverse: bool = True
 ) -> list[tuple[str, Any]]:
-    def get_version_key(dict_entry):
-        match = VERSION_STRING_RE.match(dict_entry[0])
-        if not match:
-            return 0, 0, 0, dict_entry[0]
-
-        return (
-            int(match.group(1)),
-            int(match.group(2)),
-            int(match.group(3)),
-            dict_entry[0],
-        )
-
-    return sorted(data_dict.items(), key=get_version_key, reverse=reverse)
+    return sorted(
+        data_dict.items(), key=lambda entry: version_sort_key(entry[0]), reverse=reverse
+    )
 
 
 def main():

@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Texture_cubemap : xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76:Linux_x86_64:vk_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits):gslv_4.50 vs Xbox_Hardware</title>
+    <link rel="stylesheet" href="../../../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    
+      <a href="../../../../results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits)--gslv_4.50/index.html#Xbox_Hardware"><img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Arrow_chevron_up_in_sharp_solid_style.svg" width="32" alt="Navigate up one level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Texture_cubemap : xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76:Linux_x86_64:vk_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits):gslv_4.50 vs Xbox_Hardware</h1>
+
+<div class="label-value-grid">
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/texture_cubemap_tests.h#L13">src/tests/texture_cubemap_tests.h</a></div>
+    <div class="label">Golden results</div>
+    <div class="value"><a href="https://abaire.github.io/nxdk_pgraph_tests_golden_results/results/Texture_cubemap/index.html">https://abaire.github.io/nxdk_pgraph_tests_golden_results/results/Texture_cubemap/index.html</a></div>
+</div>
+
+
+
+    <h3 id="CubemapZeroVector">CubemapZeroVector</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">12288.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders screen-space quads point sampling a cubemap with a constant texture coordinate per quad. Every texel has a unique color that encodes its face and position: R = x * 4 + 2, G = y * 4 + 2, B = face * 40 + 20, with faces ordered +X, -X, +Y, -Y, +Z, -Z. The exception is texel (0, 0) of the +X face, which is pure magenta. The large quads use zero length directions: (0, 0, 0, 1), (0, 0, 0, 0), and (-0, -0, -0, 1). The small quads below them are a self check of the texel encoding, sampling the +/-X, +/-Y, and +/-Z axis directions in pairs.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/CubemapZeroVector-diff.png" alt="Diff result for Texture_cubemap::CubemapZeroVector" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/CubemapZeroVector.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/CubemapZeroVector.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/CubemapZeroVector.png" alt="Source image for Texture_cubemap::CubemapZeroVector" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/CubemapZeroVector.png" alt="Golden image for Texture_cubemap::CubemapZeroVector" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="CubemapZeroVectorAddressModes">CubemapZeroVectorAddressModes</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">46464.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders 44x44 screen-space quads sampling the 4 level mipmapped cubemap described in CubemapZeroVectorMipmap_Point in stage 3 using PS_TEXTUREMODES_CUBEMAP. Every quad has the texture coordinate (0, 0, 0, 1) at every vertex. For every quad the P wrap mode is WRAP_CLAMP_TO_EDGE, the MIN_LOD_CLAMP raw value is 0, the MAX_LOD_CLAMP raw value is 0xFFF, the MIPMAP_LOD_BIAS is 0, the convolution kernel is K_QUINCUNX, anisotropy is 1, and the border source is NV097_SET_TEXTURE_BORDER_COLOR with the value 0xFFFF0000. The left block of quads uses MIN_TENT_TENT_LOD with MAG_TENT_LOD0. Left to right, its columns use the address mode WRAP_REPEAT (&#34;WRAP&#34;), WRAP_MIRROR (&#34;MIRR&#34;), WRAP_CLAMP_TO_EDGE (&#34;CLMP&#34;), WRAP_BORDER (&#34;BRDR&#34;), and WRAP_CLAMP_TO_EDGE_OGL (&#34;OGL&#34;). The right block of quads uses MIN_BOX_NEARESTLOD with MAG_BOX_LOD0. Left to right, its columns use WRAP_MIRROR (&#34;MIRR&#34;), WRAP_BORDER (&#34;BRDR&#34;), and WRAP_CLAMP_TO_EDGE_OGL (&#34;OGL&#34;). Top to bottom, the rows of both blocks set U to the column&#39;s address mode with V WRAP_CLAMP_TO_EDGE (&#34;U=m&#34;), U WRAP_CLAMP_TO_EDGE with V set to the column&#39;s address mode (&#34;V=m&#34;), and both U and V set to the column&#39;s address mode (&#34;UV=m&#34;).</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/CubemapZeroVectorAddressModes-diff.png" alt="Diff result for Texture_cubemap::CubemapZeroVectorAddressModes" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/CubemapZeroVectorAddressModes.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/CubemapZeroVectorAddressModes.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/CubemapZeroVectorAddressModes.png" alt="Source image for Texture_cubemap::CubemapZeroVectorAddressModes" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/CubemapZeroVectorAddressModes.png" alt="Golden image for Texture_cubemap::CubemapZeroVectorAddressModes" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="CubemapZeroVectorConvolution">CubemapZeroVectorConvolution</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">23232.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders 44x44 screen-space quads sampling the 4 level mipmapped cubemap described in CubemapZeroVectorMipmap_Point in stage 3 using PS_TEXTUREMODES_CUBEMAP. Every quad has the texture coordinate (0, 0, 0, 1) at every vertex. For every quad the MIN_LOD_CLAMP raw value is 0, the MAX_LOD_CLAMP raw value is 0xFFF, the MIPMAP_LOD_BIAS is 0, anisotropy is 1, and the border source is NV097_SET_TEXTURE_BORDER_COLOR with the value 0xFFFF0000. Left to right, the columns use MIN_CONVOLUTION_2D_LOD0 with MAG_CONVOLUTION_2D_LOD0 and the K_QUINCUNX kernel (&#34;CCQ&#34;), MIN_CONVOLUTION_2D_LOD0 with MAG_CONVOLUTION_2D_LOD0 and the K_GAUSSIAN_3 kernel (&#34;CCG&#34;), MIN_CONVOLUTION_2D_LOD0 with MAG_BOX_LOD0 (&#34;CB&#34;), MIN_CONVOLUTION_2D_LOD0 with MAG_TENT_LOD0 (&#34;CT&#34;), MIN_BOX_NEARESTLOD with MAG_CONVOLUTION_2D_LOD0 (&#34;BNC&#34;), and MIN_TENT_TENT_LOD with MAG_CONVOLUTION_2D_LOD0 (&#34;TTC&#34;). The last four use the K_QUINCUNX kernel. The U, V, and P wrap modes of the top row (&#34;WRAP&#34;) are WRAP_REPEAT and of the bottom row (&#34;CLMP&#34;) are WRAP_CLAMP_TO_EDGE.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/CubemapZeroVectorConvolution-diff.png" alt="Diff result for Texture_cubemap::CubemapZeroVectorConvolution" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/CubemapZeroVectorConvolution.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/CubemapZeroVectorConvolution.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/CubemapZeroVectorConvolution.png" alt="Source image for Texture_cubemap::CubemapZeroVectorConvolution" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/CubemapZeroVectorConvolution.png" alt="Golden image for Texture_cubemap::CubemapZeroVectorConvolution" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="CubemapZeroVectorFilters">CubemapZeroVectorFilters</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">23232.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders 44x44 screen-space quads sampling the 4 level mipmapped cubemap described in CubemapZeroVectorMipmap_Point in stage 3 using PS_TEXTUREMODES_CUBEMAP. Every quad has the texture coordinate (0, 0, 0, 1) at every vertex. For every quad the U, V, and P wrap modes are WRAP_REPEAT, the MIN_LOD_CLAMP raw value is 0, the MAX_LOD_CLAMP raw value is 0xFFF, the MIPMAP_LOD_BIAS is 0, the convolution kernel is K_QUINCUNX, anisotropy is 1, and the border source is NV097_SET_TEXTURE_BORDER_COLOR with the value 0xFFFF0000. The top row of quads uses MAG_BOX_LOD0 (&#34;magB&#34;) and the bottom row uses MAG_TENT_LOD0 (&#34;magT&#34;). Left to right, the min filters are MIN_BOX_LOD0 (&#34;B0&#34;), MIN_TENT_LOD0 (&#34;T0&#34;), MIN_BOX_NEARESTLOD (&#34;BN&#34;), MIN_TENT_NEARESTLOD (&#34;TN&#34;), MIN_BOX_TENT_LOD (&#34;BT&#34;), and MIN_TENT_TENT_LOD (&#34;TT&#34;).</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/CubemapZeroVectorFilters-diff.png" alt="Diff result for Texture_cubemap::CubemapZeroVectorFilters" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/CubemapZeroVectorFilters.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/CubemapZeroVectorFilters.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/CubemapZeroVectorFilters.png" alt="Source image for Texture_cubemap::CubemapZeroVectorFilters" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/CubemapZeroVectorFilters.png" alt="Golden image for Texture_cubemap::CubemapZeroVectorFilters" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="CubemapZeroVectorMipmap_Linear">CubemapZeroVectorMipmap_Linear</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">44520.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>The same as CubemapZeroVectorMipmap_Point, except the filter is MIN_TENT_TENT_LOD with MAG_TENT_LOD0.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/CubemapZeroVectorMipmap_Linear-diff.png" alt="Diff result for Texture_cubemap::CubemapZeroVectorMipmap_Linear" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/CubemapZeroVectorMipmap_Linear.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/CubemapZeroVectorMipmap_Linear.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/CubemapZeroVectorMipmap_Linear.png" alt="Source image for Texture_cubemap::CubemapZeroVectorMipmap_Linear" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/CubemapZeroVectorMipmap_Linear.png" alt="Golden image for Texture_cubemap::CubemapZeroVectorMipmap_Linear" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="CubemapZeroVectorMipmap_LinearWrap">CubemapZeroVectorMipmap_LinearWrap</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">42584.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>The same as CubemapZeroVectorMipmap_Linear, except the U, V, and P wrap modes are WRAP_REPEAT.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/CubemapZeroVectorMipmap_LinearWrap-diff.png" alt="Diff result for Texture_cubemap::CubemapZeroVectorMipmap_LinearWrap" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/CubemapZeroVectorMipmap_LinearWrap.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/CubemapZeroVectorMipmap_LinearWrap.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/CubemapZeroVectorMipmap_LinearWrap.png" alt="Source image for Texture_cubemap::CubemapZeroVectorMipmap_LinearWrap" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/CubemapZeroVectorMipmap_LinearWrap.png" alt="Golden image for Texture_cubemap::CubemapZeroVectorMipmap_LinearWrap" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="CubemapZeroVectorMipmap_Point">CubemapZeroVectorMipmap_Point</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">44528.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders screen-space quads sampling a 64x64 A8B8G8R8 cubemap with 4 mipmap levels (64, 32, 16, 8) in stage 3 using PS_TEXTUREMODES_CUBEMAP. The filter is MIN_BOX_NEARESTLOD with MAG_BOX_LOD0, and the U, V, and P wrap modes are WRAP_CLAMP_TO_EDGE. Colors are given as ARGB. On the +X face, every texel of level 0, 1, 2, 3 is 0xFF0000A0, 0xFF00A000, 0xFFA00000, 0xFFA0A0A0 respectively, except for: texel (0, 0), which is 0xFFFF00FF, 0xFF00FFFF, 0xFFFFFF00, 0xFFFFFFFF on level 0, 1, 2, 3; texel (1, 0), which is 0xFFFF8000; texel (0, 1), which is 0xFF8000FF; texel (1, 1), which is 0xFF00FF80; the last column, which is 0xFF000000; the last row, which is 0xFF808000; and the last texel of the last row, which is 0xFF008080. Every texel of every level of the other faces is a single color per face: -X 0xFF603030, +Y 0xFFFF80C0, -Y 0xFF306030, +Z 0xFF80C0FF, -Z 0xFF303060.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/CubemapZeroVectorMipmap_Point-diff.png" alt="Diff result for Texture_cubemap::CubemapZeroVectorMipmap_Point" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/CubemapZeroVectorMipmap_Point.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/CubemapZeroVectorMipmap_Point.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/CubemapZeroVectorMipmap_Point.png" alt="Source image for Texture_cubemap::CubemapZeroVectorMipmap_Point" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/CubemapZeroVectorMipmap_Point.png" alt="Golden image for Texture_cubemap::CubemapZeroVectorMipmap_Point" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectConst_0_-1to1">DotReflectConst_0_-1to1</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">42075.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectConst_0_-1to1-diff.png" alt="Diff result for Texture_cubemap::DotReflectConst_0_-1to1" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_0_-1to1.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_0_-1to1.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_0_-1to1.png" alt="Source image for Texture_cubemap::DotReflectConst_0_-1to1" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_0_-1to1.png" alt="Golden image for Texture_cubemap::DotReflectConst_0_-1to1" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectConst_0_-1to1D3D">DotReflectConst_0_-1to1D3D</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">42648.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectConst_0_-1to1D3D-diff.png" alt="Diff result for Texture_cubemap::DotReflectConst_0_-1to1D3D" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_0_-1to1D3D.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_0_-1to1D3D.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_0_-1to1D3D.png" alt="Source image for Texture_cubemap::DotReflectConst_0_-1to1D3D" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_0_-1to1D3D.png" alt="Golden image for Texture_cubemap::DotReflectConst_0_-1to1D3D" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectConst_0_-1to1GL">DotReflectConst_0_-1to1GL</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">42020.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectConst_0_-1to1GL-diff.png" alt="Diff result for Texture_cubemap::DotReflectConst_0_-1to1GL" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_0_-1to1GL.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_0_-1to1GL.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_0_-1to1GL.png" alt="Source image for Texture_cubemap::DotReflectConst_0_-1to1GL" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_0_-1to1GL.png" alt="Golden image for Texture_cubemap::DotReflectConst_0_-1to1GL" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectConst_0_0to1">DotReflectConst_0_0to1</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">35458.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectConst_0_0to1-diff.png" alt="Diff result for Texture_cubemap::DotReflectConst_0_0to1" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_0_0to1.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_0_0to1.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_0_0to1.png" alt="Source image for Texture_cubemap::DotReflectConst_0_0to1" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_0_0to1.png" alt="Golden image for Texture_cubemap::DotReflectConst_0_0to1" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectConst_0_HiLo_1">DotReflectConst_0_HiLo_1</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">36212.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectConst_0_HiLo_1-diff.png" alt="Diff result for Texture_cubemap::DotReflectConst_0_HiLo_1" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_0_HiLo_1.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_0_HiLo_1.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_0_HiLo_1.png" alt="Source image for Texture_cubemap::DotReflectConst_0_HiLo_1" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_0_HiLo_1.png" alt="Golden image for Texture_cubemap::DotReflectConst_0_HiLo_1" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectConst_0_HiLoHemi">DotReflectConst_0_HiLoHemi</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">41806.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectConst_0_HiLoHemi-diff.png" alt="Diff result for Texture_cubemap::DotReflectConst_0_HiLoHemi" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_0_HiLoHemi.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_0_HiLoHemi.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_0_HiLoHemi.png" alt="Source image for Texture_cubemap::DotReflectConst_0_HiLoHemi" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_0_HiLoHemi.png" alt="Golden image for Texture_cubemap::DotReflectConst_0_HiLoHemi" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectConst_1_-1to1">DotReflectConst_1_-1to1</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">43321.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectConst_1_-1to1-diff.png" alt="Diff result for Texture_cubemap::DotReflectConst_1_-1to1" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_1_-1to1.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_1_-1to1.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_1_-1to1.png" alt="Source image for Texture_cubemap::DotReflectConst_1_-1to1" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_1_-1to1.png" alt="Golden image for Texture_cubemap::DotReflectConst_1_-1to1" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectConst_1_-1to1D3D">DotReflectConst_1_-1to1D3D</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">42400.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectConst_1_-1to1D3D-diff.png" alt="Diff result for Texture_cubemap::DotReflectConst_1_-1to1D3D" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_1_-1to1D3D.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_1_-1to1D3D.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_1_-1to1D3D.png" alt="Source image for Texture_cubemap::DotReflectConst_1_-1to1D3D" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_1_-1to1D3D.png" alt="Golden image for Texture_cubemap::DotReflectConst_1_-1to1D3D" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectConst_1_-1to1GL">DotReflectConst_1_-1to1GL</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">43178.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectConst_1_-1to1GL-diff.png" alt="Diff result for Texture_cubemap::DotReflectConst_1_-1to1GL" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_1_-1to1GL.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_1_-1to1GL.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_1_-1to1GL.png" alt="Source image for Texture_cubemap::DotReflectConst_1_-1to1GL" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_1_-1to1GL.png" alt="Golden image for Texture_cubemap::DotReflectConst_1_-1to1GL" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectConst_1_0to1">DotReflectConst_1_0to1</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">45016.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectConst_1_0to1-diff.png" alt="Diff result for Texture_cubemap::DotReflectConst_1_0to1" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_1_0to1.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_1_0to1.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_1_0to1.png" alt="Source image for Texture_cubemap::DotReflectConst_1_0to1" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_1_0to1.png" alt="Golden image for Texture_cubemap::DotReflectConst_1_0to1" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectConst_1_HiLo_1">DotReflectConst_1_HiLo_1</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">49900.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectConst_1_HiLo_1-diff.png" alt="Diff result for Texture_cubemap::DotReflectConst_1_HiLo_1" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_1_HiLo_1.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_1_HiLo_1.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_1_HiLo_1.png" alt="Source image for Texture_cubemap::DotReflectConst_1_HiLo_1" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_1_HiLo_1.png" alt="Golden image for Texture_cubemap::DotReflectConst_1_HiLo_1" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectConst_1_HiLoHemi">DotReflectConst_1_HiLoHemi</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">41800.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectConst_1_HiLoHemi-diff.png" alt="Diff result for Texture_cubemap::DotReflectConst_1_HiLoHemi" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_1_HiLoHemi.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_1_HiLoHemi.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_1_HiLoHemi.png" alt="Source image for Texture_cubemap::DotReflectConst_1_HiLoHemi" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_1_HiLoHemi.png" alt="Golden image for Texture_cubemap::DotReflectConst_1_HiLoHemi" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectConst_2_-1to1">DotReflectConst_2_-1to1</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">56588.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectConst_2_-1to1-diff.png" alt="Diff result for Texture_cubemap::DotReflectConst_2_-1to1" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_2_-1to1.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_2_-1to1.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_2_-1to1.png" alt="Source image for Texture_cubemap::DotReflectConst_2_-1to1" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_2_-1to1.png" alt="Golden image for Texture_cubemap::DotReflectConst_2_-1to1" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectConst_2_-1to1D3D">DotReflectConst_2_-1to1D3D</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">56193.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectConst_2_-1to1D3D-diff.png" alt="Diff result for Texture_cubemap::DotReflectConst_2_-1to1D3D" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_2_-1to1D3D.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_2_-1to1D3D.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_2_-1to1D3D.png" alt="Source image for Texture_cubemap::DotReflectConst_2_-1to1D3D" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_2_-1to1D3D.png" alt="Golden image for Texture_cubemap::DotReflectConst_2_-1to1D3D" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectConst_2_-1to1GL">DotReflectConst_2_-1to1GL</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">56603.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectConst_2_-1to1GL-diff.png" alt="Diff result for Texture_cubemap::DotReflectConst_2_-1to1GL" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_2_-1to1GL.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_2_-1to1GL.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_2_-1to1GL.png" alt="Source image for Texture_cubemap::DotReflectConst_2_-1to1GL" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_2_-1to1GL.png" alt="Golden image for Texture_cubemap::DotReflectConst_2_-1to1GL" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectConst_2_0to1">DotReflectConst_2_0to1</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">56909.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectConst_2_0to1-diff.png" alt="Diff result for Texture_cubemap::DotReflectConst_2_0to1" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_2_0to1.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_2_0to1.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_2_0to1.png" alt="Source image for Texture_cubemap::DotReflectConst_2_0to1" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_2_0to1.png" alt="Golden image for Texture_cubemap::DotReflectConst_2_0to1" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectConst_2_HiLo_1">DotReflectConst_2_HiLo_1</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">56909.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectConst_2_HiLo_1-diff.png" alt="Diff result for Texture_cubemap::DotReflectConst_2_HiLo_1" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_2_HiLo_1.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_2_HiLo_1.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_2_HiLo_1.png" alt="Source image for Texture_cubemap::DotReflectConst_2_HiLo_1" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_2_HiLo_1.png" alt="Golden image for Texture_cubemap::DotReflectConst_2_HiLo_1" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectConst_2_HiLoHemi">DotReflectConst_2_HiLoHemi</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">56909.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectConst_2_HiLoHemi-diff.png" alt="Diff result for Texture_cubemap::DotReflectConst_2_HiLoHemi" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_2_HiLoHemi.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_2_HiLoHemi.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectConst_2_HiLoHemi.png" alt="Source image for Texture_cubemap::DotReflectConst_2_HiLoHemi" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectConst_2_HiLoHemi.png" alt="Golden image for Texture_cubemap::DotReflectConst_2_HiLoHemi" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectDiffuse_HiLoHemi">DotReflectDiffuse_HiLoHemi</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">39382.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders two angles of a cube utilizing PS_TEXTUREMODES_DOT_RFLCT_DIFF pixel shading mode. The NV097_DOT_RGBMAPPING is set to dotmap_hilo_hemisphere.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectDiffuse_HiLoHemi-diff.png" alt="Diff result for Texture_cubemap::DotReflectDiffuse_HiLoHemi" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectDiffuse_HiLoHemi.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectDiffuse_HiLoHemi.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectDiffuse_HiLoHemi.png" alt="Source image for Texture_cubemap::DotReflectDiffuse_HiLoHemi" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectDiffuse_HiLoHemi.png" alt="Golden image for Texture_cubemap::DotReflectDiffuse_HiLoHemi" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectDiffuseZeroVector">DotReflectDiffuseZeroVector</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">12288.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders screen-space quads using PS_TEXTUREMODES_DOT_RFLCT_DIFF on stage 2 (stage 0 is 2D projective, stage 1 is PS_TEXTUREMODES_DOT_PRODUCT, stage 3 is PS_TEXTUREMODES_DOT_RFLCT_SPEC), point sampling a cubemap in stage 2 and outputting only stage 2. The cubemap texel encoding is the same as in CubemapZeroVector. The dot RGB mapping, stage 0 texture, large quad texture coordinates, w components, eye vector, and self check quads are the same as in DotSTRCubeZeroVector. The cube direction is the normal N = (dot1, dot2, dot3).</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectDiffuseZeroVector-diff.png" alt="Diff result for Texture_cubemap::DotReflectDiffuseZeroVector" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectDiffuseZeroVector.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectDiffuseZeroVector.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectDiffuseZeroVector.png" alt="Source image for Texture_cubemap::DotReflectDiffuseZeroVector" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectDiffuseZeroVector.png" alt="Golden image for Texture_cubemap::DotReflectDiffuseZeroVector" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectSpec_0_-1to1">DotReflectSpec_0_-1to1</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">147.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectSpec_0_-1to1-diff.png" alt="Diff result for Texture_cubemap::DotReflectSpec_0_-1to1" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpec_0_-1to1.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpec_0_-1to1.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpec_0_-1to1.png" alt="Source image for Texture_cubemap::DotReflectSpec_0_-1to1" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpec_0_-1to1.png" alt="Golden image for Texture_cubemap::DotReflectSpec_0_-1to1" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectSpec_0_-1to1D3D">DotReflectSpec_0_-1to1D3D</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">133.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectSpec_0_-1to1D3D-diff.png" alt="Diff result for Texture_cubemap::DotReflectSpec_0_-1to1D3D" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpec_0_-1to1D3D.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpec_0_-1to1D3D.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpec_0_-1to1D3D.png" alt="Source image for Texture_cubemap::DotReflectSpec_0_-1to1D3D" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpec_0_-1to1D3D.png" alt="Golden image for Texture_cubemap::DotReflectSpec_0_-1to1D3D" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectSpec_0_-1to1GL">DotReflectSpec_0_-1to1GL</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">114.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectSpec_0_-1to1GL-diff.png" alt="Diff result for Texture_cubemap::DotReflectSpec_0_-1to1GL" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpec_0_-1to1GL.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpec_0_-1to1GL.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpec_0_-1to1GL.png" alt="Source image for Texture_cubemap::DotReflectSpec_0_-1to1GL" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpec_0_-1to1GL.png" alt="Golden image for Texture_cubemap::DotReflectSpec_0_-1to1GL" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectSpec_0_HiLoHemi">DotReflectSpec_0_HiLoHemi</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">48802.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectSpec_0_HiLoHemi-diff.png" alt="Diff result for Texture_cubemap::DotReflectSpec_0_HiLoHemi" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpec_0_HiLoHemi.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpec_0_HiLoHemi.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpec_0_HiLoHemi.png" alt="Source image for Texture_cubemap::DotReflectSpec_0_HiLoHemi" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpec_0_HiLoHemi.png" alt="Golden image for Texture_cubemap::DotReflectSpec_0_HiLoHemi" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectSpec_1_-1to1">DotReflectSpec_1_-1to1</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">128.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectSpec_1_-1to1-diff.png" alt="Diff result for Texture_cubemap::DotReflectSpec_1_-1to1" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpec_1_-1to1.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpec_1_-1to1.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpec_1_-1to1.png" alt="Source image for Texture_cubemap::DotReflectSpec_1_-1to1" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpec_1_-1to1.png" alt="Golden image for Texture_cubemap::DotReflectSpec_1_-1to1" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectSpec_1_HiLoHemi">DotReflectSpec_1_HiLoHemi</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">46188.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectSpec_1_HiLoHemi-diff.png" alt="Diff result for Texture_cubemap::DotReflectSpec_1_HiLoHemi" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpec_1_HiLoHemi.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpec_1_HiLoHemi.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpec_1_HiLoHemi.png" alt="Source image for Texture_cubemap::DotReflectSpec_1_HiLoHemi" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpec_1_HiLoHemi.png" alt="Golden image for Texture_cubemap::DotReflectSpec_1_HiLoHemi" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectSpec_2_-1to1">DotReflectSpec_2_-1to1</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">135.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectSpec_2_-1to1-diff.png" alt="Diff result for Texture_cubemap::DotReflectSpec_2_-1to1" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpec_2_-1to1.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpec_2_-1to1.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpec_2_-1to1.png" alt="Source image for Texture_cubemap::DotReflectSpec_2_-1to1" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpec_2_-1to1.png" alt="Golden image for Texture_cubemap::DotReflectSpec_2_-1to1" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectSpec_2_HiLoHemi">DotReflectSpec_2_HiLoHemi</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">36391.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectSpec_2_HiLoHemi-diff.png" alt="Diff result for Texture_cubemap::DotReflectSpec_2_HiLoHemi" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpec_2_HiLoHemi.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpec_2_HiLoHemi.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpec_2_HiLoHemi.png" alt="Source image for Texture_cubemap::DotReflectSpec_2_HiLoHemi" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpec_2_HiLoHemi.png" alt="Golden image for Texture_cubemap::DotReflectSpec_2_HiLoHemi" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectSpec_HiLoHemi">DotReflectSpec_HiLoHemi</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">52935.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders two angles of a cube utilizing PS_TEXTUREMODES_DOT_RFLCT_SPEC pixel shading mode. The NV097_DOT_RGBMAPPING is set to dotmap_hilo_hemispheref.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectSpec_HiLoHemi-diff.png" alt="Diff result for Texture_cubemap::DotReflectSpec_HiLoHemi" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpec_HiLoHemi.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpec_HiLoHemi.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpec_HiLoHemi.png" alt="Source image for Texture_cubemap::DotReflectSpec_HiLoHemi" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpec_HiLoHemi.png" alt="Golden image for Texture_cubemap::DotReflectSpec_HiLoHemi" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectSpecConst_-1to1">DotReflectSpecConst_-1to1</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">24943.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders two angles of a cube utilizing PS_TEXTUREMODES_DOT_RFLCT_SPEC_CONST pixel shading mode. The NV097_DOT_RGBMAPPING is set to dotmap_minus1_to_1.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectSpecConst_-1to1-diff.png" alt="Diff result for Texture_cubemap::DotReflectSpecConst_-1to1" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpecConst_-1to1.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpecConst_-1to1.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpecConst_-1to1.png" alt="Source image for Texture_cubemap::DotReflectSpecConst_-1to1" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpecConst_-1to1.png" alt="Golden image for Texture_cubemap::DotReflectSpecConst_-1to1" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectSpecConst_-1to1D3D">DotReflectSpecConst_-1to1D3D</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">26747.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders two angles of a cube utilizing PS_TEXTUREMODES_DOT_RFLCT_SPEC_CONST pixel shading mode. The NV097_DOT_RGBMAPPING is set to dotmap_minus1_to_1_d3d.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectSpecConst_-1to1D3D-diff.png" alt="Diff result for Texture_cubemap::DotReflectSpecConst_-1to1D3D" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpecConst_-1to1D3D.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpecConst_-1to1D3D.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpecConst_-1to1D3D.png" alt="Source image for Texture_cubemap::DotReflectSpecConst_-1to1D3D" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpecConst_-1to1D3D.png" alt="Golden image for Texture_cubemap::DotReflectSpecConst_-1to1D3D" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectSpecConst_-1to1GL">DotReflectSpecConst_-1to1GL</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">25006.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders two angles of a cube utilizing PS_TEXTUREMODES_DOT_RFLCT_SPEC_CONST pixel shading mode. The NV097_DOT_RGBMAPPING is set to dotmap_minus1_to_1_gl.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectSpecConst_-1to1GL-diff.png" alt="Diff result for Texture_cubemap::DotReflectSpecConst_-1to1GL" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpecConst_-1to1GL.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpecConst_-1to1GL.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpecConst_-1to1GL.png" alt="Source image for Texture_cubemap::DotReflectSpecConst_-1to1GL" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpecConst_-1to1GL.png" alt="Golden image for Texture_cubemap::DotReflectSpecConst_-1to1GL" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectSpecConst_0to1">DotReflectSpecConst_0to1</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">27810.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders two angles of a cube utilizing PS_TEXTUREMODES_DOT_RFLCT_SPEC_CONST pixel shading mode. The NV097_DOT_RGBMAPPING is set to dotmap_zero_to_one.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectSpecConst_0to1-diff.png" alt="Diff result for Texture_cubemap::DotReflectSpecConst_0to1" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpecConst_0to1.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpecConst_0to1.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpecConst_0to1.png" alt="Source image for Texture_cubemap::DotReflectSpecConst_0to1" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpecConst_0to1.png" alt="Golden image for Texture_cubemap::DotReflectSpecConst_0to1" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectSpecConst_HiLo_1">DotReflectSpecConst_HiLo_1</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">47435.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders two angles of a cube utilizing PS_TEXTUREMODES_DOT_RFLCT_SPEC_CONST pixel shading mode. The NV097_DOT_RGBMAPPING is set to dotmap_hilo_1.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectSpecConst_HiLo_1-diff.png" alt="Diff result for Texture_cubemap::DotReflectSpecConst_HiLo_1" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpecConst_HiLo_1.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpecConst_HiLo_1.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpecConst_HiLo_1.png" alt="Source image for Texture_cubemap::DotReflectSpecConst_HiLo_1" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpecConst_HiLo_1.png" alt="Golden image for Texture_cubemap::DotReflectSpecConst_HiLo_1" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectSpecConst_HiLoHemi">DotReflectSpecConst_HiLoHemi</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">24151.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders two angles of a cube utilizing PS_TEXTUREMODES_DOT_RFLCT_SPEC_CONST pixel shading mode. The NV097_DOT_RGBMAPPING is set to dotmap_hilo_hemisphere.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectSpecConst_HiLoHemi-diff.png" alt="Diff result for Texture_cubemap::DotReflectSpecConst_HiLoHemi" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpecConst_HiLoHemi.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpecConst_HiLoHemi.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpecConst_HiLoHemi.png" alt="Source image for Texture_cubemap::DotReflectSpecConst_HiLoHemi" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpecConst_HiLoHemi.png" alt="Golden image for Texture_cubemap::DotReflectSpecConst_HiLoHemi" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectSpecConstZeroVector">DotReflectSpecConstZeroVector</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">17920.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders screen-space quads using PS_TEXTUREMODES_DOT_RFLCT_SPEC_CONST on stage 3 (stage 0 is 2D projective, stages 1 and 2 are PS_TEXTUREMODES_DOT_PRODUCT), point sampling a cubemap in stage 3. The cubemap texel encoding, dot RGB mapping, stage 0 texture, and quad normals are the same as in DotReflectSpecZeroVector. The eye vector E is provided via NV097_SET_EYE_VECTOR, which is set before each quad, and the w components of stages 1-3 are 1. The large quads and self check quads use the same N and E as in DotReflectSpecZeroVector.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectSpecConstZeroVector-diff.png" alt="Diff result for Texture_cubemap::DotReflectSpecConstZeroVector" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpecConstZeroVector.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpecConstZeroVector.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpecConstZeroVector.png" alt="Source image for Texture_cubemap::DotReflectSpecConstZeroVector" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpecConstZeroVector.png" alt="Golden image for Texture_cubemap::DotReflectSpecConstZeroVector" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotReflectSpecZeroVector">DotReflectSpecZeroVector</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">12288.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders screen-space quads using PS_TEXTUREMODES_DOT_RFLCT_SPEC on stage 3 (stage 0 is 2D projective, stages 1 and 2 are PS_TEXTUREMODES_DOT_PRODUCT), point sampling a cubemap in stage 3. The cubemap texel encoding, dot RGB mapping, and stage 0 texture are the same as in DotSTRCubeZeroVector. The normal is N = (dot1, dot2, dot3) and the eye vector is E = (T1.w, T2.w, T3.w). The cube direction is R = 2 * N * dot(N, E) / dot(N, N) - E. NV097_SET_EYE_VECTOR is (0, 0, 0). The large quads, left to right, use N = (0, 0, 0) with E = (0, 0, 0), N = (0, 0, 0) with E = (1, 0, 0), N = (0, 0, 0) with E = (0, 0, 1), and N = (1, 1, 0) with E = (0, 1, 0), which reflects to (1, 0, 0). The small quads below them are a self check of the texel encoding. Each has N = +X, +Y, or +Z and E = +/-N so that R is +/-X, +/-Y, or +/-Z, in pairs.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotReflectSpecZeroVector-diff.png" alt="Diff result for Texture_cubemap::DotReflectSpecZeroVector" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpecZeroVector.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpecZeroVector.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotReflectSpecZeroVector.png" alt="Source image for Texture_cubemap::DotReflectSpecZeroVector" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotReflectSpecZeroVector.png" alt="Golden image for Texture_cubemap::DotReflectSpecZeroVector" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotSTR3D_-1to1">DotSTR3D_-1to1</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">42347.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders two angles of a cube utilizing PS_TEXTUREMODES_DOT_STR_3D pixel shading mode. The NV097_DOT_RGBMAPPING is set to dotmap_minus1_to_1.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotSTR3D_-1to1-diff.png" alt="Diff result for Texture_cubemap::DotSTR3D_-1to1" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotSTR3D_-1to1.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotSTR3D_-1to1.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotSTR3D_-1to1.png" alt="Source image for Texture_cubemap::DotSTR3D_-1to1" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotSTR3D_-1to1.png" alt="Golden image for Texture_cubemap::DotSTR3D_-1to1" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotSTR3D_-1to1D3D">DotSTR3D_-1to1D3D</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">43187.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders two angles of a cube utilizing PS_TEXTUREMODES_DOT_STR_3D pixel shading mode. The NV097_DOT_RGBMAPPING is set to dotmap_minus1_to_1_d3d.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotSTR3D_-1to1D3D-diff.png" alt="Diff result for Texture_cubemap::DotSTR3D_-1to1D3D" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotSTR3D_-1to1D3D.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotSTR3D_-1to1D3D.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotSTR3D_-1to1D3D.png" alt="Source image for Texture_cubemap::DotSTR3D_-1to1D3D" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotSTR3D_-1to1D3D.png" alt="Golden image for Texture_cubemap::DotSTR3D_-1to1D3D" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotSTR3D_-1to1GL">DotSTR3D_-1to1GL</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">42452.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders two angles of a cube utilizing PS_TEXTUREMODES_DOT_STR_3D pixel shading mode. The NV097_DOT_RGBMAPPING is set to dotmap_minus1_to_1_gl.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotSTR3D_-1to1GL-diff.png" alt="Diff result for Texture_cubemap::DotSTR3D_-1to1GL" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotSTR3D_-1to1GL.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotSTR3D_-1to1GL.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotSTR3D_-1to1GL.png" alt="Source image for Texture_cubemap::DotSTR3D_-1to1GL" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotSTR3D_-1to1GL.png" alt="Golden image for Texture_cubemap::DotSTR3D_-1to1GL" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotSTR3D_0to1">DotSTR3D_0to1</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">56909.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders two angles of a cube utilizing PS_TEXTUREMODES_DOT_STR_3D pixel shading mode. The NV097_DOT_RGBMAPPING is set to dotmap_zero_to_one.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotSTR3D_0to1-diff.png" alt="Diff result for Texture_cubemap::DotSTR3D_0to1" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotSTR3D_0to1.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotSTR3D_0to1.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotSTR3D_0to1.png" alt="Source image for Texture_cubemap::DotSTR3D_0to1" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotSTR3D_0to1.png" alt="Golden image for Texture_cubemap::DotSTR3D_0to1" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotSTR3D_HiLo_1">DotSTR3D_HiLo_1</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">56909.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders two angles of a cube utilizing PS_TEXTUREMODES_DOT_STR_3D pixel shading mode. The NV097_DOT_RGBMAPPING is set to dotmap_hilo_1.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotSTR3D_HiLo_1-diff.png" alt="Diff result for Texture_cubemap::DotSTR3D_HiLo_1" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotSTR3D_HiLo_1.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotSTR3D_HiLo_1.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotSTR3D_HiLo_1.png" alt="Source image for Texture_cubemap::DotSTR3D_HiLo_1" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotSTR3D_HiLo_1.png" alt="Golden image for Texture_cubemap::DotSTR3D_HiLo_1" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotSTR3D_HiLoHemi">DotSTR3D_HiLoHemi</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">56909.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders two angles of a cube utilizing PS_TEXTUREMODES_DOT_STR_3D pixel shading mode. The NV097_DOT_RGBMAPPING is set to dotmap_hilo_hemisphere.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotSTR3D_HiLoHemi-diff.png" alt="Diff result for Texture_cubemap::DotSTR3D_HiLoHemi" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotSTR3D_HiLoHemi.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotSTR3D_HiLoHemi.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotSTR3D_HiLoHemi.png" alt="Source image for Texture_cubemap::DotSTR3D_HiLoHemi" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotSTR3D_HiLoHemi.png" alt="Golden image for Texture_cubemap::DotSTR3D_HiLoHemi" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotSTRCube_HiLoHemi">DotSTRCube_HiLoHemi</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">37844.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders two angles of a cube utilizing PS_TEXTUREMODES_DOT_STR_CUBE pixel shading mode. The NV097_DOT_RGBMAPPING is set to dotmap_hilo_hemisphere. </p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotSTRCube_HiLoHemi-diff.png" alt="Diff result for Texture_cubemap::DotSTRCube_HiLoHemi" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotSTRCube_HiLoHemi.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotSTRCube_HiLoHemi.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotSTRCube_HiLoHemi.png" alt="Source image for Texture_cubemap::DotSTRCube_HiLoHemi" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotSTRCube_HiLoHemi.png" alt="Golden image for Texture_cubemap::DotSTRCube_HiLoHemi" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotSTRCubeZeroVector">DotSTRCubeZeroVector</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">12288.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders screen-space quads using PS_TEXTUREMODES_DOT_STR_CUBE on stage 3 (stage 0 is 2D projective, stages 1 and 2 are PS_TEXTUREMODES_DOT_PRODUCT), point sampling a cubemap in stage 3. The cubemap texel encoding is the same as in CubemapZeroVector. NV097_SET_DOT_RGBMAPPING is set to dotmap_zero_to_one for all stages. Stage 0 is a 4x4 texture of constant color 0xFFFFFFFF, so the dot products are dot(Ti.xyz, (1, 1, 1)). Each large quad has constant texture coordinates and the xyz components of stages 1-3 are all 0, so (dot1, dot2, dot3) = (0, 0, 0). The w components of stages 1-3 differ per quad: (0, 0, 0), (1, 1, 1), and (-1, 0.5, 2). NV097_SET_EYE_VECTOR is (0, 0, 0). The small quads below them are a self check of the texel encoding. Each sets a single xyz component of one stage to +/-1 and the rest to 0 so that (dot1, dot2, dot3) is +/-X, +/-Y, or +/-Z, in pairs.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_cubemap/DotSTRCubeZeroVector-diff.png" alt="Diff result for Texture_cubemap::DotSTRCubeZeroVector" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotSTRCubeZeroVector.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotSTRCubeZeroVector.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_cubemap/DotSTRCubeZeroVector.png" alt="Source image for Texture_cubemap::DotSTRCubeZeroVector" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_cubemap/DotSTRCubeZeroVector.png" alt="Golden image for Texture_cubemap::DotSTRCubeZeroVector" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div></div>
+
+    <script src="../../../../script.js"></script>
+</body>
+</html>

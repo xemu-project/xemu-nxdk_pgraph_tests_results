@@ -164,3 +164,58 @@
 .sidenav a:hover {
   color: #f1f1f1;
 }
+
+.badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.6em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+  color: #ffffff;
+}
+
+.badge-prerelease {
+  background-color: #d9480f;
+}
+
+.badge-latest {
+  background-color: #2b8a3e;
+}
+
+.version-section.prerelease {
+  border-left: 4px solid #d9480f;
+  padding-left: 12px;
+  background-color: #fff4e6;
+}
+
+.version-section.prerelease a {
+  color: #a63a0c;
+}
+
+.version-section.filtered-out {
+  display: none;
+}
+
+.release-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #f8f9fa;
+}
+
+.release-filter[hidden] {
+  display: none;
+}
+
+.release-filter-title {
+  font-weight: bold;
+}

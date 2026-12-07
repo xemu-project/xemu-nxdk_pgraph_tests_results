@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Texture_filter : xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76:Linux_x86_64:gl_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits):gslv_4.50 vs Xbox_Hardware</title>
+    <link rel="stylesheet" href="../../../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    
+      <a href="../../../../results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits)--gslv_4.50/index.html#Xbox_Hardware"><img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Arrow_chevron_up_in_sharp_solid_style.svg" width="32" alt="Navigate up one level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Texture_filter : xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76:Linux_x86_64:gl_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits):gslv_4.50 vs Xbox_Hardware</h1>
+
+<div class="label-value-grid">
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">The Filter_ tests check which value the texture filter interpolates for each texture format. Each one magnifies pairs of adjacent texels of one texture format with bilinear (tent) filtering and draws the ramp between the two texel centers next to the same ramp sampled from an A8R8G8B8 reference texture. The reference holds the 8-bit channel values that each texel decodes to when point sampled. The comparison shows whether the filter interpolates the decoded per-channel values or the raw fields stored in the texel.</div>
+    
+        <div class="test-description-line">The FilterTie_ tests sample texel pairs at constant texture coordinates on and next to the boundary between the two texels, where the filter weights both texels equally. They show how the filtered value is rounded when it falls exactly halfway between two representable values. The _Signed variants mark every channel of the texture as signed.</div>
+    
+        <div class="test-description-line">The Convolution2DKernel tests map the texel footprint and weights of the 2D convolution filter kernels.</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/texture_filter_tests.h#L27">src/tests/texture_filter_tests.h</a></div>
+    <div class="label">Golden results</div>
+    <div class="value"><a href="https://abaire.github.io/nxdk_pgraph_tests_golden_results/results/Texture_filter/index.html">https://abaire.github.io/nxdk_pgraph_tests_golden_results/results/Texture_filter/index.html</a></div>
+</div>
+
+
+
+    <h3 id="Convolution2DKernel">Convolution2DKernel</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">7918.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Tests the footprint and weights of MIN_CONVOLUTION_2D_LOD0 / MAG_CONVOLUTION_2D_LOD0 at sample points other than a texel corner. A 16x16 swizzled A8B8G8R8 texture is black except for a single white texel at (8, 8). Each 20x20 pixel quad samples one constant texture coordinate, offset from the center of that texel by (dx, dy) texels with dx and dy in {-1.5, -1, -0.5, -0.25, 0, 0.25, 0.5, 1, 1.5} (columns: dx, rows: dy, increasing to the right and downwards). The labels above the columns and left of the rows give the offsets in quarter texels. The left grid uses K_QUINCUNX, the right grid K_GAUSSIAN_3. The final combiner outputs texture RGB. On hardware every quad is a flat grey and neither kernel&#39;s footprint moves with the fractional part of the coordinate. Each sample is centered on the texel that contains the sample point: offsets -0.5 through 0.25 select texel 8 and 0.5 through 1 select texel 9, so a coordinate exactly on a texel edge selects the texel to its right or below. With (x, y) the position of the white texel relative to the selected texel (+x right, +y down), the quads read: K_QUINCUNX: 128 at (0, 0); 32 at (-1, 0), (1, 0), (-1, 1), and (1, 1); 0 everywhere else, including (0, 1) and the whole row y = -1. K_GAUSSIAN_3: 64 at (0, 0); 32 at (-1, 0), (1, 0), (0, -1), and (0, 1); 16 at the four diagonal neighbors; 0 outside that 3x3 block.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/Convolution2DKernel-diff.png" alt="Diff result for Texture_filter::Convolution2DKernel" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Convolution2DKernel.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Convolution2DKernel.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Convolution2DKernel.png" alt="Source image for Texture_filter::Convolution2DKernel" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Convolution2DKernel.png" alt="Golden image for Texture_filter::Convolution2DKernel" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="Convolution2DKernel_X8Y9">Convolution2DKernel_X8Y9</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">7918.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As Convolution2DKernel, with the white texel at (8, 9). The offsets are measured from the center of that texel. On hardware both grids read exactly as in Convolution2DKernel.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/Convolution2DKernel_X8Y9-diff.png" alt="Diff result for Texture_filter::Convolution2DKernel_X8Y9" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Convolution2DKernel_X8Y9.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Convolution2DKernel_X8Y9.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Convolution2DKernel_X8Y9.png" alt="Source image for Texture_filter::Convolution2DKernel_X8Y9" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Convolution2DKernel_X8Y9.png" alt="Golden image for Texture_filter::Convolution2DKernel_X8Y9" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="Convolution2DKernel_X9Y8">Convolution2DKernel_X9Y8</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">7918.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As Convolution2DKernel, with the white texel at (9, 8). The offsets are measured from the center of that texel. On hardware both grids read exactly as in Convolution2DKernel.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/Convolution2DKernel_X9Y8-diff.png" alt="Diff result for Texture_filter::Convolution2DKernel_X9Y8" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Convolution2DKernel_X9Y8.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Convolution2DKernel_X9Y8.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Convolution2DKernel_X9Y8.png" alt="Source image for Texture_filter::Convolution2DKernel_X9Y8" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Convolution2DKernel_X9Y8.png" alt="Golden image for Texture_filter::Convolution2DKernel_X9Y8" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="Convolution2DKernel_X9Y9">Convolution2DKernel_X9Y9</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">7918.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As Convolution2DKernel, with the white texel at (9, 9). The offsets are measured from the center of that texel. On hardware both grids read exactly as in Convolution2DKernel. </p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/Convolution2DKernel_X9Y9-diff.png" alt="Diff result for Texture_filter::Convolution2DKernel_X9Y9" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Convolution2DKernel_X9Y9.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Convolution2DKernel_X9Y9.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Convolution2DKernel_X9Y9.png" alt="Source image for Texture_filter::Convolution2DKernel_X9Y9" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Convolution2DKernel_X9Y9.png" alt="Golden image for Texture_filter::Convolution2DKernel_X9Y9" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="Filter_A4R4G4B4">Filter_A4R4G4B4</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">248.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>SZ_A4R4G4B4 (0x04). Pairs: 0000|FFFF, 7777|8888, 0000|1111, F0F0|0F0F, 5A3C|5A3C. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/Filter_A4R4G4B4-diff.png" alt="Diff result for Texture_filter::Filter_A4R4G4B4" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_A4R4G4B4.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_A4R4G4B4.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_A4R4G4B4.png" alt="Source image for Texture_filter::Filter_A4R4G4B4" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_A4R4G4B4.png" alt="Golden image for Texture_filter::Filter_A4R4G4B4" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="Filter_A4R4G4B4_L">Filter_A4R4G4B4_L</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">248.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As Filter_A4R4G4B4, using LU_IMAGE_A4R4G4B4 (0x1D). On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/Filter_A4R4G4B4_L-diff.png" alt="Diff result for Texture_filter::Filter_A4R4G4B4_L" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_A4R4G4B4_L.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_A4R4G4B4_L.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_A4R4G4B4_L.png" alt="Source image for Texture_filter::Filter_A4R4G4B4_L" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_A4R4G4B4_L.png" alt="Golden image for Texture_filter::Filter_A4R4G4B4_L" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="Filter_A8B8G8R8">Filter_A8B8G8R8</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">248.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>SZ_A8B8G8R8 (0x3A). Pairs: 00000000|FFFFFFFF, 00FF00FF|01000100, FF00FF00|00FF00FF, 10305070|70503010, 5A3C96C3|5A3C96C3. The reference holds each texel&#39;s bytes reordered to A8R8G8B8. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/Filter_A8B8G8R8-diff.png" alt="Diff result for Texture_filter::Filter_A8B8G8R8" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_A8B8G8R8.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_A8B8G8R8.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_A8B8G8R8.png" alt="Source image for Texture_filter::Filter_A8B8G8R8" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_A8B8G8R8.png" alt="Golden image for Texture_filter::Filter_A8B8G8R8" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="Filter_B8G8R8A8">Filter_B8G8R8A8</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">220.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>SZ_B8G8R8A8 (0x3B). Pairs as in Filter_A8B8G8R8. The reference holds each texel&#39;s bytes reordered to A8R8G8B8. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/Filter_B8G8R8A8-diff.png" alt="Diff result for Texture_filter::Filter_B8G8R8A8" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_B8G8R8A8.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_B8G8R8A8.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_B8G8R8A8.png" alt="Source image for Texture_filter::Filter_B8G8R8A8" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_B8G8R8A8.png" alt="Golden image for Texture_filter::Filter_B8G8R8A8" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="Filter_G8B8">Filter_G8B8</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">248.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>SZ_G8B8 (0x28). Pairs of 16-bit texels: 00FF|0100, 0100|00FF, 80FF|8100, 0000|FFFF, FF00|00FF, 0000|0100, 7FFF|8000, 5A3C|5A3C. The reference places the low byte in R and B and the high byte in G and A. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/Filter_G8B8-diff.png" alt="Diff result for Texture_filter::Filter_G8B8" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_G8B8.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_G8B8.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_G8B8.png" alt="Source image for Texture_filter::Filter_G8B8" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_G8B8.png" alt="Golden image for Texture_filter::Filter_G8B8" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="Filter_G8B8_L">Filter_G8B8_L</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">248.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As Filter_G8B8, using LU_IMAGE_G8B8 (0x17). On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/Filter_G8B8_L-diff.png" alt="Diff result for Texture_filter::Filter_G8B8_L" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_G8B8_L.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_G8B8_L.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_G8B8_L.png" alt="Source image for Texture_filter::Filter_G8B8_L" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_G8B8_L.png" alt="Golden image for Texture_filter::Filter_G8B8_L" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="Filter_R8G8B8A8">Filter_R8G8B8A8</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">220.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>SZ_R8G8B8A8 (0x3C). Pairs as in Filter_A8B8G8R8. The reference holds each texel&#39;s bytes reordered to A8R8G8B8. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/Filter_R8G8B8A8-diff.png" alt="Diff result for Texture_filter::Filter_R8G8B8A8" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_R8G8B8A8.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_R8G8B8A8.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_R8G8B8A8.png" alt="Source image for Texture_filter::Filter_R8G8B8A8" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_R8G8B8A8.png" alt="Golden image for Texture_filter::Filter_R8G8B8A8" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="Filter_X8R8G8B8">Filter_X8R8G8B8</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">248.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>SZ_X8R8G8B8 (0x07). Pairs as in Filter_A8B8G8R8. The reference holds each texel with its top byte set to 0xFF. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/Filter_X8R8G8B8-diff.png" alt="Diff result for Texture_filter::Filter_X8R8G8B8" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_X8R8G8B8.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_X8R8G8B8.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_X8R8G8B8.png" alt="Source image for Texture_filter::Filter_X8R8G8B8" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_X8R8G8B8.png" alt="Golden image for Texture_filter::Filter_X8R8G8B8" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="Filter_Y16">Filter_Y16</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">8904.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>SZ_Y16 (0x32). Pairs as in Filter_G8B8. The reference holds 0xFF in R and A, the high byte in G, and the low byte in B. On hardware the Fmt bars do not match the Ref bars: the 16-bit texel is filtered as a whole and its bytes are then shown in G (high byte) and B (low byte), with R and A 0xFF. The rows behave as the G and B channels of Filter_YB16YA16: 00FF|0100, 0100|00FF, 80FF|8100, and 7FFF|8000 step at the middle of the bar with no ramp; 0000|FFFF ramps G while B is 00 then FF; FF00|00FF ramps G while B ramps, wraps at the middle, and ramps again; 0000|0100 ramps B from 07 to FB while G stays 00. The 5A3C|5A3C row matches the Ref bars.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/Filter_Y16-diff.png" alt="Diff result for Texture_filter::Filter_Y16" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_Y16.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_Y16.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_Y16.png" alt="Source image for Texture_filter::Filter_Y16" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_Y16.png" alt="Golden image for Texture_filter::Filter_Y16" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="Filter_Y16_L">Filter_Y16_L</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">8904.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As Filter_Y16, using LU_IMAGE_Y16 (0x35). On hardware the result is identical to Filter_Y16.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/Filter_Y16_L-diff.png" alt="Diff result for Texture_filter::Filter_Y16_L" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_Y16_L.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_Y16_L.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/Filter_Y16_L.png" alt="Source image for Texture_filter::Filter_Y16_L" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_Y16_L.png" alt="Golden image for Texture_filter::Filter_Y16_L" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="FilterTie_A8R8G8B8_Signed">FilterTie_A8R8G8B8_Signed</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">36000.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>SZ_A8R8G8B8 (0x06) with the A, R, G, and B channels marked signed. Every texel&#39;s alpha is FF. Pairs, as R G B (two&#39;s complement bytes): 80|81 FE|FF FF|00; 81|80 FF|FE 00|FF; 00|01 7F|80 01|02; 01|00 80|7F 02|01; C0|C1 81|82 3F|40; C1|C0 82|81 40|3F. Combiner stage 0 computes (t + 1) / 2 from the texture RGB t as t * 0.5 + 0.5, using SIGNED_IDENTITY for t and ZERO with HALFBIAS_NEGATE for both 0.5 constants, and writes R0. The final combiner outputs R0 with output alpha forced to 1. On hardware every patch is a single flat color and the two groups are identical. Each channel is filtered as a signed byte s and shown as (s + 1) / 2, so 80, 81, FE, FF, 00, 01, 7F show as 00, 01, 7E, 7F, 80, 81, FF. At k = 0 every channel reads the larger signed value regardless of which texel holds it: 80|81 reads 81 (shown 01), FE|FF reads FF (7F), FF|00 reads 00 (80), C0|C1 reads C1 (41), 81|82 reads 82 (02), and 3F|40 reads 40 (C0), with the same results for the reversed pairs. The 7F|80 channel (+127 to -128) ramps through zero: for k = -2 to +2 it reads 01, 00, 00, FF, FE (shown 81, 80, 80, 7F, 7E), so the exact blend of -0.5 at k = 0 reads 00; 80|7F reads the same values in reverse order. An exact halfway blend of signed values rounds toward positive.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/FilterTie_A8R8G8B8_Signed-diff.png" alt="Diff result for Texture_filter::FilterTie_A8R8G8B8_Signed" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/FilterTie_A8R8G8B8_Signed.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_A8R8G8B8_Signed.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/FilterTie_A8R8G8B8_Signed.png" alt="Source image for Texture_filter::FilterTie_A8R8G8B8_Signed" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_A8R8G8B8_Signed.png" alt="Golden image for Texture_filter::FilterTie_A8R8G8B8_Signed" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="FilterTie_Y16">FilterTie_Y16</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">20608.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>SZ_Y16 (0x32). Pairs of 16-bit texels as in FilterTie_YB16YA16. On hardware R is FF and G and B show the high and low bytes of the filtered 16-bit value, which reads the same as in FilterTie_YB16YA16 for every patch: the left value at k = -2 and -1, the right value at k = +1 and +2, and the larger value at k = 0.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/FilterTie_Y16-diff.png" alt="Diff result for Texture_filter::FilterTie_Y16" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/FilterTie_Y16.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_Y16.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/FilterTie_Y16.png" alt="Source image for Texture_filter::FilterTie_Y16" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_Y16.png" alt="Golden image for Texture_filter::FilterTie_Y16" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="FilterTie_Y16_L">FilterTie_Y16_L</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">20608.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As FilterTie_Y16, using LU_IMAGE_Y16 (0x35). On hardware the result is identical to FilterTie_Y16.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Texture_filter/FilterTie_Y16_L-diff.png" alt="Diff result for Texture_filter::FilterTie_Y16_L" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/FilterTie_Y16_L.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_Y16_L.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-3-ga82c597051-a82c597051e991d67f746e107dde72e341a8cd76/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_filter/FilterTie_Y16_L.png" alt="Source image for Texture_filter::FilterTie_Y16_L" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_Y16_L.png" alt="Golden image for Texture_filter::FilterTie_Y16_L" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div></div>
+
+    <script src="../../../../script.js"></script>
+</body>
+</html>
