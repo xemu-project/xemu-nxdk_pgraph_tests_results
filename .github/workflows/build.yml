@@ -62,11 +62,18 @@ jobs:
             github.ref == 'refs/heads/main' &&
             github.event_name == 'push'
         )
+    outputs:
+      main_sha: ${{ steps.main_sha.outputs.sha }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main
           path: main-branch
+      - name: Record imported main commit
+        id: main_sha
+        # CleanupMain removes only the images present at this commit, so images from later results commits are
+        # preserved for the run that imports them.
+        run: echo "sha=$(git -C main-branch rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
         with:
           ref: github_pages
@@ -255,26 +262,73 @@ jobs:
             --base-url https://raw.githubusercontent.com/${{ github.repository }}/github_pages \
             -v
       - name: Commit and Push
+        id: push
+        # Several Build runs may publish concurrently (e.g., parallel regeneration requests). If another run pushes to
+        # github_pages first, rebase onto it (keeping this run's version of any conflicting file), regenerate the site
+        # from the combined results, and try again.
         run: |
           git config --local user.email "$GITHUB_ACTOR+github-actions@users.noreply.github.com"
           git config --local user.name "$GITHUB_ACTOR via action"
-          
+
           git add results/ .github/scripts/ compare-results/ .github/site/
-          
+
           if git diff-index --quiet HEAD; then
             echo "No changes to commit"
           else
             git commit -m "Update results and site $GITHUB_RUN_NUMBER"
-            git push
+
+            max_attempts=10
+            for attempt in $(seq 1 "$max_attempts"); do
+              if git push origin HEAD:github_pages; then
+                break
+              fi
+              if [ "$attempt" -eq "$max_attempts" ]; then
+                echo "::error::Failed to push to github_pages after $max_attempts attempts"
+                exit 1
+              fi
+
+              echo "::warning::Push rejected (attempt $attempt); rebasing onto the latest github_pages"
+              sleep $(( (RANDOM % 15) + attempt * 5 ))
+              git fetch origin github_pages
+
+              # In a rebase, "theirs" is the commit being replayed (this run's changes).
+              if ! git rebase -X theirs FETCH_HEAD; then
+                echo "::error::Unable to automatically rebase onto the latest github_pages"
+                git status
+                git rebase --abort
+                exit 1
+              fi
+
+              python3 .github/scripts/generate_results_site.py results .github/site \
+                --comparison-dir compare-results \
+                --base-url https://raw.githubusercontent.com/${{ github.repository }}/github_pages
+              git add results/ .github/scripts/ compare-results/ .github/site/
+              if ! git diff-index --quiet HEAD; then
+                git commit --amend --no-edit
+              fi
+            done
+          fi
+
+          # A run that pushed later than this one contains these changes and will deploy its own site. Deploying here
+          # could replace that newer site with this (stale) one.
+          git fetch origin github_pages
+          if [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::github_pages has moved past this run's commit; skipping the Pages deployment in favor of the newer run"
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
           fi
       - name: Setup Pages
+        if: steps.push.outputs.deploy == 'true'
         uses: actions/configure-pages@v6
       - name: Upload artifact
+        if: steps.push.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
           path: '.github/site'
           name: github-pages-${{ github.run_attempt }}
       - name: Deploy to GitHub Pages
+        if: steps.push.outputs.deploy == 'true'
         id: deployment
         uses: actions/deploy-pages@v5
         with:
@@ -303,10 +357,11 @@ jobs:
           python3 .github/scripts/sync_archives.py
 
   CleanupMain:
-    needs: [ ArchiveResults ]
+    needs: [ ImportResults, ArchiveResults ]
     runs-on: ubuntu-latest
     if: |
       always() && 
+      needs.ImportResults.outputs.main_sha != '' &&
       (needs.ArchiveResults.result == 'success' || needs.ArchiveResults.result == 'skipped') && 
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
@@ -316,21 +371,38 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - name: Remove images from results
+      - name: Remove imported images from results
+        env:
+          IMPORTED_SHA: ${{ needs.ImportResults.outputs.main_sha }}
+        # main may have gained new results since this run imported it (other Build runs, merged result PRs). Only the
+        # images this run imported (and therefore published) are removed. If the push is rejected, start over from the
+        # latest main so that images added in the meantime are never deleted.
         run: |
           git config --local user.email "$GITHUB_ACTOR+github-actions@users.noreply.github.com"
           git config --local user.name "$GITHUB_ACTOR via action"
-          
-          # Find all PNG files in results/ and remove them
-          find results -name "*.png" -delete
-          
-          # Add changes to git index
-          git add -u results/
-          
-          # Check if there are changes to commit
-          if git diff-index --quiet HEAD; then
-            echo "No changes to commit"
-          else
+
+          git fetch --depth=1 origin "$IMPORTED_SHA"
+
+          max_attempts=10
+          for attempt in $(seq 1 "$max_attempts"); do
+            python3 .github/scripts/remove_imported_images.py --imported-ref "$IMPORTED_SHA"
+
+            if git diff-index --quiet HEAD; then
+              echo "No changes to commit"
+              break
+            fi
+
             git commit -m "Remove processed result images [skip ci]"
-            git push
-          fi
+            if git push origin HEAD:main; then
+              break
+            fi
+            if [ "$attempt" -eq "$max_attempts" ]; then
+              echo "::error::Failed to push to main after $max_attempts attempts"
+              exit 1
+            fi
+
+            echo "::warning::Push rejected (attempt $attempt); retrying from the latest main"
+            sleep $(( (RANDOM % 15) + attempt * 5 ))
+            git fetch --depth=1 origin main
+            git reset --quiet --hard FETCH_HEAD
+          done
