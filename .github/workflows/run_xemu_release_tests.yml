@@ -17,6 +17,11 @@ on:
         required: false
         default: ''
         type: string
+      auto_merge:
+        description: 'Automatically merge the results PR into main (triggers the Build workflow to update the site)'
+        required: false
+        default: true
+        type: boolean
 
 concurrency:
   group: run-xemu-tests-${{ inputs.xemu_tag }}
@@ -217,6 +222,7 @@ jobs:
     needs: [prepare-test-assets, run-shards]
     runs-on: ubuntu-24.04
     permissions:
+      actions: write
       contents: write
       pull-requests: write
     steps:
@@ -269,6 +275,7 @@ jobs:
           cp -rn merged_results/* results/ || cp -r merged_results/* results/
 
       - name: Commit to Branch and Create Pull Request
+        id: create_pr
         env:
           GH_TOKEN: ${{ secrets.PR_CREATION_TOKEN || secrets.XEMU_ROBOT_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
@@ -290,6 +297,8 @@ jobs:
             echo "No changes to commit. Test results may already exist."
             exit 0
           fi
+
+          echo "branch_name=${BRANCH_NAME}" >> "$GITHUB_OUTPUT"
 
           git commit -m "Add Roswell/PGRAPH test results for xemu ${XEMU_TAG}"
           git push origin "$BRANCH_NAME" --force
@@ -314,7 +323,7 @@ jobs:
           - **Execution**: 24 parallel CI shards per renderer (48 total shards)
           ${EXTRA_DESC}
 
-          Please review the committed results and image diffs. Merging this PR to \`main\` will automatically trigger the downstream pipeline to compute HW diffs, update the GitHub Pages comparison site, and archive raw images.
+          Merging this PR to \`main\` triggers the downstream pipeline to compute HW diffs, update the GitHub Pages comparison site, and archive raw images. Unless the run was started with \`auto_merge\` disabled, the workflow merges this PR automatically.
           EOF
           )
 
@@ -327,4 +336,39 @@ jobs:
           else
             echo "Creating new PR"
             gh pr create --base main --head "$BRANCH_NAME" --title "$PR_TITLE" --body "$PR_BODY"
+          fi
+
+      - name: Merge Pull Request
+        if: inputs.auto_merge && steps.create_pr.outputs.branch_name != ''
+        env:
+          GH_TOKEN: ${{ secrets.PR_CREATION_TOKEN || secrets.XEMU_ROBOT_TOKEN || secrets.GITHUB_TOKEN }}
+          USING_PAT: ${{ secrets.PR_CREATION_TOKEN != '' || secrets.XEMU_ROBOT_TOKEN != '' }}
+          BRANCH_NAME: ${{ steps.create_pr.outputs.branch_name }}
+        run: |
+          PR_NUMBER=$(gh pr list --head "$BRANCH_NAME" --base main --state open --json number --jq '.[0].number')
+          if [ -z "$PR_NUMBER" ]; then
+            echo "::error::Could not find open PR for branch ${BRANCH_NAME}"
+            exit 1
+          fi
+
+          # GitHub computes mergeability asynchronously right after a push, so retry briefly.
+          MERGED=false
+          for attempt in 1 2 3 4 5 6; do
+            if gh pr merge "$PR_NUMBER" --squash; then
+              MERGED=true
+              break
+            fi
+            echo "Merge attempt ${attempt} failed; retrying in 10s..."
+            sleep 10
+          done
+          if [ "$MERGED" != "true" ]; then
+            echo "::error::Failed to merge PR #${PR_NUMBER}"
+            exit 1
+          fi
+          echo "Merged PR #${PR_NUMBER}"
+
+          if [ "$USING_PAT" != "true" ]; then
+            # GITHUB_TOKEN based merges do not trigger the push trigger so it must be kicked off manually.
+            echo "Dispatching Build workflow on main"
+            GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh workflow run build.yml --ref main
           fi
