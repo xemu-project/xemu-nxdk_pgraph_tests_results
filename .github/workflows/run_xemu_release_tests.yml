@@ -338,11 +338,10 @@ jobs:
             gh pr create --base main --head "$BRANCH_NAME" --title "$PR_TITLE" --body "$PR_BODY"
           fi
 
-      - name: Merge Pull Request
+      - name: Merge Pull Request and Trigger Build
         if: inputs.auto_merge && steps.create_pr.outputs.branch_name != ''
         env:
-          GH_TOKEN: ${{ secrets.PR_CREATION_TOKEN || secrets.XEMU_ROBOT_TOKEN || secrets.GITHUB_TOKEN }}
-          USING_PAT: ${{ secrets.PR_CREATION_TOKEN != '' || secrets.XEMU_ROBOT_TOKEN != '' }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BRANCH_NAME: ${{ steps.create_pr.outputs.branch_name }}
         run: |
           PR_NUMBER=$(gh pr list --head "$BRANCH_NAME" --base main --state open --json number --jq '.[0].number')
@@ -367,8 +366,5 @@ jobs:
           fi
           echo "Merged PR #${PR_NUMBER}"
 
-          if [ "$USING_PAT" != "true" ]; then
-            # GITHUB_TOKEN based merges do not trigger the push trigger so it must be kicked off manually.
-            echo "Dispatching Build workflow on main"
-            GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh workflow run build.yml --ref main
-          fi
+          echo "Dispatching Build workflow on main"
+          gh workflow run build.yml --ref main
