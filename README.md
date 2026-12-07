@@ -96,6 +96,49 @@ comparison on new results after they are merged to the `main` branch.
 ./dev_scripts/compare.py <results_directory_created_by_execute> --against <another_results_directory_created_by_execute>
 ```
 
+## Pre-release results
+
+Results for xemu development builds (from the `pre-release` tag) are stored in
+directories named after `git describe`, e.g.
+`xemu-0.8.139-33-g04ff7fb4a7-<hash>` ("33 commits after v0.8.139"). The site
+index labels them as pre-releases and, by default, only shows the newest one;
+use the filter at the top of the index to show all of them or hide them.
+
+## Purging old results from history
+
+The `Purge Results From History` workflow (`.github/workflows/purge_results.yml`)
+permanently removes the results for selected versions from every branch and tag,
+deletes their `archive/<version>` branches, and regenerates the site. Choose a
+`selection` (by default every pre-release except the newest) and/or list
+specific version directories or glob patterns in `versions`.
+
+The workflow runs as a dry run by default, reporting what would be removed and
+the resulting pack size. Uncheck `dry_run` to apply it. Notes:
+
+* History is rewritten and force-pushed, so commit hashes on `main` and
+  `github_pages` change. Existing clones should re-clone, or run
+  `git fetch --prune origin && git reset --hard origin/main`, and must not push
+  old branches back.
+* The token needs permission to force-push to protected branches and the
+  `workflow` scope (rewritten commits touch `.github/workflows`), so set the
+  `PR_CREATION_TOKEN` or `XEMU_ROBOT_TOKEN` secret.
+* The push is atomic and leased: if anything else pushes while the purge runs,
+  nothing is changed and the workflow fails; re-run it.
+* GitHub keeps `refs/pull/*` refs for merged pull requests, which still
+  reference the purged objects. Fresh clones get smaller immediately, but
+  GitHub's own storage is reclaimed only after its garbage collection, which
+  may require
+  [contacting GitHub Support](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository#fully-removing-the-data-from-github).
+
+The same script can be run locally:
+
+```shell
+pip install git-filter-repo
+python3 .github/scripts/purge_results.py \
+  --repo-url <git URL of this repository> \
+  --work-dir /tmp/purge --selection old-prereleases  # add --push to apply
+```
+
 # Running locally for xemu development purposes
 
 The `dev_scripts/generate_local_site_for_custom_xemu_build.sh` script may be used to

@@ -91,6 +91,7 @@ from generate_results_site import (
     TestSuiteComparisonInfo,
     _index_source_images,
     _normalize_results_summary,
+    _xemu_version_sort_filter,
 )
 from xemu_pgraph_ci_tools.golden_config import GoldenConfig
 
@@ -476,6 +477,53 @@ def test_top_level_index_groups_renderers_under_same_platform(tmp_path: Path) ->
     # Both OpenGL and Vulkan should be nested under Linux_x86_64
     assert "OpenGL" in rendered_groups["xemu-0.8.136"]["Linux_x86_64"]
     assert "Vulkan" in rendered_groups["xemu-0.8.136"]["Linux_x86_64"]
+
+
+def test_top_level_index_marks_prereleases(tmp_path: Path) -> None:
+    release = "xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16"
+    old_pre = "xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a"
+    new_pre = "xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534"
+    results = {
+        version: _make_results_info(
+            version,
+            "Linux_x86_64",
+            "gl_Mesa_llvmpipe--gslv_4.50",
+            ["CPU: Test"],
+            is_vulkan=False,
+        )
+        for version in (release, old_pre, new_pre)
+    }
+
+    mock_env = MagicMock()
+    mock_template = MagicMock()
+    mock_template.render.return_value = "<html>mock</html>"
+    mock_env.get_template.return_value = mock_template
+
+    writer = PagesWriter(
+        results=results,
+        env=mock_env,
+        output_dir=str(tmp_path),
+        result_images_base_url="http://test/results",
+        hw_golden_images_base_url="http://test/hw",
+        test_source_base_url="http://test/src",
+        hw_golden_browser_base_url="http://test/hw_browser",
+    )
+
+    writer._write_top_level_index()
+
+    kwargs = mock_template.render.call_args.kwargs
+    assert kwargs["prerelease_versions"] == {old_pre, new_pre}
+    assert kwargs["latest_prerelease"] == new_pre
+
+
+def test_version_sort_filter_orders_by_build_number() -> None:
+    data = {
+        "xemu-0.8.139-100-g1111111111-1111111111111111111111111111111111111111": 1,
+        "xemu-0.8.139-aa54c34cae1c09410d74c69a44210a9867fe2d16": 2,
+        "xemu-0.8.139-27-g7632d78ea8-7632d78ea83ba3f0aa0eeeeae40a66b87714857a": 3,
+        "xemu-0.8.140-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": 4,
+    }
+    assert [value for _, value in _xemu_version_sort_filter(data)] == [4, 1, 3, 2]
 
 
 def test_write_run_results_pages_suppresses_deprecated_missing_tests(

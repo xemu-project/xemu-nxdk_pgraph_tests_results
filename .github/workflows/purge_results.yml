@@ -1,0 +1,101 @@
+name: Purge Results From History
+
+# Permanently removes the results for selected xemu versions from every branch and tag (including the
+# archive/<version> branches) by rewriting git history, then regenerates the site.
+#
+# The rewrite force-pushes main and github_pages. The token must be allowed to force-push to those branches and,
+# because rewritten commits touch .github/workflows, needs the `workflow` scope. A GITHUB_TOKEN is rejected for
+# that reason, so configure PR_CREATION_TOKEN or XEMU_ROBOT_TOKEN.
+
+on:
+  workflow_dispatch:
+    inputs:
+      selection:
+        description: >-
+          Pre-releases to purge. old-prereleases: all but the newest pre-release.
+          superseded-prereleases: pre-releases based on a version older than the newest release.
+          all-prereleases: every pre-release. none: only those listed in "versions".
+        type: choice
+        options:
+          - old-prereleases
+          - superseded-prereleases
+          - all-prereleases
+          - none
+        default: old-prereleases
+      versions:
+        description: 'Additional result directory names or glob patterns to purge, space or comma separated (e.g. xemu-0.8.20-master-*)'
+        required: false
+        default: ''
+        type: string
+      dry_run:
+        description: 'Only report what would be purged and the resulting size; push nothing'
+        required: false
+        default: true
+        type: boolean
+      regenerate_site:
+        description: 'Run the Build workflow afterwards to regenerate and redeploy the site'
+        required: false
+        default: true
+        type: boolean
+
+concurrency:
+  group: purge-results
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: write
+
+jobs:
+  purge:
+    name: Purge results
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout scripts
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install git-filter-repo
+        run: pip3 install git-filter-repo==2.47.0
+
+      - name: Configure Git
+        env:
+          GH_TOKEN: ${{ secrets.PR_CREATION_TOKEN || secrets.XEMU_ROBOT_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::${AUTH}"
+          git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic ${AUTH}"
+
+      - name: Purge results
+        id: purge
+        env:
+          SELECTION: ${{ inputs.selection }}
+          VERSIONS: ${{ inputs.versions }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          PUSH_FLAG="--push"
+          if [ "$DRY_RUN" = "true" ]; then
+            PUSH_FLAG=""
+          fi
+          python3 .github/scripts/purge_results.py \
+            --repo-url "https://github.com/${GITHUB_REPOSITORY}.git" \
+            --work-dir "${RUNNER_TEMP}/purge-repo" \
+            --selection "$SELECTION" \
+            --versions "$VERSIONS" \
+            $PUSH_FLAG
+
+      - name: Regenerate site
+        if: ${{ !inputs.dry_run && inputs.regenerate_site && steps.purge.outputs.pushed == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run build.yml --repo "$GITHUB_REPOSITORY" --ref main
