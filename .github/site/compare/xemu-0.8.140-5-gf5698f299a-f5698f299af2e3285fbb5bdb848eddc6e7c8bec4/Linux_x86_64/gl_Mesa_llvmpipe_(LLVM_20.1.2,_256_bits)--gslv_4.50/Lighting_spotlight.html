@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Lighting_spotlight : xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4:Linux_x86_64:gl_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits):gslv_4.50 vs Xbox_Hardware</title>
+    <link rel="stylesheet" href="../../../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    
+      <a href="../../../../results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits)--gslv_4.50/index.html#Xbox_Hardware"><img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Arrow_chevron_up_in_sharp_solid_style.svg" width="32" alt="Navigate up one level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Lighting_spotlight : xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4:Linux_x86_64:gl_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits):gslv_4.50 vs Xbox_Hardware</h1>
+
+<div class="label-value-grid">
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests the behavior of spotlight falloff and attenuation settings.</div>
+    
+        <div class="test-description-line">The spotlight is placed at {0, 0, -7} (the camera position) pointing directly into the screen, with a maximum range of 15.f. A plane is rendered at {0, 0, 0}, and a cylinder at ~ {1, 1, 0}.</div>
+    
+        <div class="test-description-line">For the "At" prefixed tests, the attenuation factor of the light is adjusted. This factor should decrease the light intensity relative to the distance between the vertex and the light.</div>
+    
+        <div class="test-description-line">For the "Fo" prefixed tests, the falloff factor of the light is adjusted. This factor modifies how the intensity falls off in the zone between the penumbra (the outermost illuminated region) and the umbra (the region within which the light's full intensity is applied). Note that all pixels are still modified by attenuation, which is set to a constant value.</div>
+    
+        <div class="test-description-line">For the "PT" prefixed tests, the phi (penumbra) and theta (umbra) angles are set to various values, including some that would be prevented by DirectX.</div>
+    
+        <div class="test-description-line">See</div>
+    
+        <div class="test-description-line">https://learn.microsoft.com/en-us/windows/uwp/graphics-concepts/attenuation-and-spotlight-factor</div>
+    
+        <div class="test-description-line"></div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/lighting_spotlight_tests.h#L41">src/tests/lighting_spotlight_tests.h</a></div>
+    <div class="label">Golden results</div>
+    <div class="value"><a href="https://abaire.github.io/nxdk_pgraph_tests_golden_results/results/Lighting_spotlight/index.html">https://abaire.github.io/nxdk_pgraph_tests_golden_results/results/Lighting_spotlight/index.html</a></div>
+</div>
+
+
+
+    <h3 id="AtFixed_0.000000_0.000000_0.000000">AtFixed_0.000000_0.000000_0.000000</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">78450.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/AtFixed_0.000000_0.000000_0.000000-diff.png" alt="Diff result for Lighting_spotlight::AtFixed_0.000000_0.000000_0.000000" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AtFixed_0.000000_0.000000_0.000000.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AtFixed_0.000000_0.000000_0.000000.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AtFixed_0.000000_0.000000_0.000000.png" alt="Source image for Lighting_spotlight::AtFixed_0.000000_0.000000_0.000000" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AtFixed_0.000000_0.000000_0.000000.png" alt="Golden image for Lighting_spotlight::AtFixed_0.000000_0.000000_0.000000" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="AtFixed_0.050000_0.000000_0.250000">AtFixed_0.050000_0.000000_0.250000</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">1113.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/AtFixed_0.050000_0.000000_0.250000-diff.png" alt="Diff result for Lighting_spotlight::AtFixed_0.050000_0.000000_0.250000" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AtFixed_0.050000_0.000000_0.250000.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AtFixed_0.050000_0.000000_0.250000.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AtFixed_0.050000_0.000000_0.250000.png" alt="Source image for Lighting_spotlight::AtFixed_0.050000_0.000000_0.250000" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AtFixed_0.050000_0.000000_0.250000.png" alt="Golden image for Lighting_spotlight::AtFixed_0.050000_0.000000_0.250000" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="AtFixed_0.050000_0.050000_0.050000">AtFixed_0.050000_0.050000_0.050000</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">771.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/AtFixed_0.050000_0.050000_0.050000-diff.png" alt="Diff result for Lighting_spotlight::AtFixed_0.050000_0.050000_0.050000" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AtFixed_0.050000_0.050000_0.050000.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AtFixed_0.050000_0.050000_0.050000.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AtFixed_0.050000_0.050000_0.050000.png" alt="Source image for Lighting_spotlight::AtFixed_0.050000_0.050000_0.050000" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AtFixed_0.050000_0.050000_0.050000.png" alt="Golden image for Lighting_spotlight::AtFixed_0.050000_0.050000_0.050000" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="AtFixed_0.050000_0.250000_0.000000">AtFixed_0.050000_0.250000_0.000000</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">731.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/AtFixed_0.050000_0.250000_0.000000-diff.png" alt="Diff result for Lighting_spotlight::AtFixed_0.050000_0.250000_0.000000" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AtFixed_0.050000_0.250000_0.000000.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AtFixed_0.050000_0.250000_0.000000.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AtFixed_0.050000_0.250000_0.000000.png" alt="Source image for Lighting_spotlight::AtFixed_0.050000_0.250000_0.000000" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AtFixed_0.050000_0.250000_0.000000.png" alt="Golden image for Lighting_spotlight::AtFixed_0.050000_0.250000_0.000000" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="AtFixed_0.500000_0.000000_0.000000">AtFixed_0.500000_0.000000_0.000000</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">909.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/AtFixed_0.500000_0.000000_0.000000-diff.png" alt="Diff result for Lighting_spotlight::AtFixed_0.500000_0.000000_0.000000" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AtFixed_0.500000_0.000000_0.000000.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AtFixed_0.500000_0.000000_0.000000.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AtFixed_0.500000_0.000000_0.000000.png" alt="Source image for Lighting_spotlight::AtFixed_0.500000_0.000000_0.000000" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AtFixed_0.500000_0.000000_0.000000.png" alt="Golden image for Lighting_spotlight::AtFixed_0.500000_0.000000_0.000000" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="AtFixed_1.000000_0.000000_0.000000">AtFixed_1.000000_0.000000_0.000000</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">690.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/AtFixed_1.000000_0.000000_0.000000-diff.png" alt="Diff result for Lighting_spotlight::AtFixed_1.000000_0.000000_0.000000" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AtFixed_1.000000_0.000000_0.000000.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AtFixed_1.000000_0.000000_0.000000.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AtFixed_1.000000_0.000000_0.000000.png" alt="Source image for Lighting_spotlight::AtFixed_1.000000_0.000000_0.000000" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AtFixed_1.000000_0.000000_0.000000.png" alt="Golden image for Lighting_spotlight::AtFixed_1.000000_0.000000_0.000000" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="AtFixed_10.000000_0.000000_0.000000">AtFixed_10.000000_0.000000_0.000000</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">1038.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/AtFixed_10.000000_0.000000_0.000000-diff.png" alt="Diff result for Lighting_spotlight::AtFixed_10.000000_0.000000_0.000000" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AtFixed_10.000000_0.000000_0.000000.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AtFixed_10.000000_0.000000_0.000000.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AtFixed_10.000000_0.000000_0.000000.png" alt="Source image for Lighting_spotlight::AtFixed_10.000000_0.000000_0.000000" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AtFixed_10.000000_0.000000_0.000000.png" alt="Golden image for Lighting_spotlight::AtFixed_10.000000_0.000000_0.000000" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="AtFixed_2.000000_0.000000_0.000000">AtFixed_2.000000_0.000000_0.000000</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">742.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/AtFixed_2.000000_0.000000_0.000000-diff.png" alt="Diff result for Lighting_spotlight::AtFixed_2.000000_0.000000_0.000000" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AtFixed_2.000000_0.000000_0.000000.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AtFixed_2.000000_0.000000_0.000000.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AtFixed_2.000000_0.000000_0.000000.png" alt="Source image for Lighting_spotlight::AtFixed_2.000000_0.000000_0.000000" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AtFixed_2.000000_0.000000_0.000000.png" alt="Golden image for Lighting_spotlight::AtFixed_2.000000_0.000000_0.000000" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="AttenSpotEdge_C0">AttenSpotEdge_C0</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">19904.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Four horizontal strips, each a plane at z = 0 tessellated into 800 sub-pixel cells, are each lit by their own spotlight placed 7 units in front of the strip&#39;s center, pointing into the screen (penumbra 30 degrees, umbra 10 degrees), with NV097_SET_LIGHT_LOCAL_ATTENUATION {0, 0, 0}. The strips differ only in the raw falloff coefficients: {0, 1, 0} and the values D3D generates for falloff 0.5, 1.0 and 2.0 (labeled). The light diffuse color is {1/256, 1, 0}; ambient, specular and scene ambient are 0. Every lit pixel is saturated yellow: red and green are equal everywhere, including at the edges. The {0, 1, 0}, D3D 0.5 and D3D 1.0 strips are lit out to the edge of the outer cone and are black beyond it. The D3D 2.0 strip is narrower: it is black where the normalized cone factor is at or below 0.17 (the negation of its first falloff coefficient). There is no gradient at any edge.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/AttenSpotEdge_C0-diff.png" alt="Diff result for Lighting_spotlight::AttenSpotEdge_C0" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AttenSpotEdge_C0.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AttenSpotEdge_C0.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AttenSpotEdge_C0.png" alt="Source image for Lighting_spotlight::AttenSpotEdge_C0" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AttenSpotEdge_C0.png" alt="Golden image for Lighting_spotlight::AttenSpotEdge_C0" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="AttenSpotScale_Finite">AttenSpotScale_Finite</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">1584.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Strips laid out as in AttenSpotEdge_C0, each vertically centered on its label, with light diffuse color {1, 1, 1}. Each strip labeled k uses NV097_SET_LIGHT_LOCAL_ATTENUATION {2^-k, 0, 0} and falloff coefficients {0, 0, 2^k}, so the spot factor is the normalized cone factor (0 at the outer cone, 1 at the inner cone) divided by 2^k and the attenuation is 2^k. The k=0, 24, 64 and 120 strips are pixel-identical: a smooth ramp from black at the outer cone to white inside the inner cone. The k=126 strip is entirely black, including inside the inner cone.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/AttenSpotScale_Finite-diff.png" alt="Diff result for Lighting_spotlight::AttenSpotScale_Finite" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AttenSpotScale_Finite.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AttenSpotScale_Finite.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AttenSpotScale_Finite.png" alt="Source image for Lighting_spotlight::AttenSpotScale_Finite" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AttenSpotScale_Finite.png" alt="Golden image for Lighting_spotlight::AttenSpotScale_Finite" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="AttenSpotScale_Inf">AttenSpotScale_Inf</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">160.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As AttenSpotScale_Finite, but every strip uses NV097_SET_LIGHT_LOCAL_ATTENUATION {0, 0, 0}, with falloff coefficients {0, 0, 2^k}. Every strip (k=0, 104, 110, 116 and 122) is saturated white out to the edge of the outer cone, with no gradient, and is black beyond it. All five strips have the same width. </p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/AttenSpotScale_Inf-diff.png" alt="Diff result for Lighting_spotlight::AttenSpotScale_Inf" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AttenSpotScale_Inf.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AttenSpotScale_Inf.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/AttenSpotScale_Inf.png" alt="Source image for Lighting_spotlight::AttenSpotScale_Inf" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/AttenSpotScale_Inf.png" alt="Golden image for Lighting_spotlight::AttenSpotScale_Inf" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="FoFixed_-0.000244_0.500122_0.499634">FoFixed_-0.000244_0.500122_0.499634</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">443.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/FoFixed_-0.000244_0.500122_0.499634-diff.png" alt="Diff result for Lighting_spotlight::FoFixed_-0.000244_0.500122_0.499634" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_-0.000244_0.500122_0.499634.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_-0.000244_0.500122_0.499634.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_-0.000244_0.500122_0.499634.png" alt="Source image for Lighting_spotlight::FoFixed_-0.000244_0.500122_0.499634" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_-0.000244_0.500122_0.499634.png" alt="Golden image for Lighting_spotlight::FoFixed_-0.000244_0.500122_0.499634" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="FoFixed_-0.170208_-0.855843_1.685635">FoFixed_-0.170208_-0.855843_1.685635</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">690.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/FoFixed_-0.170208_-0.855843_1.685635-diff.png" alt="Diff result for Lighting_spotlight::FoFixed_-0.170208_-0.855843_1.685635" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_-0.170208_-0.855843_1.685635.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_-0.170208_-0.855843_1.685635.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_-0.170208_-0.855843_1.685635.png" alt="Source image for Lighting_spotlight::FoFixed_-0.170208_-0.855843_1.685635" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_-0.170208_-0.855843_1.685635.png" alt="Golden image for Lighting_spotlight::FoFixed_-0.170208_-0.855843_1.685635" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="FoFixed_-0.706496_-2.507095_2.800600">FoFixed_-0.706496_-2.507095_2.800600</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">1290.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/FoFixed_-0.706496_-2.507095_2.800600-diff.png" alt="Diff result for Lighting_spotlight::FoFixed_-0.706496_-2.507095_2.800600" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_-0.706496_-2.507095_2.800600.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_-0.706496_-2.507095_2.800600.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_-0.706496_-2.507095_2.800600.png" alt="Source image for Lighting_spotlight::FoFixed_-0.706496_-2.507095_2.800600" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_-0.706496_-2.507095_2.800600.png" alt="Golden image for Lighting_spotlight::FoFixed_-0.706496_-2.507095_2.800600" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="FoFixed_-0.932112_-3.097628_3.165516">FoFixed_-0.932112_-3.097628_3.165516</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">1544.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/FoFixed_-0.932112_-3.097628_3.165516-diff.png" alt="Diff result for Lighting_spotlight::FoFixed_-0.932112_-3.097628_3.165516" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_-0.932112_-3.097628_3.165516.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_-0.932112_-3.097628_3.165516.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_-0.932112_-3.097628_3.165516.png" alt="Source image for Lighting_spotlight::FoFixed_-0.932112_-3.097628_3.165516" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_-0.932112_-3.097628_3.165516.png" alt="Golden image for Lighting_spotlight::FoFixed_-0.932112_-3.097628_3.165516" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="FoFixed_-0.986137_-3.165117_3.178980">FoFixed_-0.986137_-3.165117_3.178980</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">1609.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/FoFixed_-0.986137_-3.165117_3.178980-diff.png" alt="Diff result for Lighting_spotlight::FoFixed_-0.986137_-3.165117_3.178980" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_-0.986137_-3.165117_3.178980.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_-0.986137_-3.165117_3.178980.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_-0.986137_-3.165117_3.178980.png" alt="Source image for Lighting_spotlight::FoFixed_-0.986137_-3.165117_3.178980" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_-0.986137_-3.165117_3.178980.png" alt="Golden image for Lighting_spotlight::FoFixed_-0.986137_-3.165117_3.178980" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="FoFixed_-0.993286_-2.953324_2.960038">FoFixed_-0.993286_-2.953324_2.960038</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">1613.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/FoFixed_-0.993286_-2.953324_2.960038-diff.png" alt="Diff result for Lighting_spotlight::FoFixed_-0.993286_-2.953324_2.960038" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_-0.993286_-2.953324_2.960038.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_-0.993286_-2.953324_2.960038.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_-0.993286_-2.953324_2.960038.png" alt="Source image for Lighting_spotlight::FoFixed_-0.993286_-2.953324_2.960038" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_-0.993286_-2.953324_2.960038.png" alt="Golden image for Lighting_spotlight::FoFixed_-0.993286_-2.953324_2.960038" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="FoFixed_-0.996561_-3.084043_3.087482">FoFixed_-0.996561_-3.084043_3.087482</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">1613.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/FoFixed_-0.996561_-3.084043_3.087482-diff.png" alt="Diff result for Lighting_spotlight::FoFixed_-0.996561_-3.084043_3.087482" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_-0.996561_-3.084043_3.087482.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_-0.996561_-3.084043_3.087482.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_-0.996561_-3.084043_3.087482.png" alt="Source image for Lighting_spotlight::FoFixed_-0.996561_-3.084043_3.087482" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_-0.996561_-3.084043_3.087482.png" alt="Golden image for Lighting_spotlight::FoFixed_-0.996561_-3.084043_3.087482" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="FoFixed_0.000000_-0.494592_1.494592">FoFixed_0.000000_-0.494592_1.494592</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">495.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/FoFixed_0.000000_-0.494592_1.494592-diff.png" alt="Diff result for Lighting_spotlight::FoFixed_0.000000_-0.494592_1.494592" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_0.000000_-0.494592_1.494592.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_0.000000_-0.494592_1.494592.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_0.000000_-0.494592_1.494592.png" alt="Source image for Lighting_spotlight::FoFixed_0.000000_-0.494592_1.494592" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_0.000000_-0.494592_1.494592.png" alt="Golden image for Lighting_spotlight::FoFixed_0.000000_-0.494592_1.494592" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="FoFixed_0.000000_0.000000_0.000000">FoFixed_0.000000_0.000000_0.000000</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">75113.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/FoFixed_0.000000_0.000000_0.000000-diff.png" alt="Diff result for Lighting_spotlight::FoFixed_0.000000_0.000000_0.000000" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_0.000000_0.000000_0.000000.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_0.000000_0.000000_0.000000.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_0.000000_0.000000_0.000000.png" alt="Source image for Lighting_spotlight::FoFixed_0.000000_0.000000_0.000000" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_0.000000_0.000000_0.000000.png" alt="Golden image for Lighting_spotlight::FoFixed_0.000000_0.000000_0.000000" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="FoFixed_0.000000_1.000000_0.000000">FoFixed_0.000000_1.000000_0.000000</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">331.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/FoFixed_0.000000_1.000000_0.000000-diff.png" alt="Diff result for Lighting_spotlight::FoFixed_0.000000_1.000000_0.000000" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_0.000000_1.000000_0.000000.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_0.000000_1.000000_0.000000.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/FoFixed_0.000000_1.000000_0.000000.png" alt="Source image for Lighting_spotlight::FoFixed_0.000000_1.000000_0.000000" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/FoFixed_0.000000_1.000000_0.000000.png" alt="Golden image for Lighting_spotlight::FoFixed_0.000000_1.000000_0.000000" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="PTFixed_10.000000_25.000000">PTFixed_10.000000_25.000000</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">365.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/PTFixed_10.000000_25.000000-diff.png" alt="Diff result for Lighting_spotlight::PTFixed_10.000000_25.000000" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/PTFixed_10.000000_25.000000.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/PTFixed_10.000000_25.000000.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/PTFixed_10.000000_25.000000.png" alt="Source image for Lighting_spotlight::PTFixed_10.000000_25.000000" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/PTFixed_10.000000_25.000000.png" alt="Golden image for Lighting_spotlight::PTFixed_10.000000_25.000000" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="PTFixed_25.000000_0.000000">PTFixed_25.000000_0.000000</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">1078.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/PTFixed_25.000000_0.000000-diff.png" alt="Diff result for Lighting_spotlight::PTFixed_25.000000_0.000000" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/PTFixed_25.000000_0.000000.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/PTFixed_25.000000_0.000000.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/PTFixed_25.000000_0.000000.png" alt="Source image for Lighting_spotlight::PTFixed_25.000000_0.000000" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/PTFixed_25.000000_0.000000.png" alt="Golden image for Lighting_spotlight::PTFixed_25.000000_0.000000" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="PTFixed_25.000000_5.000000">PTFixed_25.000000_5.000000</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">1071.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Lighting_spotlight/PTFixed_25.000000_5.000000-diff.png" alt="Diff result for Lighting_spotlight::PTFixed_25.000000_5.000000" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/PTFixed_25.000000_5.000000.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/PTFixed_25.000000_5.000000.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Lighting_spotlight/PTFixed_25.000000_5.000000.png" alt="Source image for Lighting_spotlight::PTFixed_25.000000_5.000000" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_spotlight/PTFixed_25.000000_5.000000.png" alt="Golden image for Lighting_spotlight::PTFixed_25.000000_5.000000" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div></div>
+
+    <script src="../../../../script.js"></script>
+</body>
+</html>

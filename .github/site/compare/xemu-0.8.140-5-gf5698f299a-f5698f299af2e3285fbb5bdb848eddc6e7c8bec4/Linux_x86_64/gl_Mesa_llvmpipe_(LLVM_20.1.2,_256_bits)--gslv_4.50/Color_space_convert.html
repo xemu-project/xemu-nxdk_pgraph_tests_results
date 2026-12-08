@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Color_space_convert : xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4:Linux_x86_64:gl_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits):gslv_4.50 vs Xbox_Hardware</title>
+    <link rel="stylesheet" href="../../../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    
+      <a href="../../../../results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits)--gslv_4.50/index.html#Xbox_Hardware"><img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Arrow_chevron_up_in_sharp_solid_style.svg" width="32" alt="Navigate up one level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Color_space_convert : xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4:Linux_x86_64:gl_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits):gslv_4.50 vs Xbox_Hardware</h1>
+
+<div class="label-value-grid">
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests handling of NV097_SET_CONTROL0_COLOR_SPACE_CONVERT (bits 31:28) and raw YUV 4:2:2 texture sampling.</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/color_space_convert_tests.h#L14">src/tests/color_space_convert_tests.h</a></div>
+    <div class="label">Golden results</div>
+    <div class="value"><a href="https://abaire.github.io/nxdk_pgraph_tests_golden_results/results/Color_space_convert/index.html">https://abaire.github.io/nxdk_pgraph_tests_golden_results/results/Color_space_convert/index.html</a></div>
+</div>
+
+
+
+    <h3 id="BreakdownCombiner_UYVY">BreakdownCombiner_UYVY</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">97380.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Reproduces the Breakdown FMV combiner chain on a linear UYVY 8-swatch texture with COLOR_SPACE_CONVERT enabled: scales Cb by 0.80 and Cr by 0.647 around 0.5 (top row) and by 0.00 to desaturate (bottom row). Neutral swatches remain untinted and the bottom row renders pure grayscale.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_space_convert/BreakdownCombiner_UYVY-diff.png" alt="Diff result for Color_space_convert::BreakdownCombiner_UYVY" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/BreakdownCombiner_UYVY.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/BreakdownCombiner_UYVY.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/BreakdownCombiner_UYVY.png" alt="Source image for Color_space_convert::BreakdownCombiner_UYVY" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/BreakdownCombiner_UYVY.png" alt="Golden image for Color_space_convert::BreakdownCombiner_UYVY" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="BreakdownCombiner_YUY2">BreakdownCombiner_YUY2</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">97380.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Reproduces the Breakdown FMV combiner chain on a linear YUY2 8-swatch texture with COLOR_SPACE_CONVERT enabled: scales Cb by 0.80 and Cr by 0.647 around 0.5 (top row) and by 0.00 to desaturate (bottom row). Neutral swatches (Blk, Wht, Gry, Y0) remain untinted gray/black/white and the bottom row renders pure grayscale.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_space_convert/BreakdownCombiner_YUY2-diff.png" alt="Diff result for Color_space_convert::BreakdownCombiner_YUY2" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/BreakdownCombiner_YUY2.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/BreakdownCombiner_YUY2.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/BreakdownCombiner_YUY2.png" alt="Source image for Color_space_convert::BreakdownCombiner_YUY2" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/BreakdownCombiner_YUY2.png" alt="Golden image for Color_space_convert::BreakdownCombiner_YUY2" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="Diffuse_OffVsOn">Diffuse_OffVsOn</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">46200.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Draws 8 untextured swatches of raw (Y, Cb, Cr) values via vertex diffuse with COLOR_SPACE_CONVERT disabled (top row) and enabled as CRYCB_TO_RGB (bottom row). Top row displays raw (R=Y, G=Cb, B=Cr); bottom row converts them to BT.601 studio-swing RGB (studio black/white, primaries, sub-black clamp, and super-white chroma extremes).</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_space_convert/Diffuse_OffVsOn-diff.png" alt="Diff result for Color_space_convert::Diffuse_OffVsOn" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/Diffuse_OffVsOn.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/Diffuse_OffVsOn.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/Diffuse_OffVsOn.png" alt="Source image for Color_space_convert::Diffuse_OffVsOn" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/Diffuse_OffVsOn.png" alt="Golden image for Color_space_convert::Diffuse_OffVsOn" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="FullRangeCrYCb">FullRangeCrYCb</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">90200.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Draws 8 swatches comparing CRYCB_TO_RGB (mode 1, studio swing) and FULL_RANGE_CRYCB_TO_RGB (mode 2, full-range BT.601 with unsigned chroma centered at 128). Top row: mode 1 on studio swatches. Middle row: mode 2 on studio swatches (Blk=(16,16,16), Wht=(235,235,235)). Bottom row: mode 2 on full-range swatches, producing (0,0,0) black, (255,255,255) white, (128,128,128) gray, and full primaries. </p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_space_convert/FullRangeCrYCb-diff.png" alt="Diff result for Color_space_convert::FullRangeCrYCb" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/FullRangeCrYCb.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/FullRangeCrYCb.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/FullRangeCrYCb.png" alt="Source image for Color_space_convert::FullRangeCrYCb" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/FullRangeCrYCb.png" alt="Golden image for Color_space_convert::FullRangeCrYCb" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="PipelineOrder_FogBlendAlpha">PipelineOrder_FogBlendAlpha</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">29850.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Tests pipeline stage ordering relative to COLOR_SPACE_CONVERT: Top band: fog blends studio white diffuse toward studio black fog color (f=0, 0.5, 1) with CSC=0 and CSC=1, producing (0, 0, 0), (126, 127, 126), and (254, 255, 254) when CSC=1 (conversion occurs after fog). Middle band: 50% alpha-blended YCbCr red over an opaque blue (0, 0, 255) backdrop with CSC=0 and CSC=1, producing purple (127, 1, 127) over blue when CSC=1 (conversion occurs before framebuffer blending). Bottom band: alpha test &gt; 0x80 with CSC=1 on alpha 0x40, 0x80, 0xC0, discarding the first two and keeping 0xC0 (confirming alpha is preserved unmodified through CSC).</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_space_convert/PipelineOrder_FogBlendAlpha-diff.png" alt="Diff result for Color_space_convert::PipelineOrder_FogBlendAlpha" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/PipelineOrder_FogBlendAlpha.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/PipelineOrder_FogBlendAlpha.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/PipelineOrder_FogBlendAlpha.png" alt="Source image for Color_space_convert::PipelineOrder_FogBlendAlpha" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/PipelineOrder_FogBlendAlpha.png" alt="Golden image for Color_space_convert::PipelineOrder_FogBlendAlpha" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="Stage1_YUV_WithStage0_RGB">Stage1_YUV_WithStage0_RGB</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">50360.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Binds an A8R8G8B8 swizzled texture on stage 0 and a linear YUY2 texture on stage 1 (both encoding the same 8 raw Y, Cb, Cr swatches), testing each stage individually with COLOR_SPACE_CONVERT disabled (left) and enabled (right). Both stages produce identical raw output when CSC=0 and identical RGB output when CSC=1.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_space_convert/Stage1_YUV_WithStage0_RGB-diff.png" alt="Diff result for Color_space_convert::Stage1_YUV_WithStage0_RGB" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/Stage1_YUV_WithStage0_RGB.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/Stage1_YUV_WithStage0_RGB.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/Stage1_YUV_WithStage0_RGB.png" alt="Source image for Color_space_convert::Stage1_YUV_WithStage0_RGB" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/Stage1_YUV_WithStage0_RGB.png" alt="Golden image for Color_space_convert::Stage1_YUV_WithStage0_RGB" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="UYVY_OffVsOn">UYVY_OffVsOn</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">58400.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Samples a linear UYVY (LC_IMAGE_YB8CR8YA8CB8) 8-swatch texture through a passthrough combiner with COLOR_SPACE_CONVERT disabled (top row) and enabled (bottom row). Top row displays raw (R=Y, G=Cb, B=Cr), confirming UYVY texels are not converted on fetch; bottom row converts them to RGB.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_space_convert/UYVY_OffVsOn-diff.png" alt="Diff result for Color_space_convert::UYVY_OffVsOn" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/UYVY_OffVsOn.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/UYVY_OffVsOn.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/UYVY_OffVsOn.png" alt="Source image for Color_space_convert::UYVY_OffVsOn" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/UYVY_OffVsOn.png" alt="Golden image for Color_space_convert::UYVY_OffVsOn" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="YUV_MacropixelLuma">YUV_MacropixelLuma</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">27632.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Samples 4 texels (2 macropixels, u = 62..66) with distinct even/odd luma (Y0 != Y1) in both linear YUY2 (top row) and linear UYVY (bottom row) under nearest (left) and tent (right) filtering with COLOR_SPACE_CONVERT enabled. The left macropixel holds neutral chroma (Cb=128, Cr=128) with Y0=235 and Y1=16; the right macropixel holds blue chroma (Cb=240, Cr=110) with Y0=41 and Y1=200. Both formats produce identical output: nearest shows four vertical bands (254, 255, 254), (0, 0, 0), (0, 3, 253), and (183, 188, 255), confirming YA8/YB8 ordering; tent ramps smoothly across intra-macropixel luma ((125, 126, 125) at u=63, (93, 98, 255) at u=65) and cross-macropixel chroma ((0, 1, 128) at u=64).</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_space_convert/YUV_MacropixelLuma-diff.png" alt="Diff result for Color_space_convert::YUV_MacropixelLuma" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/YUV_MacropixelLuma.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/YUV_MacropixelLuma.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/YUV_MacropixelLuma.png" alt="Source image for Color_space_convert::YUV_MacropixelLuma" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/YUV_MacropixelLuma.png" alt="Golden image for Color_space_convert::YUV_MacropixelLuma" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="YUY2_FilterPreConvert">YUY2_FilterPreConvert</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">72446.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Bilinearly filters across a sharp step in a linear YUY2 texture from (255, 128, 255) to (16, 128, 128) with COLOR_SPACE_CONVERT disabled (top row) and enabled (bottom row). At the midpoint, YCbCr filtering yields (136, 128, 192), which converts to saturated red-pink (241, 88, 139).</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_space_convert/YUY2_FilterPreConvert-diff.png" alt="Diff result for Color_space_convert::YUY2_FilterPreConvert" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/YUY2_FilterPreConvert.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/YUY2_FilterPreConvert.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/YUY2_FilterPreConvert.png" alt="Source image for Color_space_convert::YUY2_FilterPreConvert" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/YUY2_FilterPreConvert.png" alt="Golden image for Color_space_convert::YUY2_FilterPreConvert" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="YUY2_OffVsOn">YUY2_OffVsOn</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">58400.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Samples a linear YUY2 (LC_IMAGE_CR8YB8CB8YA8) 8-swatch texture through a passthrough combiner with COLOR_SPACE_CONVERT disabled (top row) and enabled (bottom row). Top row displays raw (R=Y, G=Cb, B=Cr), confirming YUV texels are not converted on fetch; bottom row converts them to RGB.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_space_convert/YUY2_OffVsOn-diff.png" alt="Diff result for Color_space_convert::YUY2_OffVsOn" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/YUY2_OffVsOn.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/YUY2_OffVsOn.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-5-gf5698f299a-f5698f299af2e3285fbb5bdb848eddc6e7c8bec4/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_space_convert/YUY2_OffVsOn.png" alt="Source image for Color_space_convert::YUY2_OffVsOn" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/YUY2_OffVsOn.png" alt="Golden image for Color_space_convert::YUY2_OffVsOn" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div></div>
+
+    <script src="../../../../script.js"></script>
+</body>
+</html>
