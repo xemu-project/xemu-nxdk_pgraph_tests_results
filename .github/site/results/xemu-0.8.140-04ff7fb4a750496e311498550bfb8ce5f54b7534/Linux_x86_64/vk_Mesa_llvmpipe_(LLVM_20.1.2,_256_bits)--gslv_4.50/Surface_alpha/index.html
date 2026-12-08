@@ -155,6 +155,33 @@
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_alpha/Backbuffer_X_ZRGB8.png" alt="Test result for Surface_alpha::Backbuffer_X_ZRGB8" class="inline-image">
 </div>
     
+<h2 id="DepthStencil_ARGB8">DepthStencil_ARGB8</h2>
+        <div class="test-case-description">
+        <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_A8R8G8B8 surface with the pixel word 0x5A203040 and its own Z24S8 zeta surface with 0xFFFFFF00 (depth maximum, stencil 0). Stencil test ALWAYS with ZPASS INCR and write mask 0xFF is enabled. A red quad with alpha 0x80 is drawn at depth 0 over each 64x64 quarter. From left to right: depth test LESS with depth writes and logic ops disabled; depth test LESS with depth writes and logic op XOR; depth test disabled and logic ops disabled; depth test disabled and logic op XOR. After the GPU is idle, the CPU reads the color and zeta words at the center of each quarter and prints them in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the color words are 0x80FF0000, 0xDADF3040, 0x80FF0000 and 0xDADF3040, and the zeta words are 0xDC87FC01 where the depth test is enabled and 0xFFFFFF01 where it is not. The stencil is incremented exactly once in every quarter.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_alpha/DepthStencil_ARGB8.png" alt="Test result for Surface_alpha::DepthStencil_ARGB8" class="inline-image">
+</div>
+    
+<h2 id="DepthStencil_X_ORGB8">DepthStencil_X_ORGB8</h2>
+        <div class="test-case-description">
+        <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_O8R8G8B8 surface with the pixel word 0x5A203040 and its own Z24S8 zeta surface with 0xFFFFFF00 (depth maximum, stencil 0). Stencil test ALWAYS with ZPASS INCR and write mask 0xFF is enabled. A red quad with alpha 0x80 is drawn at depth 0 over each 64x64 quarter. From left to right: depth test LESS with depth writes and logic ops disabled; depth test LESS with depth writes and logic op XOR; depth test disabled and logic ops disabled; depth test disabled and logic op XOR. After the GPU is idle, the CPU reads the color and zeta words at the center of each quarter and prints them in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the color words are 0xFFFF0000, 0xFFDF3040, 0xFFFF0000 and 0xFFDF3040: the RGB bytes follow the logic op and the top byte is 0xFF in every quarter. The zeta words are 0xDC87FC01 where the depth test is enabled and 0xFFFFFF01 where it is not. The stencil is incremented exactly once in every quarter.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_alpha/DepthStencil_X_ORGB8.png" alt="Test result for Surface_alpha::DepthStencil_X_ORGB8" class="inline-image">
+</div>
+    
+<h2 id="DepthStencil_X_ZRGB8">DepthStencil_X_ZRGB8</h2>
+        <div class="test-case-description">
+        <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_Z8R8G8B8 surface with the pixel word 0x5A203040 and its own Z24S8 zeta surface with 0xFFFFFF00 (depth maximum, stencil 0). Stencil test ALWAYS with ZPASS INCR and write mask 0xFF is enabled. A red quad with alpha 0x80 is drawn at depth 0 over each 64x64 quarter. From left to right: depth test LESS with depth writes and logic ops disabled; depth test LESS with depth writes and logic op XOR; depth test disabled and logic ops disabled; depth test disabled and logic op XOR. After the GPU is idle, the CPU reads the color and zeta words at the center of each quarter and prints them in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the color words are 0x00FF0000, 0x00DF3040, 0x00FF0000 and 0x00DF3040: the RGB bytes follow the logic op and the top byte is 0x00 in every quarter. The zeta words are 0xDC87FC01 where the depth test is enabled and 0xFFFFFF01 where it is not. The stencil is incremented exactly once in every quarter.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_alpha/DepthStencil_X_ZRGB8.png" alt="Test result for Surface_alpha::DepthStencil_X_ZRGB8" class="inline-image">
+</div>
+    
 <h2 id="DstAlphaAsDst_ARGB8">DstAlphaAsDst_ARGB8</h2>
         <div class="test-case-description">
         <p>Renders four 128x128 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_A8R8G8B8 surface. Each cell is first filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed above it. An opaque white quad is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor DST_ALPHA, so each cell&#39;s color is the background RGB multiplied by the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, the cells are 0x000000, 0x404000, 0x808000 and 0xFFFF00.</p>
@@ -297,6 +324,51 @@
     
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_alpha/LogicOp_XA_Z1A7RGB8.png" alt="Test result for Surface_alpha::LogicOp_XA_Z1A7RGB8" class="inline-image">
+</div>
+    
+<h2 id="PartialClear_ARGB8">PartialClear_ARGB8</h2>
+        <div class="test-case-description">
+        <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_A8R8G8B8 surface with the pixel word 0x5A203040. The color clear value is set to 0x80FF8040 and each 64x64 quarter is cleared with NV097_CLEAR_SURFACE using, from left to right, the channel masks R|G|B, R, A and R|G|B|A. After the GPU is idle, the CPU reads the stored word at the center of each quarter and prints it in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the words are RGB 0x5AFF8040, R 0x5AFF3040, A 0x80203040 and RGBA 0x80FF8040. Each mask changes exactly the channels it names.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_alpha/PartialClear_ARGB8.png" alt="Test result for Surface_alpha::PartialClear_ARGB8" class="inline-image">
+</div>
+    
+<h2 id="PartialClear_X_ORGB8">PartialClear_X_ORGB8</h2>
+        <div class="test-case-description">
+        <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_O8R8G8B8 surface with the pixel word 0x5A203040. The color clear value is set to 0x40FF8040 and each 64x64 quarter is cleared with NV097_CLEAR_SURFACE using, from left to right, the channel masks R|G|B, R, A and R|G|B|A. After the GPU is idle, the CPU reads the stored word at the center of each quarter and prints it in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the words are RGB 0x5AFF8040, R 0x5AFF3040, A 0xFF203040 and RGBA 0xFFFF8040. The masks that include A set the top byte to 0xFF regardless of the clear value. Without A the top byte keeps the CPU-written 0x5A.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_alpha/PartialClear_X_ORGB8.png" alt="Test result for Surface_alpha::PartialClear_X_ORGB8" class="inline-image">
+</div>
+    
+<h2 id="PartialClear_X_ZRGB8">PartialClear_X_ZRGB8</h2>
+        <div class="test-case-description">
+        <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_Z8R8G8B8 surface with the pixel word 0x5A203040. The color clear value is set to 0x80FF8040 and each 64x64 quarter is cleared with NV097_CLEAR_SURFACE using, from left to right, the channel masks R|G|B, R, A and R|G|B|A. After the GPU is idle, the CPU reads the stored word at the center of each quarter and prints it in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the words are RGB 0x5AFF8040, R 0x5AFF3040, A 0x00203040 and RGBA 0x00FF8040. The masks that include A set the top byte to 0x00 regardless of the clear value. Without A the top byte keeps the CPU-written 0x5A.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_alpha/PartialClear_X_ZRGB8.png" alt="Test result for Surface_alpha::PartialClear_X_ZRGB8" class="inline-image">
+</div>
+    
+<h2 id="PartialClear_XA_O1A7RGB8">PartialClear_XA_O1A7RGB8</h2>
+        <div class="test-case-description">
+        <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_X1A7R8G8B8_O1A7R8G8B8 surface with the pixel word 0x5A203040. The color clear value is set to 0x40FF8040 and each 64x64 quarter is cleared with NV097_CLEAR_SURFACE using, from left to right, the channel masks R|G|B, R, A and R|G|B|A. After the GPU is idle, the CPU reads the stored word at the center of each quarter and prints it in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the words are RGB 0x5AFF8040, R 0x5AFF3040, A 0xC0203040 and RGBA 0xC0FF8040. The X bit is set only by the masks that include A, which also store the A7 bits of the clear value. Without A the top byte keeps the CPU-written 0x5A.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_alpha/PartialClear_XA_O1A7RGB8.png" alt="Test result for Surface_alpha::PartialClear_XA_O1A7RGB8" class="inline-image">
+</div>
+    
+<h2 id="PartialClear_XA_Z1A7RGB8">PartialClear_XA_Z1A7RGB8</h2>
+        <div class="test-case-description">
+        <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_X1A7R8G8B8_Z1A7R8G8B8 surface with the pixel word 0xDA203040. The color clear value is set to 0xC0FF8040 and each 64x64 quarter is cleared with NV097_CLEAR_SURFACE using, from left to right, the channel masks R|G|B, R, A and R|G|B|A. After the GPU is idle, the CPU reads the stored word at the center of each quarter and prints it in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the words are RGB 0xDAFF8040, R 0xDAFF3040, A 0x40203040 and RGBA 0x40FF8040. The X bit is cleared only by the masks that include A, which also store the A7 bits of the clear value. Without A the top byte keeps the CPU-written 0xDA.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_alpha/PartialClear_XA_Z1A7RGB8.png" alt="Test result for Surface_alpha::PartialClear_XA_Z1A7RGB8" class="inline-image">
 </div>
     
 <h2 id="Reinterpret">Reinterpret</h2>

@@ -85,6 +85,36 @@
     
 
     </div>
+    <h3 id="ColorWriteIntoKeepStencil">ColorWriteIntoKeepStencil</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">32844.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Identical to ColorWriteIntoStencil, except that the stencil test is enabled while blue is written into S, with func ALWAYS, ref 0x80, func mask 0xFF, write mask 0xFF, and all ops (fail, zfail, zpass) KEEP. The stencil test does not write back the stencil byte, so the color write persists: the right half of S reads 0xFFFFFF40 and is green in C, while the left half reads 0x00000080 and C remains red. Unlike SignedBlendIntoKeepStencil, the color write does not read the destination, separating loss of the written value from a stale destination read.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_zeta_overlap/ColorWriteIntoKeepStencil-diff.png" alt="Diff result for Color_zeta_overlap::ColorWriteIntoKeepStencil" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorWriteIntoKeepStencil.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ColorWriteIntoKeepStencil.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorWriteIntoKeepStencil.png" alt="Source image for Color_zeta_overlap::ColorWriteIntoKeepStencil" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ColorWriteIntoKeepStencil.png" alt="Golden image for Color_zeta_overlap::ColorWriteIntoKeepStencil" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
     <h3 id="ColorWriteIntoStencil">ColorWriteIntoStencil</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>
@@ -141,6 +171,36 @@
         </div>
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ReadOnlyZetaOntoColor.png" alt="Source image for Color_zeta_overlap::ReadOnlyZetaOntoColor" class="image-comparison" data-state="source">
         <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ReadOnlyZetaOntoColor.png" alt="Golden image for Color_zeta_overlap::ReadOnlyZetaOntoColor" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="SignedBlendIntoKeepStencil">SignedBlendIntoKeepStencil</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">32814.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Identical to SignedBlendIntoStencil, except that the stencil test is enabled while the signed sums are written into S, with func ALWAYS, ref 0x80, func mask 0xFF, write mask 0xFF, and all ops (fail, zfail, zpass) KEEP. This mirrors the shadow volume counting pass in Ed, Edd n Eddy: The Mis-Edventures (xemu #1010). The result matches SignedBlendIntoStencil: the stencil test does not write back the stencil byte, so the blended color write persists. The top right of S reads 0xFFFFFF40, the bottom right 0xFFFFFFC0, and the left half 0x00000080. The right half of C is green and the left half remains red. An emulator that treats a stencil test with a nonzero write mask as a zeta write regardless of its ops discards the color write, leaving the right half of S at 0xFFFFFF80 and all of C red. </p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_zeta_overlap/SignedBlendIntoKeepStencil-diff.png" alt="Diff result for Color_zeta_overlap::SignedBlendIntoKeepStencil" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/SignedBlendIntoKeepStencil.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/SignedBlendIntoKeepStencil.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/SignedBlendIntoKeepStencil.png" alt="Source image for Color_zeta_overlap::SignedBlendIntoKeepStencil" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/SignedBlendIntoKeepStencil.png" alt="Golden image for Color_zeta_overlap::SignedBlendIntoKeepStencil" class="image-comparison" data-state="golden" style="display: none;">
     </div>
     
 

@@ -11733,6 +11733,39 @@
         </div>
 
     
+        <h3 id="Color_zeta_overlap_ColorWriteIntoKeepStencil">ColorWriteIntoKeepStencil</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">32844.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Identical to ColorWriteIntoStencil, except that the stencil test is enabled while blue is written into S, with func ALWAYS, ref 0x80, func mask 0xFF, write mask 0xFF, and all ops (fail, zfail, zpass) KEEP. The stencil test does not write back the stencil byte, so the color write persists: the right half of S reads 0xFFFFFF40 and is green in C, while the left half reads 0x00000080 and C remains red. Unlike SignedBlendIntoKeepStencil, the color write does not read the destination, separating loss of the written value from a stale destination read.</p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_zeta_overlap/ColorWriteIntoKeepStencil-diff.png" alt="Diff result for Color_zeta_overlap::ColorWriteIntoKeepStencil" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorWriteIntoKeepStencil.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ColorWriteIntoKeepStencil.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ColorWriteIntoKeepStencil.png" alt="Source image for Color_zeta_overlap::ColorWriteIntoKeepStencil" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ColorWriteIntoKeepStencil.png" alt="Golden image for Color_zeta_overlap::ColorWriteIntoKeepStencil" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
         <h3 id="Color_zeta_overlap_ColorWriteIntoStencil">ColorWriteIntoStencil</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
@@ -11793,6 +11826,39 @@
             </div>
             <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/ReadOnlyZetaOntoColor.png" alt="Source image for Color_zeta_overlap::ReadOnlyZetaOntoColor" class="image-comparison" data-state="source">
             <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/ReadOnlyZetaOntoColor.png" alt="Golden image for Color_zeta_overlap::ReadOnlyZetaOntoColor" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Color_zeta_overlap_SignedBlendIntoKeepStencil">SignedBlendIntoKeepStencil</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">32814.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Identical to SignedBlendIntoStencil, except that the stencil test is enabled while the signed sums are written into S, with func ALWAYS, ref 0x80, func mask 0xFF, write mask 0xFF, and all ops (fail, zfail, zpass) KEEP. This mirrors the shadow volume counting pass in Ed, Edd n Eddy: The Mis-Edventures (xemu #1010). The result matches SignedBlendIntoStencil: the stencil test does not write back the stencil byte, so the blended color write persists. The top right of S reads 0xFFFFFF40, the bottom right 0xFFFFFFC0, and the left half 0x00000080. The right half of C is green and the left half remains red. An emulator that treats a stencil test with a nonzero write mask as a zeta write regardless of its ops discards the color write, leaving the right half of S at 0xFFFFFF80 and all of C red. </p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Color_zeta_overlap/SignedBlendIntoKeepStencil-diff.png" alt="Diff result for Color_zeta_overlap::SignedBlendIntoKeepStencil" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/SignedBlendIntoKeepStencil.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/SignedBlendIntoKeepStencil.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_zeta_overlap/SignedBlendIntoKeepStencil.png" alt="Source image for Color_zeta_overlap::SignedBlendIntoKeepStencil" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_zeta_overlap/SignedBlendIntoKeepStencil.png" alt="Golden image for Color_zeta_overlap::SignedBlendIntoKeepStencil" class="image-comparison" data-state="golden" style="display: none;">
         </div>
         
 
@@ -23023,7 +23089,7 @@
         <h3 id="Image_blit_BlitBeyondWidth">BlitBeyondWidth</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">245975.0</div>
+            <div class="value">244803.0</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Demonstrates the interaction between 0x9F image blit operations and assigned GPU tiles. A blit operation is configured with a target smaller than the source. The target address is set within an active GPU tile such that the blit would extend beyond the end of the tile and a guard value is tested to prove that the blit is clipped to stay within the tile. A similar blit is performed outside of the tile, demonstrating that unprotected blits may overdraw the target region.</p>
@@ -23056,7 +23122,7 @@
         <h3 id="Image_blit_BlitRenderBlit">BlitRenderBlit</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">10167.0</div>
+            <div class="value">inf</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Blits an image into a render surface, then performs a 3d render on top of the surface, then another blit on top of the composited two. Finally does a srccopy to blit the finished composition to the framebuffer. Demonstrates apparent incorrect ordering in various versions of xemu.</p>
@@ -23089,7 +23155,7 @@
         <h3 id="Image_blit_DirtyOverlappedDestSurf">DirtyOverlappedDestSurf</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">13312.0</div>
+            <div class="value">inf</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Performs a 3d render into the backbuffer, then a 2D srccopy that completely overwrites it. Finally performs another 3d render, demonstrating incorrect behavior in various versions of xemu.</p>
@@ -23122,7 +23188,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B44400000">ImgBlt_BLENDAND_XRGB_B44400000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2947.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23150,7 +23216,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B444FFFFF">ImgBlt_BLENDAND_XRGB_B444FFFFF</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2947.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23178,7 +23244,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B66800000">ImgBlt_BLENDAND_XRGB_B66800000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23206,7 +23272,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B7F800000">ImgBlt_BLENDAND_XRGB_B7F800000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23234,7 +23300,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B7FFFFFFF">ImgBlt_BLENDAND_XRGB_B7FFFFFFF</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23262,7 +23328,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B44400000">ImgBlt_BLENDAND_ZRGB_B44400000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2947.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23290,7 +23356,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B444FFFFF">ImgBlt_BLENDAND_ZRGB_B444FFFFF</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">2947.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23318,7 +23384,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B66800000">ImgBlt_BLENDAND_ZRGB_B66800000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23346,7 +23412,7 @@
         <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B7F800000">ImgBlt_BLENDAND_ZRGB_B7F800000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23374,7 +23440,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_0_0_640_480">ImgBlt_Clip_0_0_640_480</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">5632.0</div>
+            <div class="value">inf</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>Demonstrates expected behavior of the contextual clip rectangle (class 0x19) during image blits.</p>
@@ -23407,7 +23473,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_300_200_16_24">ImgBlt_Clip_300_200_16_24</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">14617.0</div></div>
+            <div class="value">13733.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -23435,7 +23501,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_0_0">ImgBlt_Clip_320_240_0_0</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">14681.0</div></div>
+            <div class="value">14117.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -23463,7 +23529,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_0_10">ImgBlt_Clip_320_240_0_10</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">14681.0</div></div>
+            <div class="value">14117.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -23491,7 +23557,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_1_1">ImgBlt_Clip_320_240_1_1</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">14680.0</div></div>
+            <div class="value">14116.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -23519,7 +23585,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_640_480">ImgBlt_Clip_320_240_640_480</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">11386.0</div></div>
+            <div class="value">10822.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -23547,7 +23613,7 @@
         <h3 id="Image_blit_ImgBlt_Clip_320_240_64_40">ImgBlt_Clip_320_240_64_40</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">12299.0</div></div>
+            <div class="value">11735.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -23575,7 +23641,7 @@
         <h3 id="Image_blit_ImgBlt_SRCCOPY_ARGB_B00000000">ImgBlt_SRCCOPY_ARGB_B00000000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23603,7 +23669,7 @@
         <h3 id="Image_blit_ImgBlt_SRCCOPY_XRGB_B00000000">ImgBlt_SRCCOPY_XRGB_B00000000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -23631,7 +23697,7 @@
         <h3 id="Image_blit_ImgBlt_SRCCOPY_ZRGB_B00000000">ImgBlt_SRCCOPY_ZRGB_B00000000</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
+            <div class="value">inf</div></div>
 
         <div class="comparison-image-set">
 
@@ -31447,7 +31513,7 @@
         <h3 id="Shade_model_Fixed_TriStrip_Flat_Last">Fixed_TriStrip_Flat_Last</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">78114.0</div></div>
+            <div class="value">77987.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -34705,6 +34771,34 @@
         </div>
 
     
+        <h3 id="Stencil_Stencil_REPLACE_DT">Stencil_REPLACE_DT</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">40000.0</div></div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Stencil/Stencil_REPLACE_DT-diff.png" alt="Diff result for Stencil::Stencil_REPLACE_DT" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Stencil/Stencil_REPLACE_DT.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Stencil/Stencil_REPLACE_DT.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Stencil/Stencil_REPLACE_DT.png" alt="Source image for Stencil::Stencil_REPLACE_DT" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Stencil/Stencil_REPLACE_DT.png" alt="Golden image for Stencil::Stencil_REPLACE_DT" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
         <h3 id="Stencil_Stencil_REPLACE_ST">Stencil_REPLACE_ST</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
@@ -34764,7 +34858,7 @@
         <h3 id="Stencil_Stencil_ZERO">Stencil_ZERO</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">40000.0</div></div>
+            <div class="value">38796.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -34792,7 +34886,7 @@
         <h3 id="Stencil_Stencil_ZERO_DT">Stencil_ZERO_DT</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">40000.0</div></div>
+            <div class="value">38796.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -35413,6 +35507,105 @@
             </div>
             <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_alpha/Backbuffer_X_ZRGB8.png" alt="Source image for Surface_alpha::Backbuffer_X_ZRGB8" class="image-comparison" data-state="source">
             <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/Backbuffer_X_ZRGB8.png" alt="Golden image for Surface_alpha::Backbuffer_X_ZRGB8" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Surface_alpha_DepthStencil_ARGB8">DepthStencil_ARGB8</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">12722.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_A8R8G8B8 surface with the pixel word 0x5A203040 and its own Z24S8 zeta surface with 0xFFFFFF00 (depth maximum, stencil 0). Stencil test ALWAYS with ZPASS INCR and write mask 0xFF is enabled. A red quad with alpha 0x80 is drawn at depth 0 over each 64x64 quarter. From left to right: depth test LESS with depth writes and logic ops disabled; depth test LESS with depth writes and logic op XOR; depth test disabled and logic ops disabled; depth test disabled and logic op XOR. After the GPU is idle, the CPU reads the color and zeta words at the center of each quarter and prints them in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the color words are 0x80FF0000, 0xDADF3040, 0x80FF0000 and 0xDADF3040, and the zeta words are 0xDC87FC01 where the depth test is enabled and 0xFFFFFF01 where it is not. The stencil is incremented exactly once in every quarter.</p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Surface_alpha/DepthStencil_ARGB8-diff.png" alt="Diff result for Surface_alpha::DepthStencil_ARGB8" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_alpha/DepthStencil_ARGB8.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/DepthStencil_ARGB8.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_alpha/DepthStencil_ARGB8.png" alt="Source image for Surface_alpha::DepthStencil_ARGB8" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/DepthStencil_ARGB8.png" alt="Golden image for Surface_alpha::DepthStencil_ARGB8" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Surface_alpha_DepthStencil_X_ORGB8">DepthStencil_X_ORGB8</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">21214.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_O8R8G8B8 surface with the pixel word 0x5A203040 and its own Z24S8 zeta surface with 0xFFFFFF00 (depth maximum, stencil 0). Stencil test ALWAYS with ZPASS INCR and write mask 0xFF is enabled. A red quad with alpha 0x80 is drawn at depth 0 over each 64x64 quarter. From left to right: depth test LESS with depth writes and logic ops disabled; depth test LESS with depth writes and logic op XOR; depth test disabled and logic ops disabled; depth test disabled and logic op XOR. After the GPU is idle, the CPU reads the color and zeta words at the center of each quarter and prints them in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the color words are 0xFFFF0000, 0xFFDF3040, 0xFFFF0000 and 0xFFDF3040: the RGB bytes follow the logic op and the top byte is 0xFF in every quarter. The zeta words are 0xDC87FC01 where the depth test is enabled and 0xFFFFFF01 where it is not. The stencil is incremented exactly once in every quarter.</p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Surface_alpha/DepthStencil_X_ORGB8-diff.png" alt="Diff result for Surface_alpha::DepthStencil_X_ORGB8" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_alpha/DepthStencil_X_ORGB8.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/DepthStencil_X_ORGB8.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_alpha/DepthStencil_X_ORGB8.png" alt="Source image for Surface_alpha::DepthStencil_X_ORGB8" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/DepthStencil_X_ORGB8.png" alt="Golden image for Surface_alpha::DepthStencil_X_ORGB8" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Surface_alpha_DepthStencil_X_ZRGB8">DepthStencil_X_ZRGB8</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">20894.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_Z8R8G8B8 surface with the pixel word 0x5A203040 and its own Z24S8 zeta surface with 0xFFFFFF00 (depth maximum, stencil 0). Stencil test ALWAYS with ZPASS INCR and write mask 0xFF is enabled. A red quad with alpha 0x80 is drawn at depth 0 over each 64x64 quarter. From left to right: depth test LESS with depth writes and logic ops disabled; depth test LESS with depth writes and logic op XOR; depth test disabled and logic ops disabled; depth test disabled and logic op XOR. After the GPU is idle, the CPU reads the color and zeta words at the center of each quarter and prints them in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the color words are 0x00FF0000, 0x00DF3040, 0x00FF0000 and 0x00DF3040: the RGB bytes follow the logic op and the top byte is 0x00 in every quarter. The zeta words are 0xDC87FC01 where the depth test is enabled and 0xFFFFFF01 where it is not. The stencil is incremented exactly once in every quarter.</p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Surface_alpha/DepthStencil_X_ZRGB8-diff.png" alt="Diff result for Surface_alpha::DepthStencil_X_ZRGB8" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_alpha/DepthStencil_X_ZRGB8.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/DepthStencil_X_ZRGB8.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_alpha/DepthStencil_X_ZRGB8.png" alt="Source image for Surface_alpha::DepthStencil_X_ZRGB8" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/DepthStencil_X_ZRGB8.png" alt="Golden image for Surface_alpha::DepthStencil_X_ZRGB8" class="image-comparison" data-state="golden" style="display: none;">
         </div>
         
 
@@ -38402,7 +38595,7 @@
         <h3 id="Texture_border_2D_BorderTex_SZ">2D_BorderTex_SZ</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">13141.0</div></div>
+            <div class="value">14193.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -45784,7 +45977,7 @@
         <h3 id="Texture_signed_component_tests_txt_A8R8G8B8_ADD">txt_A8R8G8B8_ADD</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">137156.0</div></div>
+            <div class="value">136863.0</div></div>
 
         <div class="comparison-image-set">
 
@@ -50155,7 +50348,7 @@
         <h3 id="Vertex_shader_rounding_tests_GeometrySubscreen_0.5625">GeometrySubscreen_0.5625</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">145.0</div>
+            <div class="value">inf</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>As GeometrySubscreen_0.0000 with a bias of 0.5625 (exactly 9/16 of a pixel, a 1/16 subpixel boundary).</p>
@@ -50188,7 +50381,7 @@
         <h3 id="Vertex_shader_rounding_tests_GeometrySubscreen_0.9990">GeometrySubscreen_0.9990</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">105.0</div>
+            <div class="value">inf</div>
             <div class="label">Description</div>
             <div class="value">
                 <p>As GeometrySubscreen_0.0000 with a bias of 0.9990 (just under one pixel).</p>
@@ -50212,6 +50405,39 @@
             </div>
             <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Vertex_shader_rounding_tests/GeometrySubscreen_0.9990.png" alt="Source image for Vertex_shader_rounding_tests::GeometrySubscreen_0.9990" class="image-comparison" data-state="source">
             <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Vertex_shader_rounding_tests/GeometrySubscreen_0.9990.png" alt="Golden image for Vertex_shader_rounding_tests::GeometrySubscreen_0.9990" class="image-comparison" data-state="golden" style="display: none;">
+        </div>
+        
+
+        </div>
+
+    
+        <h3 id="Vertex_shader_rounding_tests_GeometrySubscreen_1.0000">GeometrySubscreen_1.0000</h3>
+        <div class="label-value-grid">
+            <div class="label">Difference</div>
+            <div class="value">145.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>As GeometrySubscreen_0.0000 with a bias of 1.0000 (exactly one pixel).</p>
+            </div>
+        </div>
+
+        <div class="comparison-image-set">
+
+        <div class="image-container">
+        
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Vertex_shader_rounding_tests/GeometrySubscreen_1.0000-diff.png" alt="Diff result for Vertex_shader_rounding_tests::GeometrySubscreen_1.0000" class="inline-image">
+        
+        </div>
+
+
+        
+        <div class="image-pair">
+            <div class="image-pair-title-bar">
+                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Vertex_shader_rounding_tests/GeometrySubscreen_1.0000.png">Source</a></div>
+                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Vertex_shader_rounding_tests/GeometrySubscreen_1.0000.png">Golden</a></div>
+            </div>
+            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Vertex_shader_rounding_tests/GeometrySubscreen_1.0000.png" alt="Source image for Vertex_shader_rounding_tests::GeometrySubscreen_1.0000" class="image-comparison" data-state="source">
+            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Vertex_shader_rounding_tests/GeometrySubscreen_1.0000.png" alt="Golden image for Vertex_shader_rounding_tests::GeometrySubscreen_1.0000" class="image-comparison" data-state="golden" style="display: none;">
         </div>
         
 
