@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Pixel_shader : xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5:Linux_x86_64:gl_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits):gslv_4.50 vs Xbox_Hardware</title>
+    <link rel="stylesheet" href="../../../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    
+      <a href="../../../../results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits)--gslv_4.50/index.html#Xbox_Hardware"><img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Arrow_chevron_up_in_sharp_solid_style.svg" width="32" alt="Navigate up one level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Pixel_shader : xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5:Linux_x86_64:gl_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits):gslv_4.50 vs Xbox_Hardware</h1>
+
+<div class="label-value-grid">
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests various D3D PixelShader / NV097_SET_SHADER_STAGE_PROGRAM operations.</div>
+    
+        <div class="test-description-line">See</div>
+    
+        <div class="test-description-line">https://xboxdevwiki.net/NV2A/Pixel_Combiner</div>
+    
+        <div class="test-description-line"> See</div>
+    
+        <div class="test-description-line">https://web.archive.org/web/20240607015835/https://developer.download.nvidia.com/assets/gamedev/docs/GDC2K1_DX8_Pixel_Shaders.pdf</div>
+    
+        <div class="test-description-line"></div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/pixel_shader_tests.h#L17">src/tests/pixel_shader_tests.h</a></div>
+    <div class="label">Golden results</div>
+    <div class="value"><a href="https://abaire.github.io/nxdk_pgraph_tests_golden_results/results/Pixel_shader/index.html">https://abaire.github.io/nxdk_pgraph_tests_golden_results/results/Pixel_shader/index.html</a></div>
+</div>
+
+
+
+    <h3 id="BumpEnvMap">BumpEnvMap</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">2978.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Demonstrates behavior of PS_TEXTUREMODES_BUMPENVMAP with various values for the NV097_SET_TEXTURE_SET_BUMP_ENV_MAT matrix. Values are {-1.f, 0.f, 1.f, 0.f}, {1.f, 1.f, 1.f, 1.f}, {0.f, 0.2f, 0.f, 0.75f}, {0.5f, -0.5f, 0.5f, -0.5f}, {0.3f, 0.5f, 0.7f, 1.f}, {0.f, 1.f, -1.f, 0.f}, {0.f, 0.f, 1.f, 1.f}, {0.5f, 0.8f, 0.f, 0.f},</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/BumpEnvMap-diff.png" alt="Diff result for Pixel_shader::BumpEnvMap" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/BumpEnvMap.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/BumpEnvMap.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/BumpEnvMap.png" alt="Source image for Pixel_shader::BumpEnvMap" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/BumpEnvMap.png" alt="Golden image for Pixel_shader::BumpEnvMap" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="ClipPlane">ClipPlane</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">219.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Demonstrates behavior of PS_TEXTUREMODES_CLIPPLANE. Various mock values for clipping planes are assigned to texture coordinates for stages 0 (red), 1 (green), and 2 (blue). The values of the coordinates are summarized in the image, with &#34;1&#34; used to indicate a positive value and &#34;-&#34; to indicate a negative one. The comparator function is set for each quad in the image with a similar shorthand indicating whether results &lt; 0 are clipped (&#34;-&#34;) or &gt;= 0 (&#34;0&#34;).</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/ClipPlane-diff.png" alt="Diff result for Pixel_shader::ClipPlane" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/ClipPlane.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/ClipPlane.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/ClipPlane.png" alt="Source image for Pixel_shader::ClipPlane" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/ClipPlane.png" alt="Golden image for Pixel_shader::ClipPlane" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW">DotZW</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">65531.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders a quad using PS_TEXTUREMODES_DOT_ZW. Texture stage 0 is set to a bump map. Tex coords for stages 1 and 2 define a 3x2 matrix multiplied against the texture 0 sampler to determine the Z and W components of the fragment&#39;s depth (z = tex1.uvw * tex0.rgb, w = tex2.uvw * tex0.rgb, final depth = z/w). See </p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW-diff.png" alt="Diff result for Pixel_shader::DotZW" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW.png" alt="Source image for Pixel_shader::DotZW" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW.png" alt="Golden image for Pixel_shader::DotZW" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW_HILO_A8B8G8R8">DotZW_HILO_A8B8G8R8</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">406.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As DotZW_HILO_A8R8G8B8 with an A8B8G8R8 texture (alpha 0x12, red 0x78, green 0x56, blue 0x34). The rows print 0x001277, 0x005633, 0x001234 and 0x000036.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW_HILO_A8B8G8R8-diff.png" alt="Diff result for Pixel_shader::DotZW_HILO_A8B8G8R8" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_A8B8G8R8.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_A8B8G8R8.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_A8B8G8R8.png" alt="Source image for Pixel_shader::DotZW_HILO_A8B8G8R8" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_A8B8G8R8.png" alt="Golden image for Pixel_shader::DotZW_HILO_A8B8G8R8" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW_HILO_A8B8G8R8_ZB">DotZW_HILO_A8B8G8R8_ZB</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">724.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW_HILO_A8B8G8R8_ZB-diff.png" alt="Diff result for Pixel_shader::DotZW_HILO_A8B8G8R8_ZB" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_A8B8G8R8_ZB.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_A8B8G8R8_ZB.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_A8B8G8R8_ZB.png" alt="Source image for Pixel_shader::DotZW_HILO_A8B8G8R8_ZB" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_A8B8G8R8_ZB.png" alt="Golden image for Pixel_shader::DotZW_HILO_A8B8G8R8_ZB" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW_HILO_A8R8G8B8">DotZW_HILO_A8R8G8B8</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">416.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>NV097_SET_DOT_RGBMAPPING is 0x044 (dotmap_hilo_1 for stages 1 and 2). Every texel of the 4x4 swizzled stage 0 texture is the 32-bit word 0x12345678 in the listed format. One PS_TEXTUREMODES_DOT_ZW quad is drawn per row on a 24-bit fixed point zeta surface, with tex1/tex2 chosen so the rows compute z = 65535 * HI, z = 65535 * LO, z = 4660 (independent of the texel) and z / w = 65535 * HI / (256 * LO); the 24-bit depth at each quad&#39;s center is printed. HI is formed from the texel&#39;s alpha and red bytes and LO from its green and blue bytes. The rows print 0x001233, 0x005677, 0x001234 and 0x000035.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW_HILO_A8R8G8B8-diff.png" alt="Diff result for Pixel_shader::DotZW_HILO_A8R8G8B8" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_A8R8G8B8.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_A8R8G8B8.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_A8R8G8B8.png" alt="Source image for Pixel_shader::DotZW_HILO_A8R8G8B8" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_A8R8G8B8.png" alt="Golden image for Pixel_shader::DotZW_HILO_A8R8G8B8" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW_HILO_A8R8G8B8_ZB">DotZW_HILO_A8R8G8B8_ZB</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">724.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW_HILO_A8R8G8B8_ZB-diff.png" alt="Diff result for Pixel_shader::DotZW_HILO_A8R8G8B8_ZB" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_A8R8G8B8_ZB.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_A8R8G8B8_ZB.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_A8R8G8B8_ZB.png" alt="Source image for Pixel_shader::DotZW_HILO_A8R8G8B8_ZB" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_A8R8G8B8_ZB.png" alt="Golden image for Pixel_shader::DotZW_HILO_A8R8G8B8_ZB" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW_HILO_B8G8R8A8">DotZW_HILO_B8G8R8A8</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">474.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As DotZW_HILO_A8R8G8B8 with a B8G8R8A8 texture (alpha 0x78, red 0x56, green 0x34, blue 0x12). The rows print 0x007855, 0x003411, 0x001234 and 0x00024F.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW_HILO_B8G8R8A8-diff.png" alt="Diff result for Pixel_shader::DotZW_HILO_B8G8R8A8" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_B8G8R8A8.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_B8G8R8A8.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_B8G8R8A8.png" alt="Source image for Pixel_shader::DotZW_HILO_B8G8R8A8" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_B8G8R8A8.png" alt="Golden image for Pixel_shader::DotZW_HILO_B8G8R8A8" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW_HILO_B8G8R8A8_ZB">DotZW_HILO_B8G8R8A8_ZB</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">676.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW_HILO_B8G8R8A8_ZB-diff.png" alt="Diff result for Pixel_shader::DotZW_HILO_B8G8R8A8_ZB" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_B8G8R8A8_ZB.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_B8G8R8A8_ZB.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_B8G8R8A8_ZB.png" alt="Source image for Pixel_shader::DotZW_HILO_B8G8R8A8_ZB" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_B8G8R8A8_ZB.png" alt="Golden image for Pixel_shader::DotZW_HILO_B8G8R8A8_ZB" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW_HILO_R8G8B8A8">DotZW_HILO_R8G8B8A8</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">442.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As DotZW_HILO_A8R8G8B8 with an R8G8B8A8 texture (alpha 0x78, red 0x12, green 0x34, blue 0x56). The rows print 0x007811, 0x003455, 0x001234 and 0x00024B.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW_HILO_R8G8B8A8-diff.png" alt="Diff result for Pixel_shader::DotZW_HILO_R8G8B8A8" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_R8G8B8A8.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_R8G8B8A8.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_R8G8B8A8.png" alt="Source image for Pixel_shader::DotZW_HILO_R8G8B8A8" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_R8G8B8A8.png" alt="Golden image for Pixel_shader::DotZW_HILO_R8G8B8A8" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW_HILO_R8G8B8A8_ZB">DotZW_HILO_R8G8B8A8_ZB</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">652.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW_HILO_R8G8B8A8_ZB-diff.png" alt="Diff result for Pixel_shader::DotZW_HILO_R8G8B8A8_ZB" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_R8G8B8A8_ZB.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_R8G8B8A8_ZB.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_R8G8B8A8_ZB.png" alt="Source image for Pixel_shader::DotZW_HILO_R8G8B8A8_ZB" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_R8G8B8A8_ZB.png" alt="Golden image for Pixel_shader::DotZW_HILO_R8G8B8A8_ZB" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW_HILO_X8R8G8B8">DotZW_HILO_X8R8G8B8</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">486.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As DotZW_HILO_A8R8G8B8 with an X8R8G8B8 texture. The X byte is read as 0xFF: the rows print 0x00FF33, 0x005677, 0x001234 and 0x0002F3.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW_HILO_X8R8G8B8-diff.png" alt="Diff result for Pixel_shader::DotZW_HILO_X8R8G8B8" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_X8R8G8B8.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_X8R8G8B8.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_X8R8G8B8.png" alt="Source image for Pixel_shader::DotZW_HILO_X8R8G8B8" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_X8R8G8B8.png" alt="Golden image for Pixel_shader::DotZW_HILO_X8R8G8B8" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW_HILO_X8R8G8B8_ZB">DotZW_HILO_X8R8G8B8_ZB</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">896.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW_HILO_X8R8G8B8_ZB-diff.png" alt="Diff result for Pixel_shader::DotZW_HILO_X8R8G8B8_ZB" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_X8R8G8B8_ZB.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_X8R8G8B8_ZB.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_HILO_X8R8G8B8_ZB.png" alt="Source image for Pixel_shader::DotZW_HILO_X8R8G8B8_ZB" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_HILO_X8R8G8B8_ZB.png" alt="Golden image for Pixel_shader::DotZW_HILO_X8R8G8B8_ZB" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW_Z16">DotZW_Z16</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">952.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Stage 0 is a 4x4 A8R8G8B8 texture whose every texel is 0xFFFF0000; with dotmap_zero_to_one, z = tex1.s and w = tex2.s. One 16x16 PS_TEXTUREMODES_DOT_ZW quad is drawn per listed z/w on a 16-bit fixed point zeta surface (vertex z = 0, depth test ALWAYS, depth clip 0..16777216) and the zeta word at each quad&#39;s center is printed. The stored value is the quotient in zeta units with the fraction truncated: 0/1, 0.25/1, 0.5/1 and 1/4 store 0x0000, 1/1 and 1.5/1 store 0x0001, 255/1 stores 0x00FF, 256/1 stores 0x0100, 4096/1 stores 0x1000, and 65535/1 and larger store 0xFFFF.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW_Z16-diff.png" alt="Diff result for Pixel_shader::DotZW_Z16" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z16.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_Z16.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z16.png" alt="Source image for Pixel_shader::DotZW_Z16" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_Z16.png" alt="Golden image for Pixel_shader::DotZW_Z16" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW_Z16_ZB">DotZW_Z16_ZB</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">1440.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW_Z16_ZB-diff.png" alt="Diff result for Pixel_shader::DotZW_Z16_ZB" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z16_ZB.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_Z16_ZB.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z16_ZB.png" alt="Source image for Pixel_shader::DotZW_Z16_ZB" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_Z16_ZB.png" alt="Golden image for Pixel_shader::DotZW_Z16_ZB" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW_Z16F">DotZW_Z16F</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">1170.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As DotZW_Z16 on a 16-bit floating point zeta surface. The printed words are the raw stored bits: 0/1 stores 0x0000, 0.25/1 and 1/4 store 0x5000, 0.5/1 stores 0x6000, 1/1 stores 0x7000, 1.5/1 stores 0x7800, 255/1 stores 0xEFE0, 256/1 stores 0xF000, and 4096/1 and larger store 0xFFFF.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW_Z16F-diff.png" alt="Diff result for Pixel_shader::DotZW_Z16F" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z16F.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_Z16F.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z16F.png" alt="Source image for Pixel_shader::DotZW_Z16F" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_Z16F.png" alt="Golden image for Pixel_shader::DotZW_Z16F" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW_Z16F_ZB">DotZW_Z16F_ZB</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">306220.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW_Z16F_ZB-diff.png" alt="Diff result for Pixel_shader::DotZW_Z16F_ZB" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z16F_ZB.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_Z16F_ZB.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z16F_ZB.png" alt="Source image for Pixel_shader::DotZW_Z16F_ZB" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_Z16F_ZB.png" alt="Golden image for Pixel_shader::DotZW_Z16F_ZB" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW_Z24">DotZW_Z24</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">992.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As DotZW_Z16 on a 24-bit fixed point zeta surface; the printed value is the 24-bit depth with stencil removed. The stored value is the quotient in zeta units with the fraction truncated: 0/1, 0.25/1, 0.5/1 and 1/4 store 0x000000, 1/1 and 1.5/1 store 0x000001, 255/1 stores 0x0000FF, 256/1 stores 0x000100, 4096/1 stores 0x001000, 65535/1 stores 0x00FFFF, 65536/1 stores 0x010000, and 16777215/1 and 16777216/1 store 0xFFFFFF.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW_Z24-diff.png" alt="Diff result for Pixel_shader::DotZW_Z24" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z24.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_Z24.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z24.png" alt="Source image for Pixel_shader::DotZW_Z24" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_Z24.png" alt="Golden image for Pixel_shader::DotZW_Z24" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW_Z24_ZB">DotZW_Z24_ZB</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">1024.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW_Z24_ZB-diff.png" alt="Diff result for Pixel_shader::DotZW_Z24_ZB" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z24_ZB.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_Z24_ZB.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z24_ZB.png" alt="Source image for Pixel_shader::DotZW_Z24_ZB" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_Z24_ZB.png" alt="Golden image for Pixel_shader::DotZW_Z24_ZB" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW_Z24F">DotZW_Z24F</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">1000.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As DotZW_Z24 on a 24-bit floating point zeta surface; the printed value is the raw 24-bit depth. 0/1 stores 0x000000, 0.25/1 and 1/4 store 0x7D0000, 0.5/1 stores 0x7E0000, 1/1 stores 0x7F0000, 1.5/1 stores 0x7F8000, 255/1 stores 0x86FE00, 256/1 stores 0x870000, 4096/1 stores 0x8B0000, 65535/1 stores 0x8EFFFE, 65536/1 stores 0x8F0000, 16777215/1 stores 0x96FFFF and 16777216/1 stores 0x970000.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW_Z24F-diff.png" alt="Diff result for Pixel_shader::DotZW_Z24F" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z24F.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_Z24F.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z24F.png" alt="Source image for Pixel_shader::DotZW_Z24F" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_Z24F.png" alt="Golden image for Pixel_shader::DotZW_Z24F" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DotZW_Z24F_ZB">DotZW_Z24F_ZB</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">304648.0</div></div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Pixel_shader/DotZW_Z24F_ZB-diff.png" alt="Diff result for Pixel_shader::DotZW_Z24F_ZB" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z24F_ZB.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_Z24F_ZB.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-9-gfc8ee5002c-fc8ee5002c86b443bff078d76faa3c173219e1b5/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Pixel_shader/DotZW_Z24F_ZB.png" alt="Source image for Pixel_shader::DotZW_Z24F_ZB" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Pixel_shader/DotZW_Z24F_ZB.png" alt="Golden image for Pixel_shader::DotZW_Z24F_ZB" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div></div>
+
+    <script src="../../../../script.js"></script>
+</body>
+</html>
