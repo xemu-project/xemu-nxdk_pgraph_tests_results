@@ -8684,8 +8684,15 @@
 
     <h2><a href="Bump_env_lum.html">Bump_env_lum</a></h2>
     <div class="label-value-grid">
+        <div class="label">Description</div>
+        <div class="value">
+            <div class="test-description-line">Tests NV2A BUMPENVMAP_LUMINANCE texture shading across bump map texture formats and signed/unsigned component filtering.</div>
+        
+            <div class="test-description-line">The perturbed stage samples a 256x256 swizzled A8R8G8B8 texture with nearest filtering and mirrored wrapping, whose texels hold their own coordinates (R = x, G = y, B = 0xFF, A = 0xFF). The luminance factor scales RGB, so B reports the luminance factor and R / B and G / B report the texel that the perturbed texture coordinate selected.</div>
+        </div>
+        
         <div class="label">Suite class def</div>
-        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/bump_env_lum_tests.h#L13">src/tests/bump_env_lum_tests.h</a></div>
+        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/bump_env_lum_tests.h#L21">src/tests/bump_env_lum_tests.h</a></div>
     </div>
 
 
@@ -8693,7 +8700,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_A1R5G5B5">BumpEnvLum_A1R5G5B5</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1002.0</div></div>
+            <div class="value">1002.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an A1R5G5B5 swizzled bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -8721,7 +8733,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_A1R5G5B5_L">BumpEnvLum_A1R5G5B5_L</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1002.0</div></div>
+            <div class="value">1002.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an A1R5G5B5 linear bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -8749,7 +8766,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_A4R4G4B4">BumpEnvLum_A4R4G4B4</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">976.0</div></div>
+            <div class="value">976.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an A4R4G4B4 swizzled bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -8777,7 +8799,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_A4R4G4B4_L">BumpEnvLum_A4R4G4B4_L</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">976.0</div></div>
+            <div class="value">976.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an A4R4G4B4 linear bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -8805,7 +8832,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_A8">BumpEnvLum_A8</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">149.0</div></div>
+            <div class="value">149.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an A8 swizzled bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -8833,7 +8865,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_A8_L">BumpEnvLum_A8_L</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">149.0</div></div>
+            <div class="value">149.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an A8 linear bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -8861,7 +8898,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_A8B8G8R8">BumpEnvLum_A8B8G8R8</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">989.0</div></div>
+            <div class="value">989.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an A8B8G8R8 swizzled bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -8889,7 +8931,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_A8B8G8R8_L">BumpEnvLum_A8B8G8R8_L</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">989.0</div></div>
+            <div class="value">989.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an A8B8G8R8 linear bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -8917,7 +8964,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_A8R8G8B8">BumpEnvLum_A8R8G8B8</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">989.0</div></div>
+            <div class="value">989.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an A8R8G8B8 swizzled bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -8945,7 +8997,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_A8R8G8B8_L">BumpEnvLum_A8R8G8B8_L</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">989.0</div></div>
+            <div class="value">989.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an A8R8G8B8 linear bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -8973,7 +9030,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_A8Y8">BumpEnvLum_A8Y8</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1027.0</div></div>
+            <div class="value">1027.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an A8Y8 swizzled bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9001,7 +9063,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_AY8">BumpEnvLum_AY8</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1027.0</div></div>
+            <div class="value">1027.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an AY8 swizzled bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9029,7 +9096,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_AY8_L">BumpEnvLum_AY8_L</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1027.0</div></div>
+            <div class="value">1027.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an AY8 linear bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9057,7 +9129,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_B8G8R8A8">BumpEnvLum_B8G8R8A8</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">989.0</div></div>
+            <div class="value">989.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with a B8G8R8A8 swizzled bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9085,7 +9162,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_B8G8R8A8_L">BumpEnvLum_B8G8R8A8_L</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">989.0</div></div>
+            <div class="value">989.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with a B8G8R8A8 linear bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9113,7 +9195,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_DXT1">BumpEnvLum_DXT1</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1022.0</div></div>
+            <div class="value">1022.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with a DXT1 swizzled bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9141,7 +9228,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_G8B8">BumpEnvLum_G8B8</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1060.0</div></div>
+            <div class="value">1060.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with a G8B8 swizzled bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9169,7 +9261,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_G8B8_L">BumpEnvLum_G8B8_L</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1060.0</div></div>
+            <div class="value">1060.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with a G8B8 linear bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9197,7 +9294,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_R5G6B5">BumpEnvLum_R5G6B5</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1002.0</div></div>
+            <div class="value">1002.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an R5G6B5 swizzled bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9225,7 +9327,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_R5G6B5_L">BumpEnvLum_R5G6B5_L</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1002.0</div></div>
+            <div class="value">1002.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an R5G6B5 linear bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9253,7 +9360,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_R6G5B5">BumpEnvLum_R6G5B5</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1008.0</div></div>
+            <div class="value">1008.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an R6G5B5 swizzled bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9281,7 +9393,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_R6G5B5_B">BumpEnvLum_R6G5B5_B</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1373.0</div></div>
+            <div class="value">1373.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an R6G5B5 swizzled bump map texture using alternate blue color channel mapping.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9309,7 +9426,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_R6G5B5_B_R90">BumpEnvLum_R6G5B5_B_R90</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1367.0</div></div>
+            <div class="value">1367.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an R6G5B5 swizzled bump map texture rotated 90 degrees with alternate blue mapping.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9337,7 +9459,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_R6G5B5_R90">BumpEnvLum_R6G5B5_R90</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">941.0</div></div>
+            <div class="value">941.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an R6G5B5 swizzled bump map texture rotated 90 degrees.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9365,7 +9492,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_R8B8">BumpEnvLum_R8B8</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">956.0</div></div>
+            <div class="value">956.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an R8B8 swizzled bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9393,7 +9525,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_R8G8B8A8">BumpEnvLum_R8G8B8A8</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">989.0</div></div>
+            <div class="value">989.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an R8G8B8A8 swizzled bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9421,7 +9558,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_R8G8B8A8_L">BumpEnvLum_R8G8B8A8_L</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">989.0</div></div>
+            <div class="value">989.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an R8G8B8A8 linear bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9449,7 +9591,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_UYVY_L">BumpEnvLum_UYVY_L</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">58602.0</div></div>
+            <div class="value">58602.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with a UYVY linear bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9477,7 +9624,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_X1R5G5B5">BumpEnvLum_X1R5G5B5</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1002.0</div></div>
+            <div class="value">1002.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an X1R5G5B5 swizzled bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9505,7 +9657,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_X1R5G5B5_L">BumpEnvLum_X1R5G5B5_L</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1002.0</div></div>
+            <div class="value">1002.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an X1R5G5B5 linear bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9533,7 +9690,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_X8R8G8B8">BumpEnvLum_X8R8G8B8</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">989.0</div></div>
+            <div class="value">989.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an X8R8G8B8 swizzled bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9561,7 +9723,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_X8R8G8B8_B">BumpEnvLum_X8R8G8B8_B</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1323.0</div></div>
+            <div class="value">1323.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an X8R8G8B8 swizzled bump map texture using alternate blue color channel mapping.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9589,7 +9756,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_X8R8G8B8_B_R90">BumpEnvLum_X8R8G8B8_B_R90</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1267.0</div></div>
+            <div class="value">1267.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an X8R8G8B8 swizzled bump map texture rotated 90 degrees with alternate blue mapping.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9617,7 +9789,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_X8R8G8B8_L">BumpEnvLum_X8R8G8B8_L</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">989.0</div></div>
+            <div class="value">989.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an X8R8G8B8 linear bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9645,7 +9822,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_X8R8G8B8_R90">BumpEnvLum_X8R8G8B8_R90</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">914.0</div></div>
+            <div class="value">914.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an X8R8G8B8 swizzled bump map texture rotated 90 degrees.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9673,7 +9855,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_Y8">BumpEnvLum_Y8</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1027.0</div></div>
+            <div class="value">1027.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with a Y8 swizzled bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9701,7 +9888,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_Y8_L">BumpEnvLum_Y8_L</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">1027.0</div></div>
+            <div class="value">1027.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with a Y8 linear bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9729,7 +9921,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_YUY2_L">BumpEnvLum_YUY2_L</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">58602.0</div></div>
+            <div class="value">58602.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with a YUY2 linear bump map texture. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -9761,10 +9958,12 @@
         <div class="label">Description</div>
         <div class="value">
             <div class="test-description-line">Exercises bump mapping via projective 2D and dot product / bumpenvmap shader stages. Tests standard 8-bit du/dv bump mapping with G8B8, R6G5B5, and other formats across combinations of signed and unsigned coordinates, 90-degree rotations, and cross-channel mappings. Also exercises 16-bit HILO bump mapping using NV097_SET_TEXTURE_FORMAT_COLOR_SZ_YB_16_YA_16 and NV097_SET_TEXTURE_FORMAT_COLOR_LU_IMAGE_YB16YA16.</div>
+        
+            <div class="test-description-line">The perturbed stage samples a 256x256 swizzled A8R8G8B8 texture with nearest filtering and mirrored wrapping, whose texels hold their own coordinates (R = x, G = y, B = 0xFF, A = 0xFF). Each output pixel therefore reports the texel that the perturbed texture coordinate selected.</div>
         </div>
         
         <div class="label">Suite class def</div>
-        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/bump_map_tests.h#L21">src/tests/bump_map_tests.h</a></div>
+        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/bump_map_tests.h#L25">src/tests/bump_map_tests.h</a></div>
     </div>
 
 
@@ -18849,6 +19048,34 @@
         
             <div class="test-description-line"></div>
         
+            <div class="test-description-line">With a constant eye position (0, 0, z, w), absolute planar generation matches planar for every sign combination of z and w, including tiny and fractional w. The distance is the signed z / w, with no absolute value applied to z, w, or the quotient.</div>
+        
+            <div class="test-description-line"></div>
+        
+            <div class="test-description-line">The *_ABS fog modes take the absolute value of the planar distance before the fog factor is computed, regardless of the fog generation mode. With fog plane (0, 0, 1, plane_w) the distance is z / w + plane_w, so the absolute value is taken after the plane's w is added: |z / w + plane_w|.</div>
+        
+            <div class="test-description-line"></div>
+        
+            <div class="test-description-line">An eye position of (0, 0, 0, 0) produces a distance of 0 even when the fog plane's w is nonzero.</div>
+        
+            <div class="test-description-line"></div>
+        
+            <div class="test-description-line">With w = +0 or -0 and z != 0, the linear, linear_abs and exp fog modes produce no fog, while exp_abs, exp2 and exp2_abs produce full fog.</div>
+        
+            <div class="test-description-line"></div>
+        
+            <div class="test-description-line">With FOG_X and SPEC_ALPHA generation the *_ABS fog modes take the absolute value of the fog coordinate or specular alpha. Specular alpha is used unclamped, so both generation modes produce the same fog for the same value.</div>
+        
+            <div class="test-description-line"></div>
+        
+            <div class="test-description-line">When the planar distance changes sign across a primitive, absolute planar generation still matches planar. The *_ABS fog modes take the absolute value of the distance interpolated at each pixel, not at each vertex.</div>
+        
+            <div class="test-description-line"></div>
+        
+            <div class="test-description-line">The exp and exp2 fog factors are computed at each pixel from the interpolated distance, so a quad whose distance ranges from 0 to 30 follows the exp or exp2 curve across its width rather than a linear ramp between its edges.</div>
+        
+            <div class="test-description-line"></div>
+        
             <div class="test-description-line"></div>
         
             <div class="test-description-line">The eye-space position is divided by its w component before fog generation in planar, absolute planar, and radial modes. Uniformly scaling the model view matrix or the vertex position (including by a negative value) has no effect on fog, while altering only the eye-space w changes the fog distance to (eye.xyz / eye.w).</div>
@@ -18858,10 +19085,24 @@
             <div class="test-description-line">An eye-space position of (0, 0, 0, 0) produces no fog in every mode.</div>
         
             <div class="test-description-line">Absolute planar generation does not discard the sign of a tiny negative w (-1e-6 matches planar, not radial).</div>
+        
+            <div class="test-description-line">With a constant eye position (0, 0, z, w), absolute planar generation matches planar for every sign combination of z and w, including tiny and fractional w. The distance is the signed z / w, with no absolute value applied to z, w, or the quotient.</div>
+        
+            <div class="test-description-line">The *_ABS fog modes take the absolute value of the planar distance before the fog factor is computed, regardless of the fog generation mode. With fog plane (0, 0, 1, plane_w) the distance is z / w + plane_w, so the absolute value is taken after the plane's w is added: |z / w + plane_w|.</div>
+        
+            <div class="test-description-line">An eye position of (0, 0, 0, 0) produces a distance of 0 even when the fog plane's w is nonzero.</div>
+        
+            <div class="test-description-line">With w = +0 or -0 and z != 0, the linear, linear_abs and exp fog modes produce no fog, while exp_abs, exp2 and exp2_abs produce full fog.</div>
+        
+            <div class="test-description-line">With FOG_X and SPEC_ALPHA generation the *_ABS fog modes take the absolute value of the fog coordinate or specular alpha. Specular alpha is used unclamped, so both generation modes produce the same fog for the same value.</div>
+        
+            <div class="test-description-line">When the planar distance changes sign across a primitive, absolute planar generation still matches planar. The *_ABS fog modes take the absolute value of the distance interpolated at each pixel, not at each vertex.</div>
+        
+            <div class="test-description-line">The exp and exp2 fog factors are computed at each pixel from the interpolated distance, so a quad whose distance ranges from 0 to 30 follows the exp or exp2 curve across its width rather than a linear ramp between its edges.</div>
         </div>
         
         <div class="label">Suite class def</div>
-        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/fog_eye_space_w_tests.h#L36">src/tests/fog_eye_space_w_tests.h</a></div>
+        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/fog_eye_space_w_tests.h#L51">src/tests/fog_eye_space_w_tests.h</a></div>
     </div>
 
 
@@ -18872,7 +19113,7 @@
             <div class="value">7746.0</div>
             <div class="label">Description</div>
             <div class="value">
-                <p>The model view matrix is replaced by one that maps every vertex to the constant eye position (0, 0, z, w) (all columns zero except the translation row), leaving the composite matrix and thus the screen position unchanged. The rows use (z, w) = (10, 1), (-10, 1) and (10, -1). The left quad uses planar and the right quad absolute planar fog generation, both with plane (0, 0, 1, 0) and linear fog with bias 1.5 and multiplier -1/60. Fog color is white and diffuse black. The red channel read back from the center of each quad is printed to its right. Planar and absolute planar read back the same value in every row: 170, 85 and 85. </p>
+                <p>The model view matrix is replaced by one that maps every vertex to the constant eye position (0, 0, z, w) (all columns zero except the translation row), leaving the composite matrix and thus the screen position unchanged. The rows use (z, w) = (10, 1), (-10, 1) and (10, -1). The left quad uses planar and the right quad absolute planar fog generation, both with plane (0, 0, 1, 0) and linear fog with bias 1.5 and multiplier -1/60. Fog color is white and diffuse black. The red channel read back from the center of each quad is printed to its right. Planar and absolute planar read back the same value in every row: 170, 85 and 85.</p>
             </div>
         </div>
 
@@ -23113,543 +23354,6 @@
             </div>
             <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/DirtyOverlappedDestSurf.png" alt="Source image for Image_blit::DirtyOverlappedDestSurf" class="image-comparison" data-state="source">
             <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/DirtyOverlappedDestSurf.png" alt="Golden image for Image_blit::DirtyOverlappedDestSurf" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B44400000">ImgBlt_BLENDAND_XRGB_B44400000</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">2947.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_BLENDAND_XRGB_B44400000-diff.png" alt="Diff result for Image_blit::ImgBlt_BLENDAND_XRGB_B44400000" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B44400000.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B44400000.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B44400000.png" alt="Source image for Image_blit::ImgBlt_BLENDAND_XRGB_B44400000" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B44400000.png" alt="Golden image for Image_blit::ImgBlt_BLENDAND_XRGB_B44400000" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B444FFFFF">ImgBlt_BLENDAND_XRGB_B444FFFFF</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">2947.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_BLENDAND_XRGB_B444FFFFF-diff.png" alt="Diff result for Image_blit::ImgBlt_BLENDAND_XRGB_B444FFFFF" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B444FFFFF.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B444FFFFF.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B444FFFFF.png" alt="Source image for Image_blit::ImgBlt_BLENDAND_XRGB_B444FFFFF" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B444FFFFF.png" alt="Golden image for Image_blit::ImgBlt_BLENDAND_XRGB_B444FFFFF" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B66800000">ImgBlt_BLENDAND_XRGB_B66800000</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_BLENDAND_XRGB_B66800000-diff.png" alt="Diff result for Image_blit::ImgBlt_BLENDAND_XRGB_B66800000" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B66800000.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B66800000.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B66800000.png" alt="Source image for Image_blit::ImgBlt_BLENDAND_XRGB_B66800000" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B66800000.png" alt="Golden image for Image_blit::ImgBlt_BLENDAND_XRGB_B66800000" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B7F800000">ImgBlt_BLENDAND_XRGB_B7F800000</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_BLENDAND_XRGB_B7F800000-diff.png" alt="Diff result for Image_blit::ImgBlt_BLENDAND_XRGB_B7F800000" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B7F800000.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B7F800000.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B7F800000.png" alt="Source image for Image_blit::ImgBlt_BLENDAND_XRGB_B7F800000" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B7F800000.png" alt="Golden image for Image_blit::ImgBlt_BLENDAND_XRGB_B7F800000" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B7FFFFFFF">ImgBlt_BLENDAND_XRGB_B7FFFFFFF</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_BLENDAND_XRGB_B7FFFFFFF-diff.png" alt="Diff result for Image_blit::ImgBlt_BLENDAND_XRGB_B7FFFFFFF" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B7FFFFFFF.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B7FFFFFFF.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B7FFFFFFF.png" alt="Source image for Image_blit::ImgBlt_BLENDAND_XRGB_B7FFFFFFF" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B7FFFFFFF.png" alt="Golden image for Image_blit::ImgBlt_BLENDAND_XRGB_B7FFFFFFF" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B44400000">ImgBlt_BLENDAND_ZRGB_B44400000</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">2947.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_BLENDAND_ZRGB_B44400000-diff.png" alt="Diff result for Image_blit::ImgBlt_BLENDAND_ZRGB_B44400000" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_ZRGB_B44400000.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_ZRGB_B44400000.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_ZRGB_B44400000.png" alt="Source image for Image_blit::ImgBlt_BLENDAND_ZRGB_B44400000" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_ZRGB_B44400000.png" alt="Golden image for Image_blit::ImgBlt_BLENDAND_ZRGB_B44400000" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B444FFFFF">ImgBlt_BLENDAND_ZRGB_B444FFFFF</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">2947.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_BLENDAND_ZRGB_B444FFFFF-diff.png" alt="Diff result for Image_blit::ImgBlt_BLENDAND_ZRGB_B444FFFFF" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_ZRGB_B444FFFFF.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_ZRGB_B444FFFFF.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_ZRGB_B444FFFFF.png" alt="Source image for Image_blit::ImgBlt_BLENDAND_ZRGB_B444FFFFF" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_ZRGB_B444FFFFF.png" alt="Golden image for Image_blit::ImgBlt_BLENDAND_ZRGB_B444FFFFF" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B66800000">ImgBlt_BLENDAND_ZRGB_B66800000</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_BLENDAND_ZRGB_B66800000-diff.png" alt="Diff result for Image_blit::ImgBlt_BLENDAND_ZRGB_B66800000" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_ZRGB_B66800000.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_ZRGB_B66800000.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_ZRGB_B66800000.png" alt="Source image for Image_blit::ImgBlt_BLENDAND_ZRGB_B66800000" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_ZRGB_B66800000.png" alt="Golden image for Image_blit::ImgBlt_BLENDAND_ZRGB_B66800000" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_BLENDAND_ZRGB_B7F800000">ImgBlt_BLENDAND_ZRGB_B7F800000</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_BLENDAND_ZRGB_B7F800000-diff.png" alt="Diff result for Image_blit::ImgBlt_BLENDAND_ZRGB_B7F800000" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_ZRGB_B7F800000.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_ZRGB_B7F800000.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_ZRGB_B7F800000.png" alt="Source image for Image_blit::ImgBlt_BLENDAND_ZRGB_B7F800000" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_ZRGB_B7F800000.png" alt="Golden image for Image_blit::ImgBlt_BLENDAND_ZRGB_B7F800000" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_Clip_0_0_640_480">ImgBlt_Clip_0_0_640_480</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">5632.0</div>
-            <div class="label">Description</div>
-            <div class="value">
-                <p>Demonstrates expected behavior of the contextual clip rectangle (class 0x19) during image blits.</p>
-            </div>
-        </div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_Clip_0_0_640_480-diff.png" alt="Diff result for Image_blit::ImgBlt_Clip_0_0_640_480" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_0_0_640_480.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_0_0_640_480.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_0_0_640_480.png" alt="Source image for Image_blit::ImgBlt_Clip_0_0_640_480" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_0_0_640_480.png" alt="Golden image for Image_blit::ImgBlt_Clip_0_0_640_480" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_Clip_300_200_16_24">ImgBlt_Clip_300_200_16_24</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">14617.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_Clip_300_200_16_24-diff.png" alt="Diff result for Image_blit::ImgBlt_Clip_300_200_16_24" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_300_200_16_24.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_300_200_16_24.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_300_200_16_24.png" alt="Source image for Image_blit::ImgBlt_Clip_300_200_16_24" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_300_200_16_24.png" alt="Golden image for Image_blit::ImgBlt_Clip_300_200_16_24" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_Clip_320_240_0_0">ImgBlt_Clip_320_240_0_0</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">14681.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_Clip_320_240_0_0-diff.png" alt="Diff result for Image_blit::ImgBlt_Clip_320_240_0_0" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_0_0.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_0_0.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_0_0.png" alt="Source image for Image_blit::ImgBlt_Clip_320_240_0_0" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_0_0.png" alt="Golden image for Image_blit::ImgBlt_Clip_320_240_0_0" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_Clip_320_240_0_10">ImgBlt_Clip_320_240_0_10</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">14681.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_Clip_320_240_0_10-diff.png" alt="Diff result for Image_blit::ImgBlt_Clip_320_240_0_10" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_0_10.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_0_10.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_0_10.png" alt="Source image for Image_blit::ImgBlt_Clip_320_240_0_10" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_0_10.png" alt="Golden image for Image_blit::ImgBlt_Clip_320_240_0_10" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_Clip_320_240_1_1">ImgBlt_Clip_320_240_1_1</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">14680.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_Clip_320_240_1_1-diff.png" alt="Diff result for Image_blit::ImgBlt_Clip_320_240_1_1" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_1_1.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_1_1.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_1_1.png" alt="Source image for Image_blit::ImgBlt_Clip_320_240_1_1" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_1_1.png" alt="Golden image for Image_blit::ImgBlt_Clip_320_240_1_1" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_Clip_320_240_640_480">ImgBlt_Clip_320_240_640_480</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">11386.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_Clip_320_240_640_480-diff.png" alt="Diff result for Image_blit::ImgBlt_Clip_320_240_640_480" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_640_480.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_640_480.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_640_480.png" alt="Source image for Image_blit::ImgBlt_Clip_320_240_640_480" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_640_480.png" alt="Golden image for Image_blit::ImgBlt_Clip_320_240_640_480" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_Clip_320_240_64_40">ImgBlt_Clip_320_240_64_40</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">12299.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_Clip_320_240_64_40-diff.png" alt="Diff result for Image_blit::ImgBlt_Clip_320_240_64_40" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_64_40.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_64_40.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_64_40.png" alt="Source image for Image_blit::ImgBlt_Clip_320_240_64_40" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_64_40.png" alt="Golden image for Image_blit::ImgBlt_Clip_320_240_64_40" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_SRCCOPY_ARGB_B00000000">ImgBlt_SRCCOPY_ARGB_B00000000</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_SRCCOPY_ARGB_B00000000-diff.png" alt="Diff result for Image_blit::ImgBlt_SRCCOPY_ARGB_B00000000" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_SRCCOPY_ARGB_B00000000.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_SRCCOPY_ARGB_B00000000.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_SRCCOPY_ARGB_B00000000.png" alt="Source image for Image_blit::ImgBlt_SRCCOPY_ARGB_B00000000" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_SRCCOPY_ARGB_B00000000.png" alt="Golden image for Image_blit::ImgBlt_SRCCOPY_ARGB_B00000000" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_SRCCOPY_XRGB_B00000000">ImgBlt_SRCCOPY_XRGB_B00000000</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_SRCCOPY_XRGB_B00000000-diff.png" alt="Diff result for Image_blit::ImgBlt_SRCCOPY_XRGB_B00000000" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_SRCCOPY_XRGB_B00000000.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_SRCCOPY_XRGB_B00000000.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_SRCCOPY_XRGB_B00000000.png" alt="Source image for Image_blit::ImgBlt_SRCCOPY_XRGB_B00000000" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_SRCCOPY_XRGB_B00000000.png" alt="Golden image for Image_blit::ImgBlt_SRCCOPY_XRGB_B00000000" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_SRCCOPY_ZRGB_B00000000">ImgBlt_SRCCOPY_ZRGB_B00000000</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_SRCCOPY_ZRGB_B00000000-diff.png" alt="Diff result for Image_blit::ImgBlt_SRCCOPY_ZRGB_B00000000" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_SRCCOPY_ZRGB_B00000000.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_SRCCOPY_ZRGB_B00000000.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.139-33-g04ff7fb4a7-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_SRCCOPY_ZRGB_B00000000.png" alt="Source image for Image_blit::ImgBlt_SRCCOPY_ZRGB_B00000000" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_SRCCOPY_ZRGB_B00000000.png" alt="Golden image for Image_blit::ImgBlt_SRCCOPY_ZRGB_B00000000" class="image-comparison" data-state="golden" style="display: none;">
         </div>
         
 

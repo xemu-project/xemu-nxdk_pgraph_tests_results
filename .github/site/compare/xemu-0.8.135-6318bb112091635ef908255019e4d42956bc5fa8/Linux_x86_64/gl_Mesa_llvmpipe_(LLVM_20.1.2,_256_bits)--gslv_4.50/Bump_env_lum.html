@@ -15,8 +15,15 @@
     <div class="page-content"><h1>Bump_env_lum : xemu-0.8.135-6318bb112091635ef908255019e4d42956bc5fa8:Linux_x86_64:gl_Mesa_llvmpipe_(LLVM_20.1.2,_256_bits):gslv_4.50 vs Xbox_Hardware</h1>
 
 <div class="label-value-grid">
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests NV2A BUMPENVMAP_LUMINANCE texture shading across bump map texture formats and signed/unsigned component filtering.</div>
+    
+        <div class="test-description-line">The perturbed stage samples a 256x256 swizzled A8R8G8B8 texture with nearest filtering and mirrored wrapping, whose texels hold their own coordinates (R = x, G = y, B = 0xFF, A = 0xFF). The luminance factor scales RGB, so B reports the luminance factor and R / B and G / B report the texel that the perturbed texture coordinate selected.</div>
+    </div>
+    
     <div class="label">Suite class def</div>
-    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/bump_env_lum_tests.h#L13">src/tests/bump_env_lum_tests.h</a></div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/bump_env_lum_tests.h#L21">src/tests/bump_env_lum_tests.h</a></div>
     <div class="label">Golden results</div>
     <div class="value"><a href="https://abaire.github.io/nxdk_pgraph_tests_golden_results/results/Bump_env_lum/index.html">https://abaire.github.io/nxdk_pgraph_tests_golden_results/results/Bump_env_lum/index.html</a></div>
 </div>
@@ -26,7 +33,12 @@
     <h3 id="BumpEnvLum_DXT1">BumpEnvLum_DXT1</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>
-        <div class="value">86445.0</div></div>
+        <div class="value">86445.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Exercises BUMPENVMAP_LUMINANCE shading with a DXT1 swizzled bump map texture.</p>
+        </div>
+    </div>
 
     <div class="comparison-image-set">
 
@@ -51,7 +63,12 @@
     <h3 id="BumpEnvLum_R16B16">BumpEnvLum_R16B16</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>
-        <div class="value">inf</div></div>
+        <div class="value">inf</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Exercises BUMPENVMAP_LUMINANCE shading with an R16B16 swizzled bump map texture.</p>
+        </div>
+    </div>
 
     <div class="comparison-image-set">
 
@@ -72,7 +89,12 @@
     <h3 id="BumpEnvLum_R16B16_L">BumpEnvLum_R16B16_L</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>
-        <div class="value">inf</div></div>
+        <div class="value">inf</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Exercises BUMPENVMAP_LUMINANCE shading with an R16B16 linear bump map texture.</p>
+        </div>
+    </div>
 
     <div class="comparison-image-set">
 
@@ -93,7 +115,12 @@
     <h3 id="BumpEnvLum_R6G5B5_B">BumpEnvLum_R6G5B5_B</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>
-        <div class="value">26301.0</div></div>
+        <div class="value">26301.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Exercises BUMPENVMAP_LUMINANCE shading with an R6G5B5 swizzled bump map texture using alternate blue color channel mapping.</p>
+        </div>
+    </div>
 
     <div class="comparison-image-set">
 
@@ -118,7 +145,12 @@
     <h3 id="BumpEnvLum_R6G5B5_B_R90">BumpEnvLum_R6G5B5_B_R90</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>
-        <div class="value">27252.0</div></div>
+        <div class="value">27252.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Exercises BUMPENVMAP_LUMINANCE shading with an R6G5B5 swizzled bump map texture rotated 90 degrees with alternate blue mapping.</p>
+        </div>
+    </div>
 
     <div class="comparison-image-set">
 
@@ -143,7 +175,12 @@
     <h3 id="BumpEnvLum_UYVY_L">BumpEnvLum_UYVY_L</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>
-        <div class="value">56752.0</div></div>
+        <div class="value">56752.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Exercises BUMPENVMAP_LUMINANCE shading with a UYVY linear bump map texture.</p>
+        </div>
+    </div>
 
     <div class="comparison-image-set">
 
@@ -168,7 +205,12 @@
     <h3 id="BumpEnvLum_X8R8G8B8_B">BumpEnvLum_X8R8G8B8_B</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>
-        <div class="value">25331.0</div></div>
+        <div class="value">25331.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Exercises BUMPENVMAP_LUMINANCE shading with an X8R8G8B8 swizzled bump map texture using alternate blue color channel mapping.</p>
+        </div>
+    </div>
 
     <div class="comparison-image-set">
 
@@ -193,7 +235,12 @@
     <h3 id="BumpEnvLum_X8R8G8B8_B_R90">BumpEnvLum_X8R8G8B8_B_R90</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>
-        <div class="value">27211.0</div></div>
+        <div class="value">27211.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Exercises BUMPENVMAP_LUMINANCE shading with an X8R8G8B8 swizzled bump map texture rotated 90 degrees with alternate blue mapping.</p>
+        </div>
+    </div>
 
     <div class="comparison-image-set">
 
@@ -218,7 +265,12 @@
     <h3 id="BumpEnvLum_Y16">BumpEnvLum_Y16</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>
-        <div class="value">inf</div></div>
+        <div class="value">inf</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Exercises BUMPENVMAP_LUMINANCE shading with a Y16 swizzled bump map texture.</p>
+        </div>
+    </div>
 
     <div class="comparison-image-set">
 
@@ -239,7 +291,12 @@
     <h3 id="BumpEnvLum_YUY2_L">BumpEnvLum_YUY2_L</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>
-        <div class="value">56752.0</div></div>
+        <div class="value">56752.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Exercises BUMPENVMAP_LUMINANCE shading with a YUY2 linear bump map texture. </p>
+        </div>
+    </div>
 
     <div class="comparison-image-set">
 

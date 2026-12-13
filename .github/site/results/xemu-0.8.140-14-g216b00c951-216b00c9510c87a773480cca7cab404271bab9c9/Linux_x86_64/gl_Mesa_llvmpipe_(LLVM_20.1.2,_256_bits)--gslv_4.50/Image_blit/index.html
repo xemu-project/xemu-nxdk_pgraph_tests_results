@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>xemu-0.8.140-14-g216b00c951-216b00c9510c87a773480cca7cab404271bab9c9: Linux_x86_64, GL: Mesa - llvmpipe (LLVM 20.1.2, 256 bits) - 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5, Shader: 4.50 - Image_blit</title>
+    <link rel="stylesheet" href="../../../../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../../../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    
+      <a href="../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Arrow_chevron_up_in_sharp_solid_style.svg" width="32" alt="Navigate up one level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Image_blit</h1>
+
+<div class="label-value-grid">
+    <div class="label"><a href="https://xemu.app">xemu</a> version</div>
+    <div class="value">xemu-0.8.140-14-g216b00c951-216b00c9510c87a773480cca7cab404271bab9c9</div>
+
+    <div class="label">Platform</div>
+    <div class="value">Linux_x86_64</div>
+
+    <div class="label">Renderer</div>
+    <div class="value">OpenGL</div>
+
+    <div class="label">GL info</div>
+    <div class="value">Mesa - llvmpipe (LLVM 20.1.2, 256 bits) - 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5</div>
+
+    <div class="label">GLSL version</div>
+    <div class="value">4.50</div>
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests behavior of the 2D blitting commands.</div>
+    
+        <div class="test-description-line">NV09F, NV012, NV019, NV072</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/image_blit_tests.h#L15">src/tests/image_blit_tests.h</a></div>
+</div>
+
+<h2 id="BlendAndBetas_X8R8G8B8">BlendAndBetas_X8R8G8B8</h2>
+        <div class="test-case-description">
+        <p>BLEND_AND blits of the test image onto the cleared framebuffer with the X8R8G8B8 surface format, one cell per contextual beta (class 0x12) value given in the label. Only bits 30..23 of beta are used as the blend factor (0x007FFFFF blends as 0, 0x7F800000 and 0x7FFFFFFF give the unmodified source) and negative values blend as 0, keeping the destination colour. The X byte of every pixel in the blit rectangle is written as 0xFF.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-14-g216b00c951-216b00c9510c87a773480cca7cab404271bab9c9/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/BlendAndBetas_X8R8G8B8.png" alt="Test result for Image_blit::BlendAndBetas_X8R8G8B8" class="inline-image">
+</div>
+    
+<h2 id="BlendAndBetas_Z8R8G8B8">BlendAndBetas_Z8R8G8B8</h2>
+        <div class="test-case-description">
+        <p>As BlendAndBetas_X8R8G8B8, with the Z8R8G8B8 surface format; the X byte of every written pixel is 0x00.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-14-g216b00c951-216b00c9510c87a773480cca7cab404271bab9c9/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/BlendAndBetas_Z8R8G8B8.png" alt="Test result for Image_blit::BlendAndBetas_Z8R8G8B8" class="inline-image">
+</div>
+    
+<h2 id="BlitBeyondWidth">BlitBeyondWidth</h2>
+        <div class="test-case-description">
+        <p>Demonstrates the interaction between 0x9F image blit operations and assigned GPU tiles. A blit operation is configured with a target smaller than the source. The target address is set within an active GPU tile such that the blit would extend beyond the end of the tile and a guard value is tested to prove that the blit is clipped to stay within the tile. A similar blit is performed outside of the tile, demonstrating that unprotected blits may overdraw the target region.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-14-g216b00c951-216b00c9510c87a773480cca7cab404271bab9c9/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/BlitBeyondWidth.png" alt="Test result for Image_blit::BlitBeyondWidth" class="inline-image">
+</div>
+    
+<h2 id="BlitRenderBlit">BlitRenderBlit</h2>
+        <div class="test-case-description">
+        <p>Blits an image into a render surface, then performs a 3d render on top of the surface, then another blit on top of the composited two. Finally does a srccopy to blit the finished composition to the framebuffer. Demonstrates apparent incorrect ordering in various versions of xemu.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-14-g216b00c951-216b00c9510c87a773480cca7cab404271bab9c9/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/BlitRenderBlit.png" alt="Test result for Image_blit::BlitRenderBlit" class="inline-image">
+</div>
+    
+<h2 id="Clip">Clip</h2>
+        <div class="test-case-description">
+        <p>SRCCOPY A8R8G8B8 blits of a 128x128 region of the test image, each through a different contextual clip rectangle (class 0x19). Each cell&#39;s label gives the clip rectangle as x,y wxh relative to the top left of that cell&#39;s destination; only the part of the image inside the rectangle is written. 0x0, 0x10 and 1x1 rectangles write nothing, nothing and a single pixel respectively, and rectangles extending past the destination leave the blit unclipped on that side.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-14-g216b00c951-216b00c9510c87a773480cca7cab404271bab9c9/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/Clip.png" alt="Test result for Image_blit::Clip" class="inline-image">
+</div>
+    
+<h2 id="DirtyOverlappedDestSurf">DirtyOverlappedDestSurf</h2>
+        <div class="test-case-description">
+        <p>Performs a 3d render into the backbuffer, then a 2D srccopy that completely overwrites it. Finally performs another 3d render, demonstrating incorrect behavior in various versions of xemu.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-14-g216b00c951-216b00c9510c87a773480cca7cab404271bab9c9/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/DirtyOverlappedDestSurf.png" alt="Test result for Image_blit::DirtyOverlappedDestSurf" class="inline-image">
+</div>
+    
+<h2 id="Op_BLENDAND">Op_BLENDAND</h2>
+        <div class="test-case-description">
+        <p>As Op_SRCCOPY, using BLEND_AND with a beta of 0x40000000 (factor 0x80) onto the cleared framebuffer.</p>
+        </div>
+    <h3>Failures</h3>
+        
+        <div class="code-snippet">Unknown blit surface format: 0x2
+AppRun: ../hw/xbox/nv2a/pgraph/gl/blit.c:134: void pgraph_gl_image_blit(NV2AState *): Assertion `!"Unknown blit surface format"' failed.</div>
+        
+        <div class="code-snippet">Unknown blit surface format: 0x2
+AppRun: ../hw/xbox/nv2a/pgraph/gl/blit.c:134: void pgraph_gl_image_blit(NV2AState *): Assertion `!"Unknown blit surface format"' failed.</div>
+        
+        <div class="code-snippet">Unknown blit surface format: 0x2
+AppRun: ../hw/xbox/nv2a/pgraph/gl/blit.c:134: void pgraph_gl_image_blit(NV2AState *): Assertion `!"Unknown blit surface format"' failed.</div>
+        
+<h2 id="Op_BLENDANDPRE">Op_BLENDANDPRE</h2>
+        <div class="test-case-description">
+        <p>As Op_SRCCOPY, using BLEND_AND_PREMULT with a beta4 (class 0x72) of 0x80808080 onto the cleared framebuffer.</p>
+        </div>
+    <h3>Failures</h3>
+        
+        <div class="code-snippet">Unknown blit surface format: 0x2
+AppRun: ../hw/xbox/nv2a/pgraph/gl/blit.c:134: void pgraph_gl_image_blit(NV2AState *): Assertion `!"Unknown blit surface format"' failed.</div>
+        
+        <div class="code-snippet">Unknown blit surface format: 0x2
+AppRun: ../hw/xbox/nv2a/pgraph/gl/blit.c:134: void pgraph_gl_image_blit(NV2AState *): Assertion `!"Unknown blit surface format"' failed.</div>
+        
+        <div class="code-snippet">Unknown blit surface format: 0x2
+AppRun: ../hw/xbox/nv2a/pgraph/gl/blit.c:134: void pgraph_gl_image_blit(NV2AState *): Assertion `!"Unknown blit surface format"' failed.</div>
+        
+<h2 id="Op_SRCCOPY">Op_SRCCOPY</h2>
+        <div class="test-case-description">
+        <p>SRCCOPY blits of the test image into the framebuffer, one cell per NV062 surface format. The source and the destination are both interpreted in the cell&#39;s format, so each cell covers the same 128 framebuffer pixels (512 bytes) per row, i.e. 512 Y8 pixels, 256 16 bit pixels or 128 32 bit pixels. Formats that raise a format exception with this operation are labelled &#34;n/a&#34; and are not blitted.</p>
+        </div>
+    <h3>Failures</h3>
+        
+        <div class="code-snippet">Unknown blit surface format: 0x2
+AppRun: ../hw/xbox/nv2a/pgraph/gl/blit.c:134: void pgraph_gl_image_blit(NV2AState *): Assertion `!"Unknown blit surface format"' failed.</div>
+        
+        <div class="code-snippet">Unknown blit surface format: 0x2
+AppRun: ../hw/xbox/nv2a/pgraph/gl/blit.c:134: void pgraph_gl_image_blit(NV2AState *): Assertion `!"Unknown blit surface format"' failed.</div>
+        
+        <div class="code-snippet">Unknown blit surface format: 0x2
+AppRun: ../hw/xbox/nv2a/pgraph/gl/blit.c:134: void pgraph_gl_image_blit(NV2AState *): Assertion `!"Unknown blit surface format"' failed.</div>
+        
+<h2 id="Op_SRCCOPYPRE">Op_SRCCOPYPRE</h2>
+        <div class="test-case-description">
+        <p>As Op_SRCCOPY, using SRCCOPY_PREMULT with a beta4 (class 0x72) of 0x80808080.</p>
+        </div>
+    <h3>Failures</h3>
+        
+        <div class="code-snippet">Unknown blit surface format: 0x2
+AppRun: ../hw/xbox/nv2a/pgraph/gl/blit.c:134: void pgraph_gl_image_blit(NV2AState *): Assertion `!"Unknown blit surface format"' failed.</div>
+        
+        <div class="code-snippet">Unknown blit surface format: 0x2
+AppRun: ../hw/xbox/nv2a/pgraph/gl/blit.c:134: void pgraph_gl_image_blit(NV2AState *): Assertion `!"Unknown blit surface format"' failed.</div>
+        
+        <div class="code-snippet">Unknown blit surface format: 0x2
+AppRun: ../hw/xbox/nv2a/pgraph/gl/blit.c:134: void pgraph_gl_image_blit(NV2AState *): Assertion `!"Unknown blit surface format"' failed.</div>
+        
+<h2 id="Overlap_BL_Inside">Overlap_BL_Inside</h2>
+        <div class="test-case-description">
+        <p>Tests the boundary condition of xemu&#39;s 2D blit overlap detection by performing a 1x1 pixel blit exactly inside the bottom-left corner of a 3D render surface.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-14-g216b00c951-216b00c9510c87a773480cca7cab404271bab9c9/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/Overlap_BL_Inside.png" alt="Test result for Image_blit::Overlap_BL_Inside" class="inline-image">
+</div>
+    
+<h2 id="Overlap_BL_Outside">Overlap_BL_Outside</h2>
+        <div class="test-case-description">
+        <p>Tests the boundary condition of xemu&#39;s 2D blit overlap detection by performing a 1x1 pixel blit just outside the bottom-left corner of a 3D render surface.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-14-g216b00c951-216b00c9510c87a773480cca7cab404271bab9c9/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/Overlap_BL_Outside.png" alt="Test result for Image_blit::Overlap_BL_Outside" class="inline-image">
+</div>
+    
+<h2 id="Overlap_BR_Inside">Overlap_BR_Inside</h2>
+        <div class="test-case-description">
+        <p>Tests the boundary condition of xemu&#39;s 2D blit overlap detection by performing a 1x1 pixel blit exactly inside the bottom-right corner of a 3D render surface. </p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-14-g216b00c951-216b00c9510c87a773480cca7cab404271bab9c9/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/Overlap_BR_Inside.png" alt="Test result for Image_blit::Overlap_BR_Inside" class="inline-image">
+</div>
+    
+<h2 id="Overlap_BR_Outside">Overlap_BR_Outside</h2>
+        <div class="test-case-description">
+        <p>Tests the boundary condition of xemu&#39;s 2D blit overlap detection by performing a 1x1 pixel blit just outside the bottom-right corner of a 3D render surface.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-14-g216b00c951-216b00c9510c87a773480cca7cab404271bab9c9/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/Overlap_BR_Outside.png" alt="Test result for Image_blit::Overlap_BR_Outside" class="inline-image">
+</div>
+    
+<h2 id="Overlap_TL_Inside">Overlap_TL_Inside</h2>
+        <div class="test-case-description">
+        <p>Tests the boundary condition of xemu&#39;s 2D blit overlap detection by performing a 1x1 pixel blit exactly inside the top-left corner of a 3D render surface.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-14-g216b00c951-216b00c9510c87a773480cca7cab404271bab9c9/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/Overlap_TL_Inside.png" alt="Test result for Image_blit::Overlap_TL_Inside" class="inline-image">
+</div>
+    
+<h2 id="Overlap_TL_Outside">Overlap_TL_Outside</h2>
+        <div class="test-case-description">
+        <p>Tests the boundary condition of xemu&#39;s 2D blit overlap detection by performing a 1x1 pixel blit just outside the top-left corner of a 3D render surface.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-14-g216b00c951-216b00c9510c87a773480cca7cab404271bab9c9/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/Overlap_TL_Outside.png" alt="Test result for Image_blit::Overlap_TL_Outside" class="inline-image">
+</div>
+    
+<h2 id="Overlap_TR_Inside">Overlap_TR_Inside</h2>
+        <div class="test-case-description">
+        <p>Tests the boundary condition of xemu&#39;s 2D blit overlap detection by performing a 1x1 pixel blit exactly inside the top-right corner of a 3D render surface.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-14-g216b00c951-216b00c9510c87a773480cca7cab404271bab9c9/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/Overlap_TR_Inside.png" alt="Test result for Image_blit::Overlap_TR_Inside" class="inline-image">
+</div>
+    
+<h2 id="Overlap_TR_Outside">Overlap_TR_Outside</h2>
+        <div class="test-case-description">
+        <p>Tests the boundary condition of xemu&#39;s 2D blit overlap detection by performing a 1x1 pixel blit just outside the top-right corner of a 3D render surface.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-14-g216b00c951-216b00c9510c87a773480cca7cab404271bab9c9/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/Overlap_TR_Outside.png" alt="Test result for Image_blit::Overlap_TR_Outside" class="inline-image">
+</div>
+    
+</div>
+
+    <script src="../../../../../script.js"></script>
+</body>
+</html>

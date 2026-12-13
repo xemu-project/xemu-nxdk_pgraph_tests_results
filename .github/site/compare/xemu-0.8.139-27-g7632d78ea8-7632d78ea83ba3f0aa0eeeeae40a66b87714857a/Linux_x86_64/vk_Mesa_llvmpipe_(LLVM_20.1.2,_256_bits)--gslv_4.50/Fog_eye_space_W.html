@@ -49,6 +49,34 @@
     
         <div class="test-description-line"></div>
     
+        <div class="test-description-line">With a constant eye position (0, 0, z, w), absolute planar generation matches planar for every sign combination of z and w, including tiny and fractional w. The distance is the signed z / w, with no absolute value applied to z, w, or the quotient.</div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line">The *_ABS fog modes take the absolute value of the planar distance before the fog factor is computed, regardless of the fog generation mode. With fog plane (0, 0, 1, plane_w) the distance is z / w + plane_w, so the absolute value is taken after the plane's w is added: |z / w + plane_w|.</div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line">An eye position of (0, 0, 0, 0) produces a distance of 0 even when the fog plane's w is nonzero.</div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line">With w = +0 or -0 and z != 0, the linear, linear_abs and exp fog modes produce no fog, while exp_abs, exp2 and exp2_abs produce full fog.</div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line">With FOG_X and SPEC_ALPHA generation the *_ABS fog modes take the absolute value of the fog coordinate or specular alpha. Specular alpha is used unclamped, so both generation modes produce the same fog for the same value.</div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line">When the planar distance changes sign across a primitive, absolute planar generation still matches planar. The *_ABS fog modes take the absolute value of the distance interpolated at each pixel, not at each vertex.</div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line">The exp and exp2 fog factors are computed at each pixel from the interpolated distance, so a quad whose distance ranges from 0 to 30 follows the exp or exp2 curve across its width rather than a linear ramp between its edges.</div>
+    
+        <div class="test-description-line"></div>
+    
         <div class="test-description-line"></div>
     
         <div class="test-description-line">The eye-space position is divided by its w component before fog generation in planar, absolute planar, and radial modes. Uniformly scaling the model view matrix or the vertex position (including by a negative value) has no effect on fog, while altering only the eye-space w changes the fog distance to (eye.xyz / eye.w).</div>
@@ -58,10 +86,24 @@
         <div class="test-description-line">An eye-space position of (0, 0, 0, 0) produces no fog in every mode.</div>
     
         <div class="test-description-line">Absolute planar generation does not discard the sign of a tiny negative w (-1e-6 matches planar, not radial).</div>
+    
+        <div class="test-description-line">With a constant eye position (0, 0, z, w), absolute planar generation matches planar for every sign combination of z and w, including tiny and fractional w. The distance is the signed z / w, with no absolute value applied to z, w, or the quotient.</div>
+    
+        <div class="test-description-line">The *_ABS fog modes take the absolute value of the planar distance before the fog factor is computed, regardless of the fog generation mode. With fog plane (0, 0, 1, plane_w) the distance is z / w + plane_w, so the absolute value is taken after the plane's w is added: |z / w + plane_w|.</div>
+    
+        <div class="test-description-line">An eye position of (0, 0, 0, 0) produces a distance of 0 even when the fog plane's w is nonzero.</div>
+    
+        <div class="test-description-line">With w = +0 or -0 and z != 0, the linear, linear_abs and exp fog modes produce no fog, while exp_abs, exp2 and exp2_abs produce full fog.</div>
+    
+        <div class="test-description-line">With FOG_X and SPEC_ALPHA generation the *_ABS fog modes take the absolute value of the fog coordinate or specular alpha. Specular alpha is used unclamped, so both generation modes produce the same fog for the same value.</div>
+    
+        <div class="test-description-line">When the planar distance changes sign across a primitive, absolute planar generation still matches planar. The *_ABS fog modes take the absolute value of the distance interpolated at each pixel, not at each vertex.</div>
+    
+        <div class="test-description-line">The exp and exp2 fog factors are computed at each pixel from the interpolated distance, so a quad whose distance ranges from 0 to 30 follows the exp or exp2 curve across its width rather than a linear ramp between its edges.</div>
     </div>
     
     <div class="label">Suite class def</div>
-    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/fog_eye_space_w_tests.h#L36">src/tests/fog_eye_space_w_tests.h</a></div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/fog_eye_space_w_tests.h#L51">src/tests/fog_eye_space_w_tests.h</a></div>
     <div class="label">Golden results</div>
     <div class="value"><a href="https://abaire.github.io/nxdk_pgraph_tests_golden_results/results/Fog_eye_space_W/index.html">https://abaire.github.io/nxdk_pgraph_tests_golden_results/results/Fog_eye_space_W/index.html</a></div>
 </div>

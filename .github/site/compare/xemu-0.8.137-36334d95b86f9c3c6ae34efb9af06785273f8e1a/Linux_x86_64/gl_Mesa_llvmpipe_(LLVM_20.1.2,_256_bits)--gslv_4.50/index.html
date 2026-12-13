@@ -7661,8 +7661,15 @@
 
     <h2><a href="Bump_env_lum.html">Bump_env_lum</a></h2>
     <div class="label-value-grid">
+        <div class="label">Description</div>
+        <div class="value">
+            <div class="test-description-line">Tests NV2A BUMPENVMAP_LUMINANCE texture shading across bump map texture formats and signed/unsigned component filtering.</div>
+        
+            <div class="test-description-line">The perturbed stage samples a 256x256 swizzled A8R8G8B8 texture with nearest filtering and mirrored wrapping, whose texels hold their own coordinates (R = x, G = y, B = 0xFF, A = 0xFF). The luminance factor scales RGB, so B reports the luminance factor and R / B and G / B report the texel that the perturbed texture coordinate selected.</div>
+        </div>
+        
         <div class="label">Suite class def</div>
-        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/bump_env_lum_tests.h#L13">src/tests/bump_env_lum_tests.h</a></div>
+        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/bump_env_lum_tests.h#L21">src/tests/bump_env_lum_tests.h</a></div>
     </div>
 
 
@@ -7670,7 +7677,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_DXT1">BumpEnvLum_DXT1</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">86445.0</div></div>
+            <div class="value">86445.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with a DXT1 swizzled bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -7698,7 +7710,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_R6G5B5_B">BumpEnvLum_R6G5B5_B</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">26301.0</div></div>
+            <div class="value">26301.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an R6G5B5 swizzled bump map texture using alternate blue color channel mapping.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -7726,7 +7743,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_R6G5B5_B_R90">BumpEnvLum_R6G5B5_B_R90</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">27252.0</div></div>
+            <div class="value">27252.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an R6G5B5 swizzled bump map texture rotated 90 degrees with alternate blue mapping.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -7754,7 +7776,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_UYVY_L">BumpEnvLum_UYVY_L</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">56752.0</div></div>
+            <div class="value">56752.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with a UYVY linear bump map texture.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -7782,7 +7809,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_X8R8G8B8_B">BumpEnvLum_X8R8G8B8_B</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">25331.0</div></div>
+            <div class="value">25331.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an X8R8G8B8 swizzled bump map texture using alternate blue color channel mapping.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -7810,7 +7842,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_X8R8G8B8_B_R90">BumpEnvLum_X8R8G8B8_B_R90</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">27211.0</div></div>
+            <div class="value">27211.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with an X8R8G8B8 swizzled bump map texture rotated 90 degrees with alternate blue mapping.</p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -7838,7 +7875,12 @@
         <h3 id="Bump_env_lum_BumpEnvLum_YUY2_L">BumpEnvLum_YUY2_L</h3>
         <div class="label-value-grid">
             <div class="label">Difference</div>
-            <div class="value">56752.0</div></div>
+            <div class="value">56752.0</div>
+            <div class="label">Description</div>
+            <div class="value">
+                <p>Exercises BUMPENVMAP_LUMINANCE shading with a YUY2 linear bump map texture. </p>
+            </div>
+        </div>
 
         <div class="comparison-image-set">
 
@@ -7870,10 +7912,12 @@
         <div class="label">Description</div>
         <div class="value">
             <div class="test-description-line">Exercises bump mapping via projective 2D and dot product / bumpenvmap shader stages. Tests standard 8-bit du/dv bump mapping with G8B8, R6G5B5, and other formats across combinations of signed and unsigned coordinates, 90-degree rotations, and cross-channel mappings. Also exercises 16-bit HILO bump mapping using NV097_SET_TEXTURE_FORMAT_COLOR_SZ_YB_16_YA_16 and NV097_SET_TEXTURE_FORMAT_COLOR_LU_IMAGE_YB16YA16.</div>
+        
+            <div class="test-description-line">The perturbed stage samples a 256x256 swizzled A8R8G8B8 texture with nearest filtering and mirrored wrapping, whose texels hold their own coordinates (R = x, G = y, B = 0xFF, A = 0xFF). Each output pixel therefore reports the texel that the perturbed texture coordinate selected.</div>
         </div>
         
         <div class="label">Suite class def</div>
-        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/bump_map_tests.h#L21">src/tests/bump_map_tests.h</a></div>
+        <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/bump_map_tests.h#L25">src/tests/bump_map_tests.h</a></div>
     </div>
 
 
@@ -19241,403 +19285,6 @@
             </div>
             <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/DirtyOverlappedDestSurf.png" alt="Source image for Image_blit::DirtyOverlappedDestSurf" class="image-comparison" data-state="source">
             <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/DirtyOverlappedDestSurf.png" alt="Golden image for Image_blit::DirtyOverlappedDestSurf" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B44400000">ImgBlt_BLENDAND_XRGB_B44400000</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">2946.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_BLENDAND_XRGB_B44400000-diff.png" alt="Diff result for Image_blit::ImgBlt_BLENDAND_XRGB_B44400000" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B44400000.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B44400000.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B44400000.png" alt="Source image for Image_blit::ImgBlt_BLENDAND_XRGB_B44400000" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B44400000.png" alt="Golden image for Image_blit::ImgBlt_BLENDAND_XRGB_B44400000" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B444FFFFF">ImgBlt_BLENDAND_XRGB_B444FFFFF</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">2946.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_BLENDAND_XRGB_B444FFFFF-diff.png" alt="Diff result for Image_blit::ImgBlt_BLENDAND_XRGB_B444FFFFF" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B444FFFFF.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B444FFFFF.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B444FFFFF.png" alt="Source image for Image_blit::ImgBlt_BLENDAND_XRGB_B444FFFFF" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B444FFFFF.png" alt="Golden image for Image_blit::ImgBlt_BLENDAND_XRGB_B444FFFFF" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B66800000">ImgBlt_BLENDAND_XRGB_B66800000</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_BLENDAND_XRGB_B66800000-diff.png" alt="Diff result for Image_blit::ImgBlt_BLENDAND_XRGB_B66800000" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B66800000.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B66800000.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B66800000.png" alt="Source image for Image_blit::ImgBlt_BLENDAND_XRGB_B66800000" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B66800000.png" alt="Golden image for Image_blit::ImgBlt_BLENDAND_XRGB_B66800000" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B7F800000">ImgBlt_BLENDAND_XRGB_B7F800000</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_BLENDAND_XRGB_B7F800000-diff.png" alt="Diff result for Image_blit::ImgBlt_BLENDAND_XRGB_B7F800000" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B7F800000.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B7F800000.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B7F800000.png" alt="Source image for Image_blit::ImgBlt_BLENDAND_XRGB_B7F800000" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B7F800000.png" alt="Golden image for Image_blit::ImgBlt_BLENDAND_XRGB_B7F800000" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_BLENDAND_XRGB_B7FFFFFFF">ImgBlt_BLENDAND_XRGB_B7FFFFFFF</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_BLENDAND_XRGB_B7FFFFFFF-diff.png" alt="Diff result for Image_blit::ImgBlt_BLENDAND_XRGB_B7FFFFFFF" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B7FFFFFFF.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B7FFFFFFF.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_BLENDAND_XRGB_B7FFFFFFF.png" alt="Source image for Image_blit::ImgBlt_BLENDAND_XRGB_B7FFFFFFF" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_BLENDAND_XRGB_B7FFFFFFF.png" alt="Golden image for Image_blit::ImgBlt_BLENDAND_XRGB_B7FFFFFFF" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_Clip_0_0_640_480">ImgBlt_Clip_0_0_640_480</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">5632.0</div>
-            <div class="label">Description</div>
-            <div class="value">
-                <p>Demonstrates expected behavior of the contextual clip rectangle (class 0x19) during image blits.</p>
-            </div>
-        </div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_Clip_0_0_640_480-diff.png" alt="Diff result for Image_blit::ImgBlt_Clip_0_0_640_480" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_0_0_640_480.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_0_0_640_480.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_0_0_640_480.png" alt="Source image for Image_blit::ImgBlt_Clip_0_0_640_480" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_0_0_640_480.png" alt="Golden image for Image_blit::ImgBlt_Clip_0_0_640_480" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_Clip_300_200_16_24">ImgBlt_Clip_300_200_16_24</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">14139.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_Clip_300_200_16_24-diff.png" alt="Diff result for Image_blit::ImgBlt_Clip_300_200_16_24" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_300_200_16_24.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_300_200_16_24.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_300_200_16_24.png" alt="Source image for Image_blit::ImgBlt_Clip_300_200_16_24" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_300_200_16_24.png" alt="Golden image for Image_blit::ImgBlt_Clip_300_200_16_24" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_Clip_320_240_0_0">ImgBlt_Clip_320_240_0_0</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">14203.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_Clip_320_240_0_0-diff.png" alt="Diff result for Image_blit::ImgBlt_Clip_320_240_0_0" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_0_0.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_0_0.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_0_0.png" alt="Source image for Image_blit::ImgBlt_Clip_320_240_0_0" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_0_0.png" alt="Golden image for Image_blit::ImgBlt_Clip_320_240_0_0" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_Clip_320_240_0_10">ImgBlt_Clip_320_240_0_10</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">14203.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_Clip_320_240_0_10-diff.png" alt="Diff result for Image_blit::ImgBlt_Clip_320_240_0_10" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_0_10.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_0_10.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_0_10.png" alt="Source image for Image_blit::ImgBlt_Clip_320_240_0_10" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_0_10.png" alt="Golden image for Image_blit::ImgBlt_Clip_320_240_0_10" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_Clip_320_240_1_1">ImgBlt_Clip_320_240_1_1</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">14202.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_Clip_320_240_1_1-diff.png" alt="Diff result for Image_blit::ImgBlt_Clip_320_240_1_1" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_1_1.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_1_1.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_1_1.png" alt="Source image for Image_blit::ImgBlt_Clip_320_240_1_1" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_1_1.png" alt="Golden image for Image_blit::ImgBlt_Clip_320_240_1_1" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_Clip_320_240_640_480">ImgBlt_Clip_320_240_640_480</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">11351.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_Clip_320_240_640_480-diff.png" alt="Diff result for Image_blit::ImgBlt_Clip_320_240_640_480" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_640_480.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_640_480.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_640_480.png" alt="Source image for Image_blit::ImgBlt_Clip_320_240_640_480" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_640_480.png" alt="Golden image for Image_blit::ImgBlt_Clip_320_240_640_480" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_Clip_320_240_64_40">ImgBlt_Clip_320_240_64_40</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">12135.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_Clip_320_240_64_40-diff.png" alt="Diff result for Image_blit::ImgBlt_Clip_320_240_64_40" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_64_40.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_64_40.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_Clip_320_240_64_40.png" alt="Source image for Image_blit::ImgBlt_Clip_320_240_64_40" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_Clip_320_240_64_40.png" alt="Golden image for Image_blit::ImgBlt_Clip_320_240_64_40" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_SRCCOPY_ARGB_B00000000">ImgBlt_SRCCOPY_ARGB_B00000000</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_SRCCOPY_ARGB_B00000000-diff.png" alt="Diff result for Image_blit::ImgBlt_SRCCOPY_ARGB_B00000000" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_SRCCOPY_ARGB_B00000000.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_SRCCOPY_ARGB_B00000000.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_SRCCOPY_ARGB_B00000000.png" alt="Source image for Image_blit::ImgBlt_SRCCOPY_ARGB_B00000000" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_SRCCOPY_ARGB_B00000000.png" alt="Golden image for Image_blit::ImgBlt_SRCCOPY_ARGB_B00000000" class="image-comparison" data-state="golden" style="display: none;">
-        </div>
-        
-
-        </div>
-
-    
-        <h3 id="Image_blit_ImgBlt_SRCCOPY_XRGB_B00000000">ImgBlt_SRCCOPY_XRGB_B00000000</h3>
-        <div class="label-value-grid">
-            <div class="label">Difference</div>
-            <div class="value">5632.0</div></div>
-
-        <div class="comparison-image-set">
-
-        <div class="image-container">
-        
-        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/ImgBlt_SRCCOPY_XRGB_B00000000-diff.png" alt="Diff result for Image_blit::ImgBlt_SRCCOPY_XRGB_B00000000" class="inline-image">
-        
-        </div>
-
-
-        
-        <div class="image-pair">
-            <div class="image-pair-title-bar">
-                <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_SRCCOPY_XRGB_B00000000.png">Source</a></div>
-                <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_SRCCOPY_XRGB_B00000000.png">Golden</a></div>
-            </div>
-            <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.137-36334d95b86f9c3c6ae34efb9af06785273f8e1a/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/ImgBlt_SRCCOPY_XRGB_B00000000.png" alt="Source image for Image_blit::ImgBlt_SRCCOPY_XRGB_B00000000" class="image-comparison" data-state="source">
-            <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/ImgBlt_SRCCOPY_XRGB_B00000000.png" alt="Golden image for Image_blit::ImgBlt_SRCCOPY_XRGB_B00000000" class="image-comparison" data-state="golden" style="display: none;">
         </div>
         
 
