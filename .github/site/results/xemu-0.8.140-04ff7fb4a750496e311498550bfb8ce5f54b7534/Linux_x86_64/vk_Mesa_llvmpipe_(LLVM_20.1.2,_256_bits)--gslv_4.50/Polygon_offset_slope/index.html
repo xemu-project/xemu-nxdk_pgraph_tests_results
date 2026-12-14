@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534: Linux_x86_64, GL: Mesa - llvmpipe (LLVM 20.1.2, 256 bits) - 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5, Shader: 4.50 - Polygon_offset_slope</title>
+    <link rel="stylesheet" href="../../../../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../../../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    
+      <a href="../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Arrow_chevron_up_in_sharp_solid_style.svg" width="32" alt="Navigate up one level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Polygon_offset_slope</h1>
+
+<div class="label-value-grid">
+    <div class="label"><a href="https://xemu.app">xemu</a> version</div>
+    <div class="value">xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534</div>
+
+    <div class="label">Platform</div>
+    <div class="value">Linux_x86_64</div>
+
+    <div class="label">Renderer</div>
+    <div class="value">Vulkan</div>
+
+    <div class="label">GL info</div>
+    <div class="value">Mesa - llvmpipe (LLVM 20.1.2, 256 bits) - 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5</div>
+
+    <div class="label">GLSL version</div>
+    <div class="value">4.50</div>
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests the slope term (NV097_SET_POLYGON_OFFSET_SCALE_FACTOR) of the polygon offset on 24-bit fixed point depth for a sweep of small depth gradients and a sweep of factors, with a constant bias of 0.</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/polygon_offset_slope_tests.h#L16">src/tests/polygon_offset_slope_tests.h</a></div>
+</div>
+
+<h2 id="PolygonOffset_Factor_Sweep">PolygonOffset_Factor_Sweep</h2>
+        <div class="test-case-description">
+        <p>As PolygonOffset_Slope_Sweep, but every tile has a total depth change of 16 zeta units over its 16 pixels (slope 1 per pixel) and the factor of the left tile is k / 4 for k = 0 to 15. The three rows use the same three gradient directions. The printed value is the offset added to the center of the tile. All three rows read 0 0 1 1 1 1 2 2 2 2 3 3 3 3 4 4, i.e. factor * slope rounded to the nearest integer with halves rounded up. With half-integer pixel centers the unoffset depth at the sampled pixel has a fractional part of 0.5, so this is equally consistent with the exact offset being added before the final depth is truncated.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Polygon_offset_slope/PolygonOffset_Factor_Sweep.png" alt="Test result for Polygon_offset_slope::PolygonOffset_Factor_Sweep" class="inline-image">
+</div>
+    
+<h2 id="PolygonOffset_Factor_Sweep_ZB">PolygonOffset_Factor_Sweep_ZB</h2>
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Polygon_offset_slope/PolygonOffset_Factor_Sweep_ZB.png" alt="Test result for Polygon_offset_slope::PolygonOffset_Factor_Sweep_ZB" class="inline-image">
+</div>
+    
+<h2 id="PolygonOffset_Slope_Sweep">PolygonOffset_Slope_Sweep</h2>
+        <div class="test-case-description">
+        <p>Draws, on a 24-bit fixed point zeta surface (passthrough vertex program, vertex w = 1, depth test ALWAYS, depth clip 0..2^24, polygon offset fill enabled, bias 0) pairs of 16x16 pixel tiles. Both tiles of a pair have the same depth gradient; the left one is drawn with NV097_SET_POLYGON_OFFSET_SCALE_FACTOR = 16, the right one with 0. The gradient (total depth change over the tile, in zeta units) is k, for k = 0 to 15, i.e. a slope of k / 16 per pixel. There are three rows of 16 pairs: depth increasing downward, depth increasing to the right, and depth decreasing downward (total change -k). The printed value for each pair is the zeta word at the tile center minus the zeta word at the center of its twin, so it is the offset the hardware added for that slope. All 48 tiles are drawn, and every row reads 0 1 2 ... 15 (offset = factor * |slope| exactly), identical for the dy+, dx+ and dy- rows.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Polygon_offset_slope/PolygonOffset_Slope_Sweep.png" alt="Test result for Polygon_offset_slope::PolygonOffset_Slope_Sweep" class="inline-image">
+</div>
+    
+<h2 id="PolygonOffset_Slope_Sweep_ZB">PolygonOffset_Slope_Sweep_ZB</h2>
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Polygon_offset_slope/PolygonOffset_Slope_Sweep_ZB.png" alt="Test result for Polygon_offset_slope::PolygonOffset_Slope_Sweep_ZB" class="inline-image">
+</div>
+    
+</div>
+
+    <script src="../../../../../script.js"></script>
+</body>
+</html>

@@ -30,6 +30,96 @@
 
 
 
+    <h3 id="Dither_Anchor">Dither_Anchor</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">12606.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Blocks at nominal positions that are multiples of 16, block 0 unshifted and the others offset by (dx, dy) of (1, 0), (2, 0), (4, 0), (8, 0), (12, 0), (0, 4) and (8, 4). The first section is opaque grey 0x41, the second grey 0x85 with SRC_ALPHA alpha 0x80 over a 0x00 destination and the third grey 0x41 with alpha 0xC0 over a 0x00 destination. &#34;rel&#34; is the number of pixels (of 1024) equal to the pixel at the same position inside block 0. &#34;abs&#34; is the number equal to block 0&#39;s pixel at the same surface position modulo 16. Block 0 is 1024 for both by definition. &#34;abs&#34; is 1024 for every block, so the pattern is anchored to the surface origin. &#34;rel&#34; is below 1024 for every offset block: 368, 720, 832, 704, 832, 832 and 704 in the opaque section, 400, 720, 736, 544, 736, 736 and 544 in the alpha 0x80 section, and 912, 912, 976, 944, 976, 976 and 944 in the alpha 0xC0 section, where only red and blue are dithered.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Surface_format/Dither_Anchor-diff.png" alt="Diff result for Surface_format::Dither_Anchor" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_format/Dither_Anchor.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_format/Dither_Anchor.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_format/Dither_Anchor.png" alt="Source image for Surface_format::Dither_Anchor" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_format/Dither_Anchor.png" alt="Golden image for Surface_format::Dither_Anchor" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="Dither_Blend_Model">Dither_Blend_Model</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">18273.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Same readout as Dither_Opaque_Ranges for greys 0x80-0x87 with blending on. The first section is ONE,ZERO over a CPU-written 0xC0 destination, the second SRC_ALPHA,ONE_MINUS_SRC_ALPHA with alpha 0x80 over a 0x00 destination and the third the same over a 0xC0 destination. The ONE,ZERO section is pixel for pixel identical to the 0x80-0x87 section of Dither_Opaque_Ranges. Over 0x00, red is 08 with 0/0/0/0/0/8/16/24 64ths and green 10 with 0/0/0/16/32/48 64ths for 0x80-0x85 and 11/0 for 0x86 and 0x87. Over 0xC0 the lowest fields are 14 (red) and 28 (green, 29 for 0x86 and 0x87), and every block stores the same incremented pixels as the matching block over 0x00.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Surface_format/Dither_Blend_Model-diff.png" alt="Diff result for Surface_format::Dither_Blend_Model" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_format/Dither_Blend_Model.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_format/Dither_Blend_Model.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_format/Dither_Blend_Model.png" alt="Source image for Surface_format::Dither_Blend_Model" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_format/Dither_Blend_Model.png" alt="Golden image for Surface_format::Dither_Blend_Model" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="Dither_Opaque_Ranges">Dither_Opaque_Ranges</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">21939.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Renders opaque flat greys 0x00-0x07, 0x80-0x87 and 0xF8-0xFF into an R5G6B5 surface with NV097_SET_DITHER_ENABLE on and blending off, then decodes each block as in the Dither pages, with its LSB copy 36 pixels below. Below each block, R and G give the lowest stored red and green field in hex and, after the slash, the number of pixels whose field is one above it in 64ths of the block. A &#34;!&#34; marks a block with a field more than one above its lowest. No block is marked. Red reads 0/8/16/24/32/40/48/56 64ths for low bits 0-7 and green 0/16/32/48 for low bits 0-3 and again for 4-7, with the lowest field the truncated grey. The 0x00-0x07 and 0x80-0x87 sections store the same pattern pixel for pixel, so the LSB copies of the two rows are identical. In the 0xF8-0xFF section red and blue store 31 everywhere, while green stores 62 with the same pattern as the other rows for 0xF8-0xFB and 63 everywhere for 0xFC-0xFF.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Surface_format/Dither_Opaque_Ranges-diff.png" alt="Diff result for Surface_format::Dither_Opaque_Ranges" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_format/Dither_Opaque_Ranges.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_format/Dither_Opaque_Ranges.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Surface_format/Dither_Opaque_Ranges.png" alt="Source image for Surface_format::Dither_Opaque_Ranges" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_format/Dither_Opaque_Ranges.png" alt="Golden image for Surface_format::Dither_Opaque_Ranges" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
     <h3 id="Dither_R5G6B5_On">Dither_R5G6B5_On</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>

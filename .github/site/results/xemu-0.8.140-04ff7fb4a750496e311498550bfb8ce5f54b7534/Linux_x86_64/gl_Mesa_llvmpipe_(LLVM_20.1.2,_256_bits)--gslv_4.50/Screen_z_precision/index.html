@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534: Linux_x86_64, GL: Mesa - llvmpipe (LLVM 20.1.2, 256 bits) - 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5, Shader: 4.50 - Screen_z_precision</title>
+    <link rel="stylesheet" href="../../../../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../../../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    
+      <a href="../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Arrow_chevron_up_in_sharp_solid_style.svg" width="32" alt="Navigate up one level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Screen_z_precision</h1>
+
+<div class="label-value-grid">
+    <div class="label"><a href="https://xemu.app">xemu</a> version</div>
+    <div class="value">xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534</div>
+
+    <div class="label">Platform</div>
+    <div class="value">Linux_x86_64</div>
+
+    <div class="label">Renderer</div>
+    <div class="value">OpenGL</div>
+
+    <div class="label">GL info</div>
+    <div class="value">Mesa - llvmpipe (LLVM 20.1.2, 256 bits) - 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5</div>
+
+    <div class="label">GLSL version</div>
+    <div class="value">4.50</div>
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests which 24-bit fixed point depth words result from screen space vertex z values that are one unit apart around 2^23 and 2^24, from values that are not integers, and from values at and above 2^24, on both the fixed function and the programmable vertex pipeline, and which float zeta words result when the screen z of a primitive spans several exponents.</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/screen_z_precision_tests.h#L17">src/tests/screen_z_precision_tests.h</a></div>
+</div>
+
+<h2 id="ScreenZ_FixedFunction_Assumptions">ScreenZ_FixedFunction_Assumptions</h2>
+        <div class="test-case-description">
+        <p>Shows which viewport state the fixed function path applies to screen z. Four rows of 8 flat quads at z = 2^23 + 0 .. 7 on the fixed function path, with the x/y viewport offset 0 on every row: row 1: viewport z scale 0, viewport z offset 0, composite z scale 1; row 2: as row 1 with viewport z scale 16777215; row 3: as row 1 with viewport z offset 1000; row 4: composite z scale 256 with vertex z = z / 256. Rows 1, 2 and 4 read 800000 .. 800007: the viewport z scale is not applied and the composite matrix z row is applied exactly. Row 3 reads 8003E8 .. 8003EF: the viewport z offset is added. (The x/y viewport offset is added as well, which is why every page that draws through the fixed function path here sets it to 0.)</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Screen_z_precision/ScreenZ_FixedFunction_Assumptions.png" alt="Test result for Screen_z_precision::ScreenZ_FixedFunction_Assumptions" class="inline-image">
+</div>
+    
+<h2 id="ScreenZ_FixedFunction_Assumptions_ZB">ScreenZ_FixedFunction_Assumptions_ZB</h2>
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Screen_z_precision/ScreenZ_FixedFunction_Assumptions_ZB.png" alt="Test result for Screen_z_precision::ScreenZ_FixedFunction_Assumptions_ZB" class="inline-image">
+</div>
+    
+<h2 id="ScreenZ_FloatZeta_Ramps">ScreenZ_FloatZeta_Ramps</h2>
+        <div class="test-case-description">
+        <p>Draws 7 rows on a 24-bit float zeta surface (Z24S8 with NV097_SET_CONTROL0_Z_FORMAT_FLOAT, depth test ALWAYS, clip range 0 .. 1e30) with the passthrough vertex program. Each row has an 8x8 quad and a 64x8 quad whose left corners have the row&#39;s first z and whose right corners have its second z, both given as exact float zeta words (exponent in bits 23..16, 16 bit mantissa). The CPU then paints every pixel of both quads with its stored word as the color (red = bits 23..16, green = 15..8, blue = 7..0) and prints the words at the center row of the 8x8 quad, x = 0 .. 7. Every printed word is z interpolated linearly in screen space at the pixel center, x + 0.5, with the mantissa truncated to 16 bits: 0 .. 2^-17: 6A0000 6B8000 6C4000 6CC000 6D2000 6D6000 6DA000 6DE000. 2^-37 .. 0.5: 7A0000 7B8000 7C4000 7CC000 7D2000 7D6000 7DA000 7DE000. 0.5 .. 2^-37: the same words as 2^-37 .. 0.5 in reverse order. 2^-17 .. 2^-16: 6E1000 6E3000 6E5000 6E7000 6E9000 6EB000 6ED000 6EF000. 0.25 .. 0.75: 7D2000 7D6000 7DA000 7DE000 7E1000 7E3000 7E5000 7E7000. 1 .. 2^16: 8B000F 8C8006 8D4002 8DC002 8E2000 8E6000 8EA000 8EE000. 0 .. 1: 7B0000 7C8000 7D4000 7DC000 7E2000 7E6000 7EA000 7EE000. </p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Screen_z_precision/ScreenZ_FloatZeta_Ramps.png" alt="Test result for Screen_z_precision::ScreenZ_FloatZeta_Ramps" class="inline-image">
+</div>
+    
+<h2 id="ScreenZ_FloatZeta_Ramps_ZB">ScreenZ_FloatZeta_Ramps_ZB</h2>
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Screen_z_precision/ScreenZ_FloatZeta_Ramps_ZB.png" alt="Test result for Screen_z_precision::ScreenZ_FloatZeta_Ramps_ZB" class="inline-image">
+</div>
+    
+<h2 id="ScreenZ_Precision_FixedFunction">ScreenZ_Precision_FixedFunction</h2>
+        <div class="test-case-description">
+        <p>Draws 4 rows of 8 flat quads on a 24-bit fixed point zeta surface (depth test ALWAYS, depth clip 0..2^26 with clamping, no polygon offset), each quad at a different constant screen space z, and prints the zeta word at the center of each quad as 24-bit hex. The fixed function pipeline is used with identity model view, a composite matrix that produces screen coordinates with a z scale of 1 (vertex w = 1) and a zero viewport offset. Expected words: 2^23 - 4 .. 2^23 + 3, step 1: 7FFFFC 7FFFFD 7FFFFE 7FFFFF 800000 800001 800002 800003 (z is exact through 2^23). 2^24 - 8 .. 2^24 - 1, step 1: FFFFF8 .. FFFFFF, one word per unit up to the largest 24-bit word. 2^24 .. 2^24 + 14, step 2: FFFFFF for every cell (z at or above 2^24 saturates). 2^22 .. 2^22 + 3.5, step 0.5: 400000 400000 400001 400001 400002 400002 400003 400003 (fractional z truncates).</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Screen_z_precision/ScreenZ_Precision_FixedFunction.png" alt="Test result for Screen_z_precision::ScreenZ_Precision_FixedFunction" class="inline-image">
+</div>
+    
+<h2 id="ScreenZ_Precision_FixedFunction_ZB">ScreenZ_Precision_FixedFunction_ZB</h2>
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Screen_z_precision/ScreenZ_Precision_FixedFunction_ZB.png" alt="Test result for Screen_z_precision::ScreenZ_Precision_FixedFunction_ZB" class="inline-image">
+</div>
+    
+<h2 id="ScreenZ_Precision_Program">ScreenZ_Precision_Program</h2>
+        <div class="test-case-description">
+        <p>As ScreenZ_Precision_FixedFunction using the passthrough vertex program, which outputs the vertex z unchanged. The words are identical to ScreenZ_Precision_FixedFunction.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Screen_z_precision/ScreenZ_Precision_Program.png" alt="Test result for Screen_z_precision::ScreenZ_Precision_Program" class="inline-image">
+</div>
+    
+<h2 id="ScreenZ_Precision_Program_ZB">ScreenZ_Precision_Program_ZB</h2>
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Screen_z_precision/ScreenZ_Precision_Program_ZB.png" alt="Test result for Screen_z_precision::ScreenZ_Precision_Program_ZB" class="inline-image">
+</div>
+    
+</div>
+
+    <script src="../../../../../script.js"></script>
+</body>
+</html>

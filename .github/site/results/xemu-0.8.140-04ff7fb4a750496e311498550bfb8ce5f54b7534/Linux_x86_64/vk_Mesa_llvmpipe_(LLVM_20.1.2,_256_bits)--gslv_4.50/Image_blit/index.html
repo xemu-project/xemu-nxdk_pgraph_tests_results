@@ -40,6 +40,24 @@
     <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/image_blit_tests.h#L15">src/tests/image_blit_tests.h</a></div>
 </div>
 
+<h2 id="BlendAndBetas_X8R8G8B8">BlendAndBetas_X8R8G8B8</h2>
+        <div class="test-case-description">
+        <p>BLEND_AND blits of the test image onto the cleared framebuffer with the X8R8G8B8 surface format, one cell per contextual beta (class 0x12) value given in the label. Only bits 30..23 of beta are used as the blend factor (0x007FFFFF blends as 0, 0x7F800000 and 0x7FFFFFFF give the unmodified source) and negative values blend as 0, keeping the destination colour. The X byte of every pixel in the blit rectangle is written as 0xFF.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/BlendAndBetas_X8R8G8B8.png" alt="Test result for Image_blit::BlendAndBetas_X8R8G8B8" class="inline-image">
+</div>
+    
+<h2 id="BlendAndBetas_Z8R8G8B8">BlendAndBetas_Z8R8G8B8</h2>
+        <div class="test-case-description">
+        <p>As BlendAndBetas_X8R8G8B8, with the Z8R8G8B8 surface format; the X byte of every written pixel is 0x00.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/BlendAndBetas_Z8R8G8B8.png" alt="Test result for Image_blit::BlendAndBetas_Z8R8G8B8" class="inline-image">
+</div>
+    
 <h2 id="BlitBeyondWidth">BlitBeyondWidth</h2>
         <div class="test-case-description">
         <p>Demonstrates the interaction between 0x9F image blit operations and assigned GPU tiles. A blit operation is configured with a target smaller than the source. The target address is set within an active GPU tile such that the blit would extend beyond the end of the tile and a guard value is tested to prove that the blit is clipped to stay within the tile. A similar blit is performed outside of the tile, demonstrating that unprotected blits may overdraw the target region.</p>
@@ -56,6 +74,15 @@
     
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/BlitRenderBlit.png" alt="Test result for Image_blit::BlitRenderBlit" class="inline-image">
+</div>
+    
+<h2 id="Clip">Clip</h2>
+        <div class="test-case-description">
+        <p>SRCCOPY A8R8G8B8 blits of a 128x128 region of the test image, each through a different contextual clip rectangle (class 0x19). Each cell&#39;s label gives the clip rectangle as x,y wxh relative to the top left of that cell&#39;s destination; only the part of the image inside the rectangle is written. 0x0, 0x10 and 1x1 rectangles write nothing, nothing and a single pixel respectively, and rectangles extending past the destination leave the blit unclipped on that side.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/Clip.png" alt="Test result for Image_blit::Clip" class="inline-image">
 </div>
     
 <h2 id="DirtyOverlappedDestSurf">DirtyOverlappedDestSurf</h2>

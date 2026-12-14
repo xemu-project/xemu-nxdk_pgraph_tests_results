@@ -120,6 +120,33 @@
     <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/fog_eye_space_w_tests.h#L51">src/tests/fog_eye_space_w_tests.h</a></div>
 </div>
 
+<h2 id="ConstEyeGradExp">ConstEyeGradExp</h2>
+        <div class="test-case-description">
+        <p>The ConstEyeGradient setup with planar fog generation and the linear, exp, exp_abs, exp2 and exp2_abs fog modes. The exp and exp2 quads are not linear ramps between their edge values: the fog factor follows the exp or exp2 curve of the distance interpolated at each pixel. Where z changes sign, exp_abs and exp2 are darkest at z = 0 and symmetric about it, and exp2_abs matches exp2. z 0 to 30, linear: 141, 166, 192, 217, 243. z 0 to 30, exp and exp_abs: 108, 206, 239, 249, 253. z 0 to 30, exp2 and exp2_abs: 14, 101, 191, 238, 252. z -30 to 30, linear: 26, 77, 128, 179, 230. z -30 to 30, exp: 0, 0, 1, 227, 252. z -30 to 30, exp_abs: 252, 227, 1, 227, 252. z -30 to 30, exp2 and exp2_abs: 247, 150, 0, 150, 247. </p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_eye_space_W/ConstEyeGradExp.png" alt="Test result for Fog_eye_space_W::ConstEyeGradExp" class="inline-image">
+</div>
+    
+<h2 id="ConstEyeGradient">ConstEyeGradient</h2>
+        <div class="test-case-description">
+        <p>Fixed function fog with fog plane (0, 0, 1, 0), bias 1.5 and multiplier -1/60. Each quad&#39;s model view matrix maps its vertices to eye position (0, 0, z, 1), where z varies linearly across the width of the quad between the labeled values. The four quads in each group use planar/linear, absolute planar/linear, planar/linear_abs and absolute planar/linear_abs. The red channel is read back at 10%, 30%, 50%, 70% and 90% of the quad&#39;s width, and the eye z at those points is printed above the values. Absolute planar matches planar in every quad. The linear_abs quads take the absolute value of the interpolated distance at each pixel, so a quad whose z changes sign is darkest where z is 0 rather than at its edge. z -30 to 30, linear: 26, 77, 128, 179, 230. z -30 to 30, linear_abs: 230, 179, 128, 179, 230. z -10 to 30, linear: 102, 136, 170, 204, 238. z -10 to 30, linear_abs: 153, 136, 170, 204, 238.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_eye_space_W/ConstEyeGradient.png" alt="Test result for Fog_eye_space_W::ConstEyeGradient" class="inline-image">
+</div>
+    
+<h2 id="ConstEyePlaneW">ConstEyePlaneW</h2>
+        <div class="test-case-description">
+        <p>Same setup as ConstEyePosAbs, except that each row also sets the fog plane to (0, 0, 1, plane_w). Rows are labeled &#34;z w plane_w&#34;. Absolute planar generation reads back the same value as planar in every row. The linear fog mode matches the distance z / w + plane_w, and linear_abs matches its absolute value |z / w + plane_w|. Reading down the rows: linear: 213, 128, 128, 43, 107, 149, 192, 64, 149, 107, 181, 107, 149, 128. linear_abs: 213, 128, 128, 213, 149, 149, 192, 192, 149, 149, 181, 149, 149, 128. The last row, eye position (0, 0, 0, 0) with plane_w 10, reads 128 in every column, matching a distance of 0.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_eye_space_W/ConstEyePlaneW.png" alt="Test result for Fog_eye_space_W::ConstEyePlaneW" class="inline-image">
+</div>
+    
 <h2 id="ConstEyePos-lin">ConstEyePos-lin</h2>
         <div class="test-case-description">
         <p>The model view matrix is replaced by one that maps every vertex to the constant eye position (0, 0, z, w) (all columns zero except the translation row), leaving the composite matrix and thus the screen position unchanged. The rows use (z, w) = (10, 1), (-10, 1) and (10, -1). The left quad uses planar and the right quad absolute planar fog generation, both with plane (0, 0, 1, 0) and linear fog with bias 1.5 and multiplier -1/60. Fog color is white and diffuse black. The red channel read back from the center of each quad is printed to its right. Planar and absolute planar read back the same value in every row: 170, 85 and 85.</p>
@@ -127,6 +154,42 @@
     
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_eye_space_W/ConstEyePos-lin.png" alt="Test result for Fog_eye_space_W::ConstEyePos-lin" class="inline-image">
+</div>
+    
+<h2 id="ConstEyePosAbs">ConstEyePosAbs</h2>
+        <div class="test-case-description">
+        <p>Same eye positions and fog parameters as ConstEyePosSign-lin, plus (z, w) = (90, 1) and (-90, 1). Four columns combine planar and absolute planar fog generation with the linear and linear_abs fog modes. The red channel read back from the center of each quad is printed to its right. Absolute planar generation reads back the same value as planar in every row for both fog modes. The linear fog mode matches the signed distance z / w and the linear_abs fog mode matches its absolute value |z / w|: linear, z 10: w 1 170, w -1 85, w 1e-6 255, w -1e-6 0, w 0.5 213, w -0.5 43. z 90 w 1 255. linear, z -10: w 1 85, w -1 170, w 1e-6 0, w -1e-6 255, w 0.5 43, w -0.5 213. z -90 w 1 0. linear_abs, z 10 and z -10: w 1 170, w -1 170, w 1e-6 255, w -1e-6 255, w 0.5 213, w -0.5 213. z 90 and z -90 w 1 255.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_eye_space_W/ConstEyePosAbs.png" alt="Test result for Fog_eye_space_W::ConstEyePosAbs" class="inline-image">
+</div>
+    
+<h2 id="ConstEyePosExp">ConstEyePosExp</h2>
+        <div class="test-case-description">
+        <p>The constant eye position setup of ConstEyePos-lin with planar fog generation, fog plane (0, 0, 1, 0), bias 1.5 and multiplier -1/60. The columns use the linear, linear_abs, exp, exp_abs, exp2 and exp2_abs fog modes. Reading across the columns: z 10 w 1: 170, 170, 215, 215, 118, 118. z -10 w 1: 85, 170, 0, 215, 117, 117. z 90 w 1: 255 in every column. z -90 w 1: 0, 255, 0, 255, 255, 255. z 10 w 1e-6: 255 in every column. z 10 w -1e-6 and z -10 w 1e-6: 0, 255, 0, 255, 255, 255. z 10 and z -10 with w 0 or w -0: 0, 0, 0, 255, 255, 255. z 0 w 0 and z 0 w 1: 128, 128, 0, 0, 0, 0.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_eye_space_W/ConstEyePosExp.png" alt="Test result for Fog_eye_space_W::ConstEyePosExp" class="inline-image">
+</div>
+    
+<h2 id="ConstEyePosSign-lin">ConstEyePosSign-lin</h2>
+        <div class="test-case-description">
+        <p>Same setup as ConstEyePos-lin, sweeping z in {10, -10} against w in {1, -1, 1e-6, -1e-6, 0.5, -0.5}. Planar and absolute planar read back the same value in every row, matching the signed distance z / w: z 10: w 1 170, w -1 85, w 1e-6 255, w -1e-6 0, w 0.5 213, w -0.5 43. z -10: w 1 85, w -1 170, w 1e-6 0, w -1e-6 255, w 0.5 43, w -0.5 213.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_eye_space_W/ConstEyePosSign-lin.png" alt="Test result for Fog_eye_space_W::ConstEyePosSign-lin" class="inline-image">
+</div>
+    
+<h2 id="FogCoordFF">FogCoordFF</h2>
+        <div class="test-case-description">
+        <p>Fixed function fog with FOG_X generation, bias 1.5 and multiplier -1/60. Each row submits the labeled value as the fog coordinate of every vertex, with specular alpha 0. The columns use the linear, linear_abs, exp, exp_abs, exp2 and exp2_abs fog modes, and the red channel read back from the center of each quad is printed to its right. The *_abs modes match the absolute value of the fog coordinate. Reading across the columns: 10: 170, 170, 215, 215, 118, 118. -10: 85, 170, 0, 215, 117, 117. 90 and 1e7: 255 in every column. -90 and -1e7: 0, 255, 0, 255, 255, 255. 0.5: 130, 130, 22, 22, 1, 1. -0.5: 126, 130, 0, 22, 1, 1. 1.5: 134, 134, 62, 62, 3, 3. 0 and -0: 128, 128, 0, 0, 0, 0. inf, -inf and NaN: 0, 0, 0, 255, 255, 255.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_eye_space_W/FogCoordFF.png" alt="Test result for Fog_eye_space_W::FogCoordFF" class="inline-image">
 </div>
     
 <h2 id="MVProjective-abs_planar-exp">MVProjective-abs_planar-exp</h2>
@@ -370,6 +433,15 @@
     
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_eye_space_W/MVZeroW-radial-lin.png" alt="Test result for Fog_eye_space_W::MVZeroW-radial-lin" class="inline-image">
+</div>
+    
+<h2 id="SpecAlphaFF">SpecAlphaFF</h2>
+        <div class="test-case-description">
+        <p>Same as FogCoordFF with SPEC_ALPHA generation: each row submits the labeled value as the specular alpha of every vertex, with fog coordinate 0. Specular alpha is not clamped to [0, 1]; every value reads back the same as FogCoordFF.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.140-04ff7fb4a750496e311498550bfb8ce5f54b7534/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_eye_space_W/SpecAlphaFF.png" alt="Test result for Fog_eye_space_W::SpecAlphaFF" class="inline-image">
 </div>
     
 <h2 id="VertexW-abs_planar-exp">VertexW-abs_planar-exp</h2>
