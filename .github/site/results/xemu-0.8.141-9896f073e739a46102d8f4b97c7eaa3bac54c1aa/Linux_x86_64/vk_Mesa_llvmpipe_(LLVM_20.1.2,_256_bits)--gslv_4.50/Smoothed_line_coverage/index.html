@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa: Linux_x86_64, GL: Mesa - llvmpipe (LLVM 20.1.2, 256 bits) - 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5, Shader: 4.50 - Smoothed_line_coverage</title>
+    <link rel="stylesheet" href="../../../../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../../../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    
+      <a href="../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Arrow_chevron_up_in_sharp_solid_style.svg" width="32" alt="Navigate up one level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Smoothed_line_coverage</h1>
+
+<div class="label-value-grid">
+    <div class="label"><a href="https://xemu.app">xemu</a> version</div>
+    <div class="value">xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa</div>
+
+    <div class="label">Platform</div>
+    <div class="value">Linux_x86_64</div>
+
+    <div class="label">Renderer</div>
+    <div class="value">Vulkan</div>
+
+    <div class="label">GL info</div>
+    <div class="value">Mesa - llvmpipe (LLVM 20.1.2, 256 bits) - 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5</div>
+
+    <div class="label">GLSL version</div>
+    <div class="value">4.50</div>
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Reads back the raw sample coverage that smoothed (NV097_SET_LINE_SMOOTH_ENABLE) 1 and 2 pixel wide lines leave in an A8R8G8B8 surface, before any downsample, at sub-pixel offsets of 0 .. 7/8 pixel, on a non-antialiased surface and on the 2x1 and 2x2 antialiased surfaces.</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/smoothed_line_coverage_tests.h#L15">src/tests/smoothed_line_coverage_tests.h</a></div>
+</div>
+
+<h2 id="SmoothedLine_AA2x1">SmoothedLine_AA2x1</h2>
+        <div class="test-case-description">
+        <p>CenterCorner2 surface (2 samples across each pixel, 1 down). Both samples of each pixel store the NonAA byte of that pixel, e.g. V w1 at k = 0 reads 5F 5F 9F 9F 00 00 and V w2 at k = 0 reads DF DF FF FF 1F 1F. H w1 cells match the NonAA page exactly.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothed_line_coverage/SmoothedLine_AA2x1.png" alt="Test result for Smoothed_line_coverage::SmoothedLine_AA2x1" class="inline-image">
+</div>
+    
+<h2 id="SmoothedLine_AA2x2">SmoothedLine_AA2x2</h2>
+        <div class="test-case-description">
+        <p>SquareOffset4 surface (2 samples across and 2 down each pixel). V cells match the 2x1 page. Both sample rows of each pixel of a horizontal line store the NonAA byte of that pixel, e.g. H w1 at k = 0 reads 7F 7F 7F 7F 00 00.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothed_line_coverage/SmoothedLine_AA2x2.png" alt="Test result for Smoothed_line_coverage::SmoothedLine_AA2x2" class="inline-image">
+</div>
+    
+<h2 id="SmoothedLine_NonAA">SmoothedLine_NonAA</h2>
+        <div class="test-case-description">
+        <p>Non-antialiased (AA_CENTER_1) surface. Bytes for pixels x0-1, x0, x0+1 (V) or y0-1, y0, y0+1 (H) at k = 0..7: V w1: 5F 9F 00, 3F BF 00, 1F DF 00, 00 FF 00, 00 DF 1F, 00 BF 3F, 00 9F 5F, 00 7F 7F. H w1: 7F 7F 00, 5F 9F 00, 3F BF 00, 1F DF 00, 00 FF 00, 00 DF 1F, 00 BF 3F, 00 9F 5F. V w2: DF FF 1F, BF FF 3F, 9F FF 5F, 7F FF 7F, 5F FF 9F, 3F FF BF, 1F FF DF, 00 FF FF.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Smoothed_line_coverage/SmoothedLine_NonAA.png" alt="Test result for Smoothed_line_coverage::SmoothedLine_NonAA" class="inline-image">
+</div>
+    
+</div>
+
+    <script src="../../../../../script.js"></script>
+</body>
+</html>

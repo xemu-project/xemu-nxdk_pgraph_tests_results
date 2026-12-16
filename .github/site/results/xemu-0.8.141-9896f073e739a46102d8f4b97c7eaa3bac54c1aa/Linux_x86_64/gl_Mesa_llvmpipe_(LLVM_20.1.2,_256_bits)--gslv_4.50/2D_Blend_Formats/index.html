@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa: Linux_x86_64, GL: Mesa - llvmpipe (LLVM 20.1.2, 256 bits) - 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5, Shader: 4.50 - 2D_Blend_Formats</title>
+    <link rel="stylesheet" href="../../../../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../../../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    
+      <a href="../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Arrow_chevron_up_in_sharp_solid_style.svg" width="32" alt="Navigate up one level" /></a>
+    </div>
+
+    <div class="page-content"><h1>2D_Blend_Formats</h1>
+
+<div class="label-value-grid">
+    <div class="label"><a href="https://xemu.app">xemu</a> version</div>
+    <div class="value">xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa</div>
+
+    <div class="label">Platform</div>
+    <div class="value">Linux_x86_64</div>
+
+    <div class="label">Renderer</div>
+    <div class="value">OpenGL</div>
+
+    <div class="label">GL info</div>
+    <div class="value">Mesa - llvmpipe (LLVM 20.1.2, 256 bits) - 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5</div>
+
+    <div class="label">GLSL version</div>
+    <div class="value">4.50</div>
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests BLEND_AND image blits on 16 bit destinations and 2D solid line colour packing on 16 bit surfaces.</div>
+    
+        <div class="test-description-line">NV09F, NV012, NV042, NV05C</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/two_d_blend_format_tests.h#L15">src/tests/two_d_blend_format_tests.h</a></div>
+</div>
+
+<h2 id="Blend_16bit_Line_Pack">Blend_16bit_Line_Pack</h2>
+        <div class="test-case-description">
+        <p>Two parts on 16 bit surfaces, R5G6B5 (surface format 0x04) and X1R5G5B5 (0x03). Blend: BLEND_AND blits of a white and a green source pixel onto black destination pixels with beta factors b = 0x3C and b = 0x80, written as b &lt;&lt; 23. The results are R5G6B5 b=3C: 39E7 01E0, b=80: 7BEF 0400; X1R5G5B5 b=3C: 9D07 80E0, b=80: BDEF 8200. The X bit of X1R5G5B5 is written as 1. The green channel of the second pixel differs by 1 LSB from the first even though both sources have full green. Line: a 2D solid line (NV05C, colour format X8R8G8B8) with colour 0x00879F87 from (1,1) to (5,1) on each surface. The word at (3,1) is 84F0 for R5G6B5 and C270 for X1R5G5B5: the 8 bit channels are truncated, and the X bit of X1R5G5B5 is written as 1. </p>
+        </div>
+    <h3>Failures</h3>
+        
+        <div class="code-snippet">Unknown blit surface format: 0x3
+AppRun: ../hw/xbox/nv2a/pgraph/gl/blit.c:134: void pgraph_gl_image_blit(NV2AState *): Assertion `!"Unknown blit surface format"' failed.</div>
+        
+        <div class="code-snippet">Unknown blit surface format: 0x3
+AppRun: ../hw/xbox/nv2a/pgraph/gl/blit.c:134: void pgraph_gl_image_blit(NV2AState *): Assertion `!"Unknown blit surface format"' failed.</div>
+        
+        <div class="code-snippet">Unknown blit surface format: 0x3
+AppRun: ../hw/xbox/nv2a/pgraph/gl/blit.c:134: void pgraph_gl_image_blit(NV2AState *): Assertion `!"Unknown blit surface format"' failed.</div>
+        
+</div>
+
+    <script src="../../../../../script.js"></script>
+</body>
+</html>
