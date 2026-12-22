@@ -212,6 +212,24 @@
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_signed_component_tests/DotST.png" alt="Test result for Texture_signed_component_tests::DotST" class="inline-image">
 </div>
     
+<h2 id="DotSTHiLoHemi">DotSTHiLoHemi</h2>
+        <div class="test-case-description">
+        <p>Renders a grid of patches using PS_TEXTUREMODES_DOT_ST with NV097_SET_DOT_RGBMAPPING 0x077 (dotmap_hilo_hemisphere for stages 1, 2, and 3). Stage 0 is a 2D_PROJECTIVE 16x16 texture whose texels are all the 32-bit word HHHHLLLL, with HHHH and LLLL printed above each column (0000/0000, 1234/5678, EDCC/A988, 4000/C000, 7FFF/0000, 0000/8001, 8000/8000, FFFF/FFFF). Rows 3-6 use a swizzled A8R8G8B8 texture (HHHH in the alpha and red bytes, LLLL in the green and blue bytes) and rows 7-10 use SZ_YB_16_YA_16 (HHHH in YB, LLLL in YA). No sign flags are set on stage 0. Stage 2 is DOT_ST and samples a 256x256 swizzled A8R8G8B8 texture whose texel (x, y) has red = x, green = y, blue = 0, using point sampling and clamp to edge. The final combiner outputs stage 2&#39;s RGB. Stage 2&#39;s texture coordinates are (0, 0, 1, 1), so green shows the third component of the dot-mapped texel (Z). Stage 1&#39;s texture coordinates are (1, 0, 0, 1) for +H, (-1, 0, 0, 1) for -H, (0, 1, 0, 1) for +L, and (0, -1, 0, 1) for -L, so red shows the first (H) or second (L) component of the dot-mapped texel, or its negation. The ARGB and YBYA rows are identical. Green reads 255 for 0000/0000 and FFFF/FFFF, 185 for 1234/5678 and EDCC/A988, 181 for 4000/C000, 2 for 7FFF/0000 and 0000/8001, and 0 for 8000/8000. Red reads 36 for +H and 172 for +L with 1234/5678, and the same values for -H and -L with EDCC/A988; 128 for +H and -L with 4000/C000; 255 for +H with 7FFF/0000, -L with 0000/8001, and -H and -L with 8000/8000; and 0 elsewhere. HI and LO are read as signed 16-bit values scaled to [-1, 1], and Z matches sqrt(1 - HI^2 - LO^2) except where one component is +-1 and the other is 0, which reads 2 rather than 0.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_signed_component_tests/DotSTHiLoHemi.png" alt="Test result for Texture_signed_component_tests::DotSTHiLoHemi" class="inline-image">
+</div>
+    
+<h2 id="DotSTHiLoHemiSigned">DotSTHiLoHemiSigned</h2>
+        <div class="test-case-description">
+        <p>As DotSTHiLoHemi with ASIGNED, RSIGNED, GSIGNED, and BSIGNED set on stage 0. Every patch matches DotSTHiLoHemi: the sign flags do not change the HILO hemisphere input.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Texture_signed_component_tests/DotSTHiLoHemiSigned.png" alt="Test result for Texture_signed_component_tests::DotSTHiLoHemiSigned" class="inline-image">
+</div>
+    
 <h2 id="FilterDomain">FilterDomain</h2>
         <div class="test-case-description">
         <p>Renders horizontal bars that magnify two adjacent texels using MIN_TENT_LOD0/MAG_TENT_LOD0 filtering. The texture is a 16x4 LU_IMAGE_A8R8G8B8 texture whose left 8 columns hold the left value of the pair in all four bytes and whose right 8 columns hold the right value. Each bar spans u = 7.5 (center of the last left texel) at its left edge to u = 8.5 (center of the first right texel) at its right edge with v = 2.0. Four value pairs are drawn (7F/81, FF/01, 80/7F, C0/40), each with three bars: U: no channels signed, RGB &#34;h&#34; readout. S: R, G, and B signed, RGB &#34;h&#34; readout. A: only alpha signed, alpha &#34;h&#34; readout. The S and A bars are identical, and each is a linear ramp between the signed values of its two texels: 7F/81 runs from 253 to 4, 80/7F from 2 to 252, C0/40 from 65 to 191, and FF/01 stays at 127-129 across the whole bar. The U bars are linear ramps between the unsigned values (e.g. C0/40 runs from 224 to 161).</p>

@@ -116,7 +116,7 @@
         <div class="value">32525.0</div>
         <div class="label">Description</div>
         <div class="value">
-            <p>The ConstEyeGradient setup with planar fog generation and the linear, exp, exp_abs, exp2 and exp2_abs fog modes. The exp and exp2 quads are not linear ramps between their edge values: the fog factor follows the exp or exp2 curve of the distance interpolated at each pixel. Where z changes sign, exp_abs and exp2 are darkest at z = 0 and symmetric about it, and exp2_abs matches exp2. z 0 to 30, linear: 141, 166, 192, 217, 243. z 0 to 30, exp and exp_abs: 108, 206, 239, 249, 253. z 0 to 30, exp2 and exp2_abs: 14, 101, 191, 238, 252. z -30 to 30, linear: 26, 77, 128, 179, 230. z -30 to 30, exp: 0, 0, 1, 227, 252. z -30 to 30, exp_abs: 252, 227, 1, 227, 252. z -30 to 30, exp2 and exp2_abs: 247, 150, 0, 150, 247. </p>
+            <p>The ConstEyeGradient setup with planar fog generation and the linear, exp, exp_abs, exp2 and exp2_abs fog modes. The exp and exp2 quads are not linear ramps between their edge values: the fog factor follows the exp or exp2 curve of the distance interpolated at each pixel. Where z changes sign, exp_abs and exp2 are darkest at z = 0 and symmetric about it, and exp2_abs matches exp2. z 0 to 30, linear: 141, 166, 192, 217, 243. z 0 to 30, exp and exp_abs: 108, 206, 239, 249, 253. z 0 to 30, exp2 and exp2_abs: 14, 101, 191, 238, 252. z -30 to 30, linear: 26, 77, 128, 179, 230. z -30 to 30, exp: 0, 0, 1, 227, 252. z -30 to 30, exp_abs: 252, 227, 1, 227, 252. z -30 to 30, exp2 and exp2_abs: 247, 150, 0, 150, 247.</p>
         </div>
     </div>
 
@@ -316,6 +316,36 @@
         </div>
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_eye_space_W/ConstEyePosSign-lin.png" alt="Source image for Fog_eye_space_W::ConstEyePosSign-lin" class="image-comparison" data-state="source">
         <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/ConstEyePosSign-lin.png" alt="Golden image for Fog_eye_space_W::ConstEyePosSign-lin" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="FactorCurves">FactorCurves</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">336.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Reads the 8-bit fog factor of the exp, exp2 and linear fog modes at 2048 closely spaced inputs each, to show how the hardware evaluates the exp and exp2 curves. Fixed function fog with FOG_X generation and fog params (1.5, -1/4096, 0); fog color black, diffuse white, so the red channel of a pixel is the fog factor. Each block has 8 rows of 256 cells of 2 x 4 pixels; the cell in row r and column c has fog coordinate k = 256r + c (an integer, so 1.5 - k/4096 is exact). With x = -k/4096 the reference curves are exp 255 * 2^(16x) = 255 * 2^(-k/256), exp2 255 * 2^(-32x^2) and linear 255 * (0.5 + x). Below each block the page prints the factor at k = 0, 256, ..., 1792 and the number of cells whose factor differs from the previous cell; the factor at every k can be read from the red channel of the cells. Every block decreases monotonically, one level per step: exp: 255 128 64 32 16 8 4 2; 254 steps (every level from 255 to 1 appears). It halves every 256 cells and stays within 1.5 of the reference curve. The last steps are on a coarse grid of k: 1377, 1441, 1505, 1569, 1697, and 1 from k 1889 on. exp2: 255 234 180 117 64 29 11 4; 254 steps, within 1.1 of the reference curve. The first step (to 254) is at k 33, and it reads 1 from k 1953 on. linear: 127 111 95 79 63 47 31 15; 127 steps, one every 16 or 17 cells starting at k 10, and 0 from k 2033 on. </p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Fog_eye_space_W/FactorCurves-diff.png" alt="Diff result for Fog_eye_space_W::FactorCurves" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_eye_space_W/FactorCurves.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/FactorCurves.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_eye_space_W/FactorCurves.png" alt="Source image for Fog_eye_space_W::FactorCurves" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/FactorCurves.png" alt="Golden image for Fog_eye_space_W::FactorCurves" class="image-comparison" data-state="golden" style="display: none;">
     </div>
     
 

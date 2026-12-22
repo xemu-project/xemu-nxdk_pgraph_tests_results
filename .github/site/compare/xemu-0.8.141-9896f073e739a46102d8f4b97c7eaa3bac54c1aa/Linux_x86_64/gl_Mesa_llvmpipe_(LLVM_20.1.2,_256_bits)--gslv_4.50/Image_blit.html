@@ -33,7 +33,7 @@
     <h3 id="BlitBeyondWidth">BlitBeyondWidth</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>
-        <div class="value">244803.0</div>
+        <div class="value">245975.0</div>
         <div class="label">Description</div>
         <div class="value">
             <p>Demonstrates the interaction between 0x9F image blit operations and assigned GPU tiles. A blit operation is configured with a target smaller than the source. The target address is set within an active GPU tile such that the blit would extend beyond the end of the tile and a guard value is tested to prove that the blit is clipped to stay within the tile. A similar blit is performed outside of the tile, demonstrating that unprotected blits may overdraw the target region.</p>
@@ -60,10 +60,40 @@
     
 
     </div>
+    <h3 id="BlitRenderBlit">BlitRenderBlit</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">10167.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Blits an image into a render surface, then performs a 3d render on top of the surface, then another blit on top of the composited two. Finally does a srccopy to blit the finished composition to the framebuffer. Demonstrates apparent incorrect ordering in various versions of xemu.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/BlitRenderBlit-diff.png" alt="Diff result for Image_blit::BlitRenderBlit" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/BlitRenderBlit.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/BlitRenderBlit.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/BlitRenderBlit.png" alt="Source image for Image_blit::BlitRenderBlit" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/BlitRenderBlit.png" alt="Golden image for Image_blit::BlitRenderBlit" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
     <h3 id="Clip">Clip</h3>
     <div class="label-value-grid">
         <div class="label">Difference</div>
-        <div class="value">78640.0</div>
+        <div class="value">87976.0</div>
         <div class="label">Description</div>
         <div class="value">
             <p>SRCCOPY A8R8G8B8 blits of a 128x128 region of the test image, each through a different contextual clip rectangle (class 0x19). Each cell&#39;s label gives the clip rectangle as x,y wxh relative to the top left of that cell&#39;s destination; only the part of the image inside the rectangle is written. 0x0, 0x10 and 1x1 rectangles write nothing, nothing and a single pixel respectively, and rectangles extending past the destination leave the blit unclipped on that side.</p>
@@ -86,6 +116,36 @@
         </div>
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/Clip.png" alt="Source image for Image_blit::Clip" class="image-comparison" data-state="source">
         <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/Clip.png" alt="Golden image for Image_blit::Clip" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="DirtyOverlappedDestSurf">DirtyOverlappedDestSurf</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">13312.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Performs a 3d render into the backbuffer, then a 2D srccopy that completely overwrites it. Finally performs another 3d render, demonstrating incorrect behavior in various versions of xemu.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Image_blit/DirtyOverlappedDestSurf-diff.png" alt="Diff result for Image_blit::DirtyOverlappedDestSurf" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/DirtyOverlappedDestSurf.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/DirtyOverlappedDestSurf.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Image_blit/DirtyOverlappedDestSurf.png" alt="Source image for Image_blit::DirtyOverlappedDestSurf" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Image_blit/DirtyOverlappedDestSurf.png" alt="Golden image for Image_blit::DirtyOverlappedDestSurf" class="image-comparison" data-state="golden" style="display: none;">
     </div>
     
 

@@ -18510,7 +18510,7 @@
             <div class="value">11810.0</div>
             <div class="label">Description</div>
             <div class="value">
-                <p>Fog generation mode NV097_SET_FOG_GEN_MODE_V_FOG_X with a bias of 1.375. Each column uses the fog mode labeled above it (exp, exp2, exp_abs, exp2_abs, linear, linear_abs). Each row uses a vertex program that writes the oFog value and a fog multiplier given by its label: 0 * 0 (reference), +inf * 0, -inf * 0, quiet NaN * 0, signaling NaN (0x7F800001) * 0, +inf * 1 and -inf * 1. The final combiner outputs the fog alpha as grey, and the red channel read back from the center of each quad is printed to its right. The reference row reads 64, 180, 64, 180, 95, 95. In the four exponential modes the +inf * 0, -inf * 0 and signaling NaN * 0 rows match the reference row; in both linear modes they read 255. The quiet NaN * 0, +inf * 1 and -inf * 1 rows all read 255, 0, 0, 0, 255, 255. </p>
+                <p>Fog generation mode NV097_SET_FOG_GEN_MODE_V_FOG_X with a bias of 1.375. Each column uses the fog mode labeled above it (exp, exp2, exp_abs, exp2_abs, linear, linear_abs). Each row uses a vertex program that writes the oFog value and a fog multiplier given by its label: 0 * 0 (reference), +inf * 0, -inf * 0, quiet NaN * 0, signaling NaN (0x7F800001) * 0, +inf * 1 and -inf * 1. The final combiner outputs the fog alpha as grey, and the red channel read back from the center of each quad is printed to its right. The reference row reads 64, 180, 64, 180, 95, 95. In the four exponential modes the +inf * 0, -inf * 0 and signaling NaN * 0 rows match the reference row; in both linear modes they read 255. The quiet NaN * 0, +inf * 1 and -inf * 1 rows all read 255, 0, 0, 0, 255, 255.</p>
             </div>
         </div>
 
@@ -19828,7 +19828,7 @@
             <div class="value">32525.0</div>
             <div class="label">Description</div>
             <div class="value">
-                <p>The ConstEyeGradient setup with planar fog generation and the linear, exp, exp_abs, exp2 and exp2_abs fog modes. The exp and exp2 quads are not linear ramps between their edge values: the fog factor follows the exp or exp2 curve of the distance interpolated at each pixel. Where z changes sign, exp_abs and exp2 are darkest at z = 0 and symmetric about it, and exp2_abs matches exp2. z 0 to 30, linear: 141, 166, 192, 217, 243. z 0 to 30, exp and exp_abs: 108, 206, 239, 249, 253. z 0 to 30, exp2 and exp2_abs: 14, 101, 191, 238, 252. z -30 to 30, linear: 26, 77, 128, 179, 230. z -30 to 30, exp: 0, 0, 1, 227, 252. z -30 to 30, exp_abs: 252, 227, 1, 227, 252. z -30 to 30, exp2 and exp2_abs: 247, 150, 0, 150, 247. </p>
+                <p>The ConstEyeGradient setup with planar fog generation and the linear, exp, exp_abs, exp2 and exp2_abs fog modes. The exp and exp2 quads are not linear ramps between their edge values: the fog factor follows the exp or exp2 curve of the distance interpolated at each pixel. Where z changes sign, exp_abs and exp2 are darkest at z = 0 and symmetric about it, and exp2_abs matches exp2. z 0 to 30, linear: 141, 166, 192, 217, 243. z 0 to 30, exp and exp_abs: 108, 206, 239, 249, 253. z 0 to 30, exp2 and exp2_abs: 14, 101, 191, 238, 252. z -30 to 30, linear: 26, 77, 128, 179, 230. z -30 to 30, exp: 0, 0, 1, 227, 252. z -30 to 30, exp_abs: 252, 227, 1, 227, 252. z -30 to 30, exp2 and exp2_abs: 247, 150, 0, 150, 247.</p>
             </div>
         </div>
 
@@ -39622,7 +39622,7 @@
             <div class="value">25658.0</div>
             <div class="label">Description</div>
             <div class="value">
-                <p>Renders a flat, checkerboard-textured quad with perspective and anisotropic filtering set to 8x. </p>
+                <p>Renders a flat, checkerboard-textured quad with perspective and anisotropic filtering set to 8x.</p>
             </div>
         </div>
 
@@ -67656,7 +67656,7 @@
             <div class="value">384.0</div>
             <div class="label">Description</div>
             <div class="value">
-                <p>Passthrough vertex program drawing two all-w = 1 triangles whose first vertex is far off-screen so float32 edge subtraction rounds e1 and e2 identically: a yellow triangle with vertices (2^27, 2^27), (96, 96) and (98, 96), and a cyan triangle with vertices (2^34, 2^34), (240, 100) and (440, 100). Both bands are drawn at 45 degrees down and to the right: a thin yellow band from (96, 96) to (481, 479) and a 200-pixel-wide cyan band from (240, 100) to (440, 100) leaving the right and bottom edges of the screen. </p>
+                <p>Passthrough vertex program drawing two all-w = 1 triangles whose first vertex is far off-screen so float32 edge subtraction rounds e1 and e2 identically: a yellow triangle with vertices (2^27, 2^27), (96, 96) and (98, 96), and a cyan triangle with vertices (2^34, 2^34), (240, 100) and (440, 100). Both bands are drawn at 45 degrees down and to the right: a thin yellow band from (96, 96) to (481, 479) and a 200-pixel-wide cyan band from (240, 100) to (440, 100) leaving the right and bottom edges of the screen.</p>
             </div>
         </div>
 

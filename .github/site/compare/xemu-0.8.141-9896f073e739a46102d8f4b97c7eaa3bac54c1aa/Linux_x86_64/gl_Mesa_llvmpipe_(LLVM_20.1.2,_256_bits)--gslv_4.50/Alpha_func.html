@@ -207,6 +207,156 @@
     </div>
     
 
+    </div>
+    <h3 id="AlphaRampOrder_XF">AlphaRampOrder_XF</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">384.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As AlphaRampOrder_XR with alpha 1 at x = 64 falling to 0 at x = 576. Rounded exact interpolation puts 0x7F at x = 320 - 321. Every band is 4 pixels right of the same band in AlphaRampOrder_XR: x = 322 - 323 where the second vertex is at u = 0 (now alpha 1) and 320 - 321 where it is at u = 1 (alpha 0), so again the band is exact when the second vertex has alpha 0 and one alpha step high when it has alpha 1.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Alpha_func/AlphaRampOrder_XF-diff.png" alt="Diff result for Alpha_func::AlphaRampOrder_XF" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Alpha_func/AlphaRampOrder_XF.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Alpha_func/AlphaRampOrder_XF.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Alpha_func/AlphaRampOrder_XF.png" alt="Source image for Alpha_func::AlphaRampOrder_XF" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Alpha_func/AlphaRampOrder_XF.png" alt="Golden image for Alpha_func::AlphaRampOrder_XF" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="AlphaRampOrder_XR">AlphaRampOrder_XR</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">384.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Asks which vertex of a triangle sets where the columns of an interpolated alpha ramp equal 0x7F, the question left open by AlphaRampPlacement (the 0x7F columns move with the triangle and its vertex order). Every band is one white triangle (PRIMITIVE_TRIANGLES, culling off) drawn with NV097_SET_ALPHA_FUNC_V_EQUAL and reference 0x7F, alpha 0 at x = 64 rising to 1 at x = 576 (alpha depends on x only), 16 pixels tall, bands 18 pixels apart from y = 40. Bands 0 - 5, 6 - 11, 12 - 17 and 18 - 23 are the right triangles S0 - S3 with corners (in units of the band, u along x, v down) S0: A (0,0) B (1,0) C (1,1); S1: A (0,0) B (1,1) C (0,1); S2: A (1,0) B (1,1) C (0,1); and S3: A (1,0) B (0,1) C (0,0), each in the vertex orders ABC, ACB, BAC, BCA, CAB and CBA. Rounded exact interpolation puts 0x7F at x = 318 - 319. Passing pixels are blended over the background and appear grey. The position is set by the second vertex given: the band is at the exact position when the second vertex has alpha 0 and one alpha step high (~2 pixels toward the low-alpha end) when it has alpha 1. The first vertex, the last vertex and the winding do not decide it. This also explains AlphaRampPlacement&#39;s TR bands ((TR, BL, TL) has an alpha 0 second vertex in R, (TR, BR, BL) an alpha 1 one). Expected output: S0 and S3 pass in band rows 0 - 7, S1 and S2 in rows 8 - 15 (the half of the band that reaches x ~318), with no per-row jitter. x = 318 - 319 where the second vertex is at u = 0 (S0 BAC CAB; S1 ACB BAC BCA CAB; S2 ACB BCA; S3 ABC ACB BCA CBA) and x = 316 - 317 in the other 12 bands.</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Alpha_func/AlphaRampOrder_XR-diff.png" alt="Diff result for Alpha_func::AlphaRampOrder_XR" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Alpha_func/AlphaRampOrder_XR.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Alpha_func/AlphaRampOrder_XR.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Alpha_func/AlphaRampOrder_XR.png" alt="Source image for Alpha_func::AlphaRampOrder_XR" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Alpha_func/AlphaRampOrder_XR.png" alt="Golden image for Alpha_func::AlphaRampOrder_XR" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="AlphaRampOrder_YF">AlphaRampOrder_YF</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">424.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As AlphaRampOrder_YR with alpha 1 at y = 40 falling to 0 at y = 440. Rounded exact interpolation puts 0x7F at y = 240 - 241. Same split and shape shift as AlphaRampOrder_YR:</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Alpha_func/AlphaRampOrder_YF-diff.png" alt="Diff result for Alpha_func::AlphaRampOrder_YF" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Alpha_func/AlphaRampOrder_YF.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Alpha_func/AlphaRampOrder_YF.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Alpha_func/AlphaRampOrder_YF.png" alt="Source image for Alpha_func::AlphaRampOrder_YF" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Alpha_func/AlphaRampOrder_YF.png" alt="Golden image for Alpha_func::AlphaRampOrder_YF" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="AlphaRampOrder_YR">AlphaRampOrder_YR</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">424.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>As AlphaRampOrder_XR turned by 90 degrees: alpha 0 at y = 40 rising to 1 at y = 440 (alpha depends on y only), each triangle 16 pixels wide, columns 24 pixels apart from x = 36, u along y and v along x. Rounded exact interpolation puts 0x7F at y = 238 - 239. S0 and S3 pass in the left half of their column (x offsets 0 - 7), S1 and S2 in the right half (8 - 15). The second vertex splits the bands as in AlphaRampOrder_XR, but the split is ~3 rows (about 2 alpha steps) and the shape also matters: S0 and S2 (the edge across the ramp at the bottom) sit ~2 rows lower than S1 and S3 (that edge at the top), which the x pages do not show. Some columns jitter or skip 0x7F:</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Alpha_func/AlphaRampOrder_YR-diff.png" alt="Diff result for Alpha_func::AlphaRampOrder_YR" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Alpha_func/AlphaRampOrder_YR.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Alpha_func/AlphaRampOrder_YR.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Alpha_func/AlphaRampOrder_YR.png" alt="Source image for Alpha_func::AlphaRampOrder_YR" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Alpha_func/AlphaRampOrder_YR.png" alt="Golden image for Alpha_func::AlphaRampOrder_YR" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
+    </div>
+    <h3 id="AlphaRampPlacement">AlphaRampPlacement</h3>
+    <div class="label-value-grid">
+        <div class="label">Difference</div>
+        <div class="value">1510.0</div>
+        <div class="label">Description</div>
+        <div class="value">
+            <p>Asks what decides which columns of an interpolated alpha ramp equal the alpha reference 0x7F. In AlphaFuncEqual_Enabled the alpha == 0x7F columns sit at different offsets from the exact screen-linear value in the red (rising), blue (falling) and green (0.495 - 0.505) rects, which differ in alpha direction, alpha range, vertical position and draw order at once. This page separates those. Every band is a white 512 x 20 pixel quad from x = 64 to x = 576 with NV097_SET_ALPHA_FUNC_V_EQUAL and reference 0x7F, so only the columns whose alpha equals 0x7F are drawn. The quads are drawn from the bottom band to the top band, i.e. in the reverse of their vertical order. Labels: R = alpha 0 -&gt; 1 left to right, F = 1 -&gt; 0, N = 0.495 -&gt; 0.505; TL = vertices given from the top left corner (TL, TR, BR, BL, as AlphaFuncEqual_Enabled), TR = from the top right corner (TR, BR, BL, TL; the quad splits along the other diagonal). Rows are counted from the top; rows 6 to 8 repeat rows 1 to 3 further down. Passing pixels are blended over the background (alpha 0x7F), so they appear grey (~0x90). Expected output (columns are framebuffer x; band rows 0 - 9 are the upper half of a band, 10 - 19 the lower half):</p>
+        </div>
+    </div>
+
+    <div class="comparison-image-set">
+
+    <div class="image-container">
+    
+    <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/compare-results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29--gslv_4.50/Xbox--Xbox--DirectX--nv2a/Alpha_func/AlphaRampPlacement-diff.png" alt="Diff result for Alpha_func::AlphaRampPlacement" class="inline-image">
+    
+    </div>
+
+    
+    <div class="image-pair">
+        <div class="image-pair-title-bar">
+            <div class="image-title" data-state="source"><a href="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Alpha_func/AlphaRampPlacement.png">Source</a></div>
+            <div class="image-title" data-state="golden"><a href="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Alpha_func/AlphaRampPlacement.png">Golden</a></div>
+        </div>
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Alpha_func/AlphaRampPlacement.png" alt="Source image for Alpha_func::AlphaRampPlacement" class="image-comparison" data-state="source">
+        <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Alpha_func/AlphaRampPlacement.png" alt="Golden image for Alpha_func::AlphaRampPlacement" class="image-comparison" data-state="golden" style="display: none;">
+    </div>
+    
+
     </div></div>
 
     <script src="../../../../script.js"></script>

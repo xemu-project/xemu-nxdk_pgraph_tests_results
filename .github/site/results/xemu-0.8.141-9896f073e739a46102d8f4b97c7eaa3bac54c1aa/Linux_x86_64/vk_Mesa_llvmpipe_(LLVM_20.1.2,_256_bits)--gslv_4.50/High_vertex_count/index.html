@@ -58,6 +58,33 @@
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/High_vertex_count/HighVtxCount-inlineelements.png" alt="Test result for High_vertex_count::HighVtxCount-inlineelements" class="inline-image">
 </div>
     
+<h2 id="LongPrimitives-inlinearrays">LongPrimitives-inlinearrays</h2>
+        <div class="test-case-description">
+        <p>As LongPrimitives-inlinebuffers with each primitive sent as NV097_INLINE_ARRAY data. The result is identical.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/High_vertex_count/LongPrimitives-inlinearrays.png" alt="Test result for High_vertex_count::LongPrimitives-inlinearrays" class="inline-image">
+</div>
+    
+<h2 id="LongPrimitives-inlinebuffers">LongPrimitives-inlinebuffers</h2>
+        <div class="test-case-description">
+        <p>Checks that a triangle strip, a triangle fan and a line loop with more than 65536 vertices are each drawn as one primitive. Hardware draws them in one pass, but an implementation that has to turn fans and loops into lists or strips (for example for a host API without them) may build 16-bit indices or split the work, and then lose the triangles that join the parts, the fan&#39;s centre or the loop&#39;s closing line. Each primitive is one BEGIN / END sent with NV097_SET_VERTEX_DATA* methods. Vertices with index 65536 or above are blue. Top: a triangle strip of 70434 vertices snaking through 117 rows of 2 pixel high bands between x = 20 and 620 (301 vertex columns 2 pixels apart), turning at the end of every row through zero area triangles. The colour cycles every 16 rows. Bottom left: a triangle fan of 70002 vertices, a white centre then 70001 points on a circle of radius 75 covering 360 degrees (the last equals the first), coloured by angle. Bottom right: a line loop of 70000 white vertices on a spiral from radius 20 to 75 over 10 turns. The strip is a solid band from y 40 to 274 with no background showing through. Its last 8 rows (y 258 to 273) are blue, as is row 108 from x 539 to the right edge. The fan is a solid disc with a white centre fading to a green to red colour wheel, with a blue wedge about 23 degrees wide just above the 3 o&#39;clock position. The spiral&#39;s outermost turn is blue and its closing line runs straight along y 389 from the outer end (x 554) to the inner start (x 500).</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/High_vertex_count/LongPrimitives-inlinebuffers.png" alt="Test result for High_vertex_count::LongPrimitives-inlinebuffers" class="inline-image">
+</div>
+    
+<h2 id="LongPrimitives-inlineelements">LongPrimitives-inlineelements</h2>
+        <div class="test-case-description">
+        <p>As LongPrimitives-inlinebuffers with each primitive&#39;s vertices in a vertex array, drawn by sending every index with NV097_ARRAY_ELEMENT32. The result is identical. </p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/High_vertex_count/LongPrimitives-inlineelements.png" alt="Test result for High_vertex_count::LongPrimitives-inlineelements" class="inline-image">
+</div>
+    
 </div>
 
     <script src="../../../../../script.js"></script>

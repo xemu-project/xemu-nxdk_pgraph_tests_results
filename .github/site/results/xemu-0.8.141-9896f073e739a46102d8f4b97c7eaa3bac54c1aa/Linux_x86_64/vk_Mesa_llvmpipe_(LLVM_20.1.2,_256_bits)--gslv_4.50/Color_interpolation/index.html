@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa: Linux_x86_64, GL: Mesa - llvmpipe (LLVM 20.1.2, 256 bits) - 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5, Shader: 4.50 - Color_interpolation</title>
+    <link rel="stylesheet" href="../../../../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../../../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    
+      <a href="../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Arrow_chevron_up_in_sharp_solid_style.svg" width="32" alt="Navigate up one level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Color_interpolation</h1>
+
+<div class="label-value-grid">
+    <div class="label"><a href="https://xemu.app">xemu</a> version</div>
+    <div class="value">xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa</div>
+
+    <div class="label">Platform</div>
+    <div class="value">Linux_x86_64</div>
+
+    <div class="label">Renderer</div>
+    <div class="value">Vulkan</div>
+
+    <div class="label">GL info</div>
+    <div class="value">Mesa - llvmpipe (LLVM 20.1.2, 256 bits) - 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5</div>
+
+    <div class="label">GLSL version</div>
+    <div class="value">4.50</div>
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests the precision of Gouraud colour interpolation.</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/color_interpolation_tests.h#L13">src/tests/color_interpolation_tests.h</a></div>
+</div>
+
+<h2 id="PerspectiveOff_W">PerspectiveOff_W</h2>
+        <div class="test-case-description">
+        <p>Tests whether vertex w changes Gouraud colour interpolation, byte for byte, when NV097_SET_CONTROL0 bit 20 (texture perspective) is cleared. A passthrough vertex program draws five 256 x 20 pixel quads (x = 192 to 448) whose left vertices are green (0, 1, 0) and whose right vertices are red (1, 0, 0); screen x and y do not depend on w. The label gives the left and right vertex w and whether bit 20 is set. For each quad&#39;s middle row the page prints the red byte at column 128 of the quad, the number of columns (of 256) whose red byte differs from the &#34;1/1 off&#34; row, and the smallest and largest difference. Every quad is a smooth green to red gradient. With bit 20 cleared, the 1/4, 0/1 and inf/1 rows are identical to &#34;1/1 off&#34; in every column (red 129 at column 128, 0 differing columns, +0+0): w does not affect colour. &#34;1/4 on&#34; is perspective correct: green extends much further to the right, red is 52 at column 128 and all 256 columns differ from &#34;1/1 off&#34;, by -84 to +0. </p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_interpolation/PerspectiveOff_W.png" alt="Test result for Color_interpolation::PerspectiveOff_W" class="inline-image">
+</div>
+    
+<h2 id="QuantizationPoint">QuantizationPoint</h2>
+        <div class="test-case-description">
+        <p>Tests whether a vertex colour is quantized to 8 bits before it is interpolated (at the vertices) or after (per pixel). A passthrough vertex program draws three smooth shaded 512 x 50 pixel quads (x = 64 to 576, w = 1) into the A8R8G8B8 framebuffer. The two left vertices and the two right vertices of each quad carry the same colour, given as floats via NV097_SET_DIFFUSE_COLOR4F in units of 1/255: Main: R 99.30 -&gt; 100.40, G 150.70 -&gt; 149.60, B 50.40 -&gt; 51.30. Ctrl: R and B 100.06 -&gt; 100.44, G 100.44 -&gt; 100.06. Sym: R and B 100.45 -&gt; 100.55, G 100.55 -&gt; 100.45. Under each label the page prints, per channel, the byte at the left and right ends of the quad&#39;s middle row, the number of columns at which the byte changes and the column (0 - 511, from the quad&#39;s left edge) of the first change. Per pixel rounding would step Main R and G near column 93 and B near column 57; quantizing at the vertices steps every channel once near column 256. On hardware the colours are rounded to the nearest byte at the vertices and the rounded bytes are interpolated: Main reads R 99 &gt; 100 n1 @253, G 151 &gt; 150 n1 @255, B 50 &gt; 51 n1 @253. Ctrl reads 100 &gt; 100 n0 in every channel. Sym reads R 100 &gt; 101 n1 @253, G 101 &gt; 100 n1 @255, B 100 &gt; 101 n1 @253. A rising channel steps at column 253 and a falling one at column 255.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/vk_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Color_interpolation/QuantizationPoint.png" alt="Test result for Color_interpolation::QuantizationPoint" class="inline-image">
+</div>
+    
+</div>
+
+    <script src="../../../../../script.js"></script>
+</body>
+</html>

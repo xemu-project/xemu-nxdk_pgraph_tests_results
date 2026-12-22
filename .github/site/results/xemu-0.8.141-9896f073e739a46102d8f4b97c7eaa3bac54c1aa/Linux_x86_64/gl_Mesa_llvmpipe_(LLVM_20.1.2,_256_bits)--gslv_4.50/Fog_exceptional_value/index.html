@@ -483,7 +483,7 @@
     
 <h2 id="InfNaNMul-fog_x">InfNaNMul-fog_x</h2>
         <div class="test-case-description">
-        <p>Fog generation mode NV097_SET_FOG_GEN_MODE_V_FOG_X with a bias of 1.375. Each column uses the fog mode labeled above it (exp, exp2, exp_abs, exp2_abs, linear, linear_abs). Each row uses a vertex program that writes the oFog value and a fog multiplier given by its label: 0 * 0 (reference), +inf * 0, -inf * 0, quiet NaN * 0, signaling NaN (0x7F800001) * 0, +inf * 1 and -inf * 1. The final combiner outputs the fog alpha as grey, and the red channel read back from the center of each quad is printed to its right. The reference row reads 64, 180, 64, 180, 95, 95. In the four exponential modes the +inf * 0, -inf * 0 and signaling NaN * 0 rows match the reference row; in both linear modes they read 255. The quiet NaN * 0, +inf * 1 and -inf * 1 rows all read 255, 0, 0, 0, 255, 255. </p>
+        <p>Fog generation mode NV097_SET_FOG_GEN_MODE_V_FOG_X with a bias of 1.375. Each column uses the fog mode labeled above it (exp, exp2, exp_abs, exp2_abs, linear, linear_abs). Each row uses a vertex program that writes the oFog value and a fog multiplier given by its label: 0 * 0 (reference), +inf * 0, -inf * 0, quiet NaN * 0, signaling NaN (0x7F800001) * 0, +inf * 1 and -inf * 1. The final combiner outputs the fog alpha as grey, and the red channel read back from the center of each quad is printed to its right. The reference row reads 64, 180, 64, 180, 95, 95. In the four exponential modes the +inf * 0, -inf * 0 and signaling NaN * 0 rows match the reference row; in both linear modes they read 255. The quiet NaN * 0, +inf * 1 and -inf * 1 rows all read 255, 0, 0, 0, 255, 255.</p>
         </div>
     
 <div class="image-container">
@@ -920,6 +920,132 @@
     
 <div class="image-container">
         <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_exceptional_value/RCP-FogExc-linear_abs-spec_alpha.png" alt="Test result for Fog_exceptional_value::RCP-FogExc-linear_abs-spec_alpha" class="inline-image">
+</div>
+    
+<h2 id="VshFogBigW-exp">VshFogBigW-exp</h2>
+        <div class="test-case-description">
+        <p>A passthrough vertex program copies the per-vertex fog coordinate to oFog, with fog mode NV097_SET_FOG_MODE_V_EXP, fog generation mode NV097_SET_FOG_GEN_MODE_V_FOG_X, fog params (1.5, -1/60, 0) and perspective correct interpolation enabled. Each triangle has its apex at the left and a vertical edge at the right; the two right vertices have oFog 6 and w = 1. Each row uses the apex oFog labeled above it (20, 3.0e38 = 0x7F61B1E6, and the largest finite float 0x7F7FFFFF), and the apex has w = 1 in the left column and w = 0.25 in the right column. The final combiner outputs the fog alpha as grey, and the red channel at the center of each triangle (&#34;mid&#34;) and 1 pixel inside its right edge (&#34;edge&#34;) is printed below it. Apex oFog 20 gives a ramp from dark at the apex to 84 at the right edge; with apex w = 0.25 the dark region extends further toward the right edge (mid 10 instead of 24, edge 83 instead of 84). With apex oFog 3.0e38 or 0x7F7FFFFF every pixel of the triangle reads 0 (fully fogged) for both w = 1 and w = 0.25, including 1 pixel inside the right edge.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_exceptional_value/VshFogBigW-exp.png" alt="Test result for Fog_exceptional_value::VshFogBigW-exp" class="inline-image">
+</div>
+    
+<h2 id="VshFogBigW-linear">VshFogBigW-linear</h2>
+        <div class="test-case-description">
+        <p>A passthrough vertex program copies the per-vertex fog coordinate to oFog, with fog mode NV097_SET_FOG_MODE_V_LINEAR, fog generation mode NV097_SET_FOG_GEN_MODE_V_FOG_X, fog params (1.5, -1/60, 0) and perspective correct interpolation enabled. Each triangle has its apex at the left and a vertical edge at the right; the two right vertices have oFog 6 and w = 1. Each row uses the apex oFog labeled above it (20, 3.0e38 = 0x7F61B1E6, and the largest finite float 0x7F7FFFFF), and the apex has w = 1 in the left column and w = 0.25 in the right column. The final combiner outputs the fog alpha as grey, and the red channel at the center of each triangle (&#34;mid&#34;) and 1 pixel inside its right edge (&#34;edge&#34;) is printed below it. Apex oFog 20 gives a ramp from dark at the apex to 101 at the right edge; with apex w = 0.25 the dark region extends further toward the right edge (mid 54 instead of 72, edge 101 in both). With apex oFog 3.0e38 or 0x7F7FFFFF every pixel of the triangle reads 0 (fully fogged) for both w = 1 and w = 0.25, including 1 pixel inside the right edge. </p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_exceptional_value/VshFogBigW-linear.png" alt="Test result for Fog_exceptional_value::VshFogBigW-linear" class="inline-image">
+</div>
+    
+<h2 id="VshFogMix-exp">VshFogMix-exp</h2>
+        <div class="test-case-description">
+        <p>A passthrough vertex program copies the per-vertex fog coordinate to oFog, with fog mode NV097_SET_FOG_MODE_V_EXP, fog generation mode NV097_SET_FOG_GEN_MODE_V_FOG_X, w = 1, fog multiplier -1/60 and bias 1.5. Each quad&#39;s left edge vertices have a finite fog value: 0 in the &#34;U&#34; row (chosen to be unfogged) and 60 in the &#34;F&#34; row (chosen to be fully fogged). The right edge vertices use the value labeled above the column: the same finite value (&#34;ref&#34;), +inf, -inf, quiet NaN (0x7FC00000) or signaling NaN (0x7F800001). The final combiner outputs the fog alpha as grey, and the red channel of the leftmost and rightmost pixel of each quad is printed below it. Every quad is a single solid level from its leftmost to its rightmost pixel; an infinite or NaN fog value on one edge sets the factor of the whole quad. The ref quads read 255 (U) and 0 (F). Every quad with an infinite or NaN right edge reads 255 in both rows, regardless of the finite value on its left edge.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_exceptional_value/VshFogMix-exp.png" alt="Test result for Fog_exceptional_value::VshFogMix-exp" class="inline-image">
+</div>
+    
+<h2 id="VshFogMix-exp2">VshFogMix-exp2</h2>
+        <div class="test-case-description">
+        <p>A passthrough vertex program copies the per-vertex fog coordinate to oFog, with fog mode NV097_SET_FOG_MODE_V_EXP2, fog generation mode NV097_SET_FOG_GEN_MODE_V_FOG_X, w = 1, fog multiplier -1/60 and bias 1.5. Each quad&#39;s left edge vertices have a finite fog value: 0 in the &#34;U&#34; row (chosen to be unfogged) and 60 in the &#34;F&#34; row (chosen to be fully fogged). The right edge vertices use the value labeled above the column: the same finite value (&#34;ref&#34;), +inf, -inf, quiet NaN (0x7FC00000) or signaling NaN (0x7F800001). The final combiner outputs the fog alpha as grey, and the red channel of the leftmost and rightmost pixel of each quad is printed below it. Every quad is a single solid level from its leftmost to its rightmost pixel; an infinite or NaN fog value on one edge sets the factor of the whole quad. The ref quads read 255 (U) and 0 (F). Every quad with an infinite or NaN right edge reads 0 in both rows, regardless of the finite value on its left edge.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_exceptional_value/VshFogMix-exp2.png" alt="Test result for Fog_exceptional_value::VshFogMix-exp2" class="inline-image">
+</div>
+    
+<h2 id="VshFogMix-exp2_abs">VshFogMix-exp2_abs</h2>
+        <div class="test-case-description">
+        <p>A passthrough vertex program copies the per-vertex fog coordinate to oFog, with fog mode NV097_SET_FOG_MODE_V_EXP2_ABS, fog generation mode NV097_SET_FOG_GEN_MODE_V_FOG_X, w = 1, fog multiplier -1/60 and bias 1.5. Each quad&#39;s left edge vertices have a finite fog value: 0 in the &#34;U&#34; row (chosen to be unfogged) and 60 in the &#34;F&#34; row (chosen to be fully fogged). The right edge vertices use the value labeled above the column: the same finite value (&#34;ref&#34;), +inf, -inf, quiet NaN (0x7FC00000) or signaling NaN (0x7F800001). The final combiner outputs the fog alpha as grey, and the red channel of the leftmost and rightmost pixel of each quad is printed below it. Every quad is a single solid level from its leftmost to its rightmost pixel; an infinite or NaN fog value on one edge sets the factor of the whole quad. The ref quads read 255 (U) and 0 (F). Every quad with an infinite or NaN right edge reads 0 in both rows, regardless of the finite value on its left edge.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_exceptional_value/VshFogMix-exp2_abs.png" alt="Test result for Fog_exceptional_value::VshFogMix-exp2_abs" class="inline-image">
+</div>
+    
+<h2 id="VshFogMix-exp_abs">VshFogMix-exp_abs</h2>
+        <div class="test-case-description">
+        <p>A passthrough vertex program copies the per-vertex fog coordinate to oFog, with fog mode NV097_SET_FOG_MODE_V_EXP_ABS, fog generation mode NV097_SET_FOG_GEN_MODE_V_FOG_X, w = 1, fog multiplier -1/60 and bias 1.5. Each quad&#39;s left edge vertices have a finite fog value: 0 in the &#34;U&#34; row (chosen to be unfogged) and 60 in the &#34;F&#34; row (chosen to be fully fogged). The right edge vertices use the value labeled above the column: the same finite value (&#34;ref&#34;), +inf, -inf, quiet NaN (0x7FC00000) or signaling NaN (0x7F800001). The final combiner outputs the fog alpha as grey, and the red channel of the leftmost and rightmost pixel of each quad is printed below it. Every quad is a single solid level from its leftmost to its rightmost pixel; an infinite or NaN fog value on one edge sets the factor of the whole quad. The ref quads read 255 (U) and 0 (F). Every quad with an infinite or NaN right edge reads 0 in both rows, regardless of the finite value on its left edge.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_exceptional_value/VshFogMix-exp_abs.png" alt="Test result for Fog_exceptional_value::VshFogMix-exp_abs" class="inline-image">
+</div>
+    
+<h2 id="VshFogMix-linear">VshFogMix-linear</h2>
+        <div class="test-case-description">
+        <p>A passthrough vertex program copies the per-vertex fog coordinate to oFog, with fog mode NV097_SET_FOG_MODE_V_LINEAR, fog generation mode NV097_SET_FOG_GEN_MODE_V_FOG_X, w = 1, fog multiplier -1/60 and bias 2. Each quad&#39;s left edge vertices have a finite fog value: 0 in the &#34;U&#34; row (chosen to be unfogged) and 60 in the &#34;F&#34; row (chosen to be fully fogged). The right edge vertices use the value labeled above the column: the same finite value (&#34;ref&#34;), +inf, -inf, quiet NaN (0x7FC00000) or signaling NaN (0x7F800001). The final combiner outputs the fog alpha as grey, and the red channel of the leftmost and rightmost pixel of each quad is printed below it. Every quad is a single solid level from its leftmost to its rightmost pixel; an infinite or NaN fog value on one edge sets the factor of the whole quad. The ref quads read 255 (U) and 0 (F). Every quad with an infinite or NaN right edge reads 255 in both rows, regardless of the finite value on its left edge.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_exceptional_value/VshFogMix-linear.png" alt="Test result for Fog_exceptional_value::VshFogMix-linear" class="inline-image">
+</div>
+    
+<h2 id="VshFogMix-linear_abs">VshFogMix-linear_abs</h2>
+        <div class="test-case-description">
+        <p>A passthrough vertex program copies the per-vertex fog coordinate to oFog, with fog mode NV097_SET_FOG_MODE_V_LINEAR_ABS, fog generation mode NV097_SET_FOG_GEN_MODE_V_FOG_X, w = 1, fog multiplier -1/60 and bias 2. Each quad&#39;s left edge vertices have a finite fog value: 0 in the &#34;U&#34; row (chosen to be unfogged) and 60 in the &#34;F&#34; row (chosen to be fully fogged). The right edge vertices use the value labeled above the column: the same finite value (&#34;ref&#34;), +inf, -inf, quiet NaN (0x7FC00000) or signaling NaN (0x7F800001). The final combiner outputs the fog alpha as grey, and the red channel of the leftmost and rightmost pixel of each quad is printed below it. Every quad is a single solid level from its leftmost to its rightmost pixel; an infinite or NaN fog value on one edge sets the factor of the whole quad. The ref quads read 255 (U) and 0 (F). Every quad with an infinite or NaN right edge reads 255 in both rows, regardless of the finite value on its left edge.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_exceptional_value/VshFogMix-linear_abs.png" alt="Test result for Fog_exceptional_value::VshFogMix-linear_abs" class="inline-image">
+</div>
+    
+<h2 id="VshFogMix0-exp">VshFogMix0-exp</h2>
+        <div class="test-case-description">
+        <p>The VshFogMix-exp setup with fog multiplier 0 and a finite fog value of 0 on the left edge of every quad. The &#34;U&#34; row uses bias 1.5 (chosen to be unfogged) and the &#34;F&#34; row uses bias 0.5 (chosen to be fully fogged). Every quad is a single solid level from its leftmost to its rightmost pixel; an infinite or NaN fog value on one edge sets the factor of the whole quad. The +inf, -inf and signaling NaN quads match the ref quad of their row (255 in U, 0 in F). The quiet NaN quad reads 255 in both rows.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_exceptional_value/VshFogMix0-exp.png" alt="Test result for Fog_exceptional_value::VshFogMix0-exp" class="inline-image">
+</div>
+    
+<h2 id="VshFogMix0-exp2">VshFogMix0-exp2</h2>
+        <div class="test-case-description">
+        <p>The VshFogMix-exp2 setup with fog multiplier 0 and a finite fog value of 0 on the left edge of every quad. The &#34;U&#34; row uses bias 1.5 (chosen to be unfogged) and the &#34;F&#34; row uses bias 0.5 (chosen to be fully fogged). Every quad is a single solid level from its leftmost to its rightmost pixel; an infinite or NaN fog value on one edge sets the factor of the whole quad. The +inf, -inf and signaling NaN quads match the ref quad of their row (255 in U, 0 in F). The quiet NaN quad reads 0 in both rows.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_exceptional_value/VshFogMix0-exp2.png" alt="Test result for Fog_exceptional_value::VshFogMix0-exp2" class="inline-image">
+</div>
+    
+<h2 id="VshFogMix0-exp2_abs">VshFogMix0-exp2_abs</h2>
+        <div class="test-case-description">
+        <p>The VshFogMix-exp2_abs setup with fog multiplier 0 and a finite fog value of 0 on the left edge of every quad. The &#34;U&#34; row uses bias 1.5 (chosen to be unfogged) and the &#34;F&#34; row uses bias 0.5 (chosen to be fully fogged). Every quad is a single solid level from its leftmost to its rightmost pixel; an infinite or NaN fog value on one edge sets the factor of the whole quad. The +inf, -inf and signaling NaN quads match the ref quad of their row (255 in U, 0 in F). The quiet NaN quad reads 0 in both rows.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_exceptional_value/VshFogMix0-exp2_abs.png" alt="Test result for Fog_exceptional_value::VshFogMix0-exp2_abs" class="inline-image">
+</div>
+    
+<h2 id="VshFogMix0-exp_abs">VshFogMix0-exp_abs</h2>
+        <div class="test-case-description">
+        <p>The VshFogMix-exp_abs setup with fog multiplier 0 and a finite fog value of 0 on the left edge of every quad. The &#34;U&#34; row uses bias 1.5 (chosen to be unfogged) and the &#34;F&#34; row uses bias 0.5 (chosen to be fully fogged). Every quad is a single solid level from its leftmost to its rightmost pixel; an infinite or NaN fog value on one edge sets the factor of the whole quad. The +inf, -inf and signaling NaN quads match the ref quad of their row (255 in U, 0 in F). The quiet NaN quad reads 0 in both rows.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_exceptional_value/VshFogMix0-exp_abs.png" alt="Test result for Fog_exceptional_value::VshFogMix0-exp_abs" class="inline-image">
+</div>
+    
+<h2 id="VshFogMix0-linear">VshFogMix0-linear</h2>
+        <div class="test-case-description">
+        <p>The VshFogMix-linear setup with fog multiplier 0 and a finite fog value of 0 on the left edge of every quad. The &#34;U&#34; row uses bias 2 (chosen to be unfogged) and the &#34;F&#34; row uses bias 0.5 (chosen to be fully fogged). Every quad is a single solid level from its leftmost to its rightmost pixel; an infinite or NaN fog value on one edge sets the factor of the whole quad. The ref quads read 255 (U) and 0 (F). Every quad with an infinite or NaN right edge reads 255 in both rows.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_exceptional_value/VshFogMix0-linear.png" alt="Test result for Fog_exceptional_value::VshFogMix0-linear" class="inline-image">
+</div>
+    
+<h2 id="VshFogMix0-linear_abs">VshFogMix0-linear_abs</h2>
+        <div class="test-case-description">
+        <p>The VshFogMix-linear_abs setup with fog multiplier 0 and a finite fog value of 0 on the left edge of every quad. The &#34;U&#34; row uses bias 2 (chosen to be unfogged) and the &#34;F&#34; row uses bias 0.5 (chosen to be fully fogged). Every quad is a single solid level from its leftmost to its rightmost pixel; an infinite or NaN fog value on one edge sets the factor of the whole quad. The ref quads read 255 (U) and 0 (F). Every quad with an infinite or NaN right edge reads 255 in both rows.</p>
+        </div>
+    
+<div class="image-container">
+        <img src="https://raw.githubusercontent.com/xemu-project/xemu-nxdk_pgraph_tests_results/github_pages/results/xemu-0.8.141-9896f073e739a46102d8f4b97c7eaa3bac54c1aa/Linux_x86_64/gl_Mesa_llvmpipe_%28LLVM_20.1.2%2C_256_bits%29/gslv_4.50/Fog_exceptional_value/VshFogMix0-linear_abs.png" alt="Test result for Fog_exceptional_value::VshFogMix0-linear_abs" class="inline-image">
 </div>
     
 </div>
